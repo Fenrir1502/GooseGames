@@ -31,6 +31,8 @@ h2{margin-bottom:8px}
 .card p+p{margin-top:10px}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
+summary span{flex:1}
+summary em{font-style:normal;font-weight:600;font-size:.85rem;color:var(--mut);margin-right:10px}
 summary::after{content:"\25BE";transition:transform .2s}
 details[open] summary::after{transform:rotate(180deg)}
 details[open] .body{animation:open .25s ease-out}
@@ -43,6 +45,9 @@ ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-r
 .grid li{padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:calc(var(--r)*.6);background:var(--tile)}
 .grid b{display:block}
 .grid span{color:var(--mut);font-size:.9rem}
+.grid+p{margin-top:12px}
+.icon-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.age{align-self:stretch;display:grid;place-items:center;height:26px;border-radius:999px;background:var(--ac);color:var(--at);font-size:.95rem;font-weight:900;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:420px){.icon-box{width:80px;height:80px}}
@@ -66,7 +71,8 @@ body.ny::after{background-image:radial-gradient(4px 4px at 40px 60px,#fff,transp
 <div class="garland" aria-hidden="true"></div>
 <main>
 <header class="hero">
-<a class="icon-box" id="casino-icon-newyear" href="casino.html" aria-label="Играть: Lucky Casino"><span class="ph" aria-hidden="true">🎰</span><img src="casino-icon-newyear.png" alt="" onerror="this.style.display='none'"></a>
+<div class="icon-col"><a class="icon-box" id="casino-icon-newyear" href="casino.html" aria-label="Играть: Lucky Casino"><span class="ph" aria-hidden="true">🎰</span><img src="casino-icon-newyear.png" alt="" onerror="this.style.display='none'"></a>
+<span class="age" style="--ac:#e5383b;--at:#ffffff" role="img" aria-label="Возрастная категория 18+">18+</span></div>
 <div><h1>Lucky Casino</h1><p class="tag">Новогодняя ночь, снегопад и удача в подарок</p></div>
 </header>
 <a class="play" href="casino.html">Играть</a>
@@ -75,6 +81,7 @@ body.ny::after{background-image:radial-gradient(4px 4px at 40px 60px,#fff,transp
 <section class="card nycard"><h2>Новогоднее в игре</h2><p>Для игр есть новогодний скин: над столом идёт снег, а барабаны слотов становятся красно-золотыми на тёмно-синем фоне.</p></section>
 <details class="card"><summary>Как играть</summary><div class="body"><ol class="steps"><li><span>Войди или создай аккаунт. На одном устройстве можно держать несколько аккаунтов и переключаться между ними.</span></li><li><span>Открой вкладку «Игры» и выбери игру из списка.</span></li><li><span>Задай ставку кнопками − и + (в начале она равна 10).</span></li><li><span>Запусти раунд. В играх с растущим множителем, вроде Ракеты и Мин, успей нажать «Забрать» до проигрыша.</span></li><li><span>Трать выигрыш в магазине: косметика, титулы и скины игр попадут в инвентарь.</span></li></ol><p class="tip">В настройках можно выключить звук, сменить язык, ввести промокод и сохранить прогресс через экспорт и импорт.</p></div></details>
 <section class="card"><h2>14 игр</h2><ul class="grid"><li><b>🎰 Слоты</b><span>Крути барабаны и собирай одинаковые символы.</span></li><li><b>🎡 Рулетка</b><span>Красное и чёрное ×2, зеро ×14.</span></li><li><b>🃏 Блэкджек</b><span>Против дилера: DEAL, HIT, STAND.</span></li><li><b>🎲 Кости</b><span>Меньше 7 ×2, больше 7 ×2, ровно 7 ×5.</span></li><li><b>🪙 Монета</b><span>Орёл или решка, выигрыш ×2.</span></li><li><b>🎯 Колесо</b><span>Выбери цвет и крути.</span></li><li><b>🚀 Ракета</b><span>Множитель растёт до ×10, забери вовремя.</span></li><li><b>🎟️ Кено</b><span>Отметь до 10 чисел или нажми «Случайно».</span></li><li><b>💣 Мины</b><span>Открывай клетки, число мин выбираешь сам.</span></li><li><b>🎯 Плинко</b><span>Шарики падают, риск от низкого до высокого.</span></li><li><b>🔫 Русская рулетка</b><span>Шесть камор, шанс 1/6, выигрыш ×5.</span></li><li><b>🐹 Кроты</b><span>30 секунд, чтобы успеть набрать очки.</span></li><li><b>⬆️ Апгрейдер</b><span>Выбери множитель, шанс победы виден сразу.</span></li><li><b>🔺 Хай-Лоу</b><span>Угадай, что выпадет дальше.</span></li></ul></section>
+
 </main>
 </body>
 </html>

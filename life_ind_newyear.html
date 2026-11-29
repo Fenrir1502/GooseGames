@@ -31,6 +31,8 @@ h2{margin-bottom:8px}
 .card p+p{margin-top:10px}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
+summary span{flex:1}
+summary em{font-style:normal;font-weight:600;font-size:.85rem;color:var(--mut);margin-right:10px}
 summary::after{content:"\25BE";transition:transform .2s}
 details[open] summary::after{transform:rotate(180deg)}
 details[open] .body{animation:open .25s ease-out}
@@ -43,6 +45,9 @@ ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-r
 .grid li{padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:calc(var(--r)*.6);background:var(--tile)}
 .grid b{display:block}
 .grid span{color:var(--mut);font-size:.9rem}
+.grid+p{margin-top:12px}
+.icon-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.age{align-self:stretch;display:grid;place-items:center;height:26px;border-radius:999px;background:var(--ac);color:var(--at);font-size:.95rem;font-weight:900;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:420px){.icon-box{width:80px;height:80px}}
@@ -66,7 +71,8 @@ body.ny::after{background-image:radial-gradient(4px 4px at 40px 60px,#fff,transp
 <div class="garland" aria-hidden="true"></div>
 <main>
 <header class="hero">
-<a class="icon-box" id="life-icon-newyear" href="life.html" aria-label="Играть: Жизнь"><span class="ph" aria-hidden="true">🌱</span><img src="life-icon-newyear.png" alt="" onerror="this.style.display='none'"></a>
+<div class="icon-col"><a class="icon-box" id="life-icon-newyear" href="life.html" aria-label="Играть: Жизнь"><span class="ph" aria-hidden="true">🌱</span><img src="life-icon-newyear.png" alt="" onerror="this.style.display='none'"></a>
+<span class="age" style="--ac:#e5383b;--at:#ffffff" role="img" aria-label="Возрастная категория 18+">18+</span></div>
 <div><h1>Жизнь</h1><p class="tag">Симулятор судьбы: встреть Новый год в своей жизни</p></div>
 </header>
 <a class="play" href="life.html">Играть</a>
@@ -75,6 +81,7 @@ body.ny::after{background-image:radial-gradient(4px 4px at 40px 60px,#fff,transp
 <section class="card nycard"><h2>Новый год в жизни</h2><p>Во время жизни может наступить Новый год. Это событие не повторяется чаще одного раза за год жизни, а за встречу праздника дают достижение «🎄 Новый год».</p></section>
 <details class="card"><summary>Как играть</summary><div class="body"><ol class="steps"><li><span>Нажми «Родиться». Если стартовые условия не нравятся, нажми «Перебросить».</span></li><li><span>Введи имя персонажа и нажми «Начать жизнь».</span></li><li><span>Читай событие и выбирай один из вариантов. Возраст растёт вместе с твоими решениями.</span></li><li><span>Следи за здоровьем, счастьем и деньгами. Если денег не хватает, можно взять в долг 50.</span></li><li><span>Когда условия подходят, появятся кнопки предложить партнёру ребёнка или усыновить его.</span></li><li><span>В конце смотри итог, достижения и рекорды. Затем скачай итог или нажми «Прожить ещё раз».</span></li></ol><p class="tip">Меню ☰ на главном экране хранит сохранение: экспорт и импорт прогресса одним кодом.</p></div></details>
 <section class="card"><h2>Что влияет на судьбу</h2><ul class="grid"><li style="--c:#90be6d"><b>❤️ Здоровье</b><span>Слабое здоровье сокращает жизнь.</span></li><li style="--c:#f8961e"><b>😊 Счастье</b><span>Растёт от близких и удачных решений.</span></li><li style="--c:#f9c74f"><b>💰 Деньги</b><span>Долг можно взять, но придётся отдавать.</span></li><li style="--c:#d4b3ff"><b>💼 Работа</b><span>Профессия и карьера, от уборщика и грузчика до успеха.</span></li><li style="--c:#e056fd"><b>💞 Отношения</b><span>Партнёр, дети и усыновление.</span></li></ul></section>
+
 </main>
 </body>
 </html>
