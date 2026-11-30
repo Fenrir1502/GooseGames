@@ -125,6 +125,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,s
   box-shadow: 0 0 25px rgba(75, 0, 130, 0.6), inset 0 0 10px rgba(0,0,0,0.8) !important;
 }
 
+.rarity-promo {
+  border: 2px solid transparent !important;
+  background: linear-gradient(#0f1e3d, #0f1e3d) padding-box, linear-gradient(90deg, #22d3ee, #f472b6, #22d3ee) border-box !important;
+  box-shadow: 0 0 18px rgba(34,211,238,.45) !important;
+}
+.rar{font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:center;margin-top:-3px}
 .item{position:relative;padding:12px 10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--bd);display:flex;flex-direction:column;gap:7px;min-width:0;box-shadow:inset 0 1px 0 rgba(120,180,255,.05),0 4px 14px -6px #000a;transition:transform .18s,border-color .18s}
 .item:hover{transform:translateY(-2px);border-color:var(--bb)}
 .item.owned{border-color:rgba(94,230,160,.3)}
@@ -270,10 +276,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <div class="bp-time" id="bp-time">...</div>
     </div>
     <div class="bp-tracks" id="bp-tracks"></div>
-    <button class="bp-buy" id="bp-buy-btn">Купить Премиум за 2500 🪙</button>
+    <button class="bp-buy" id="bp-buy-btn">Купить Премиум за 3000 🪙</button>
     
     <div class="quest-box">
-      <div style="font-weight:700; margin-bottom:8px; color:#ffb84a;">📜 Квесты (дают XP)</div>
+      <div style="font-weight:700; margin-bottom:8px; color:#ffb84a;">📜 Квесты на сегодня (дают XP)</div>
+      <div id="quest-timer" style="font-size:12px;color:var(--t3);margin:-4px 0 8px"></div>
       <div id="quest-list"></div>
     </div>
   </div>
@@ -326,17 +333,17 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="map-item" data-world="2" onclick="selectWorld(2, this)">
       <div class="icon">🔥</div>
       <div class="name">Пламя</div>
-      <div class="req">Нужно 10 000 🪙</div>
+      <div class="req">Открой 300 ящиков · ×1.25</div>
     </div>
     <div class="map-item" data-world="3" onclick="selectWorld(3, this)">
       <div class="icon">💎</div>
       <div class="name">Космос</div>
-      <div class="req">Нужно 25 000 🪙</div>
+      <div class="req">Открой 1 200 ящиков · ×1.5</div>
     </div>
     <div class="map-item" data-world="4" onclick="selectWorld(4, this)">
       <div class="icon">🌸</div>
       <div class="name">Цветы</div>
-      <div class="req">Нужно 50 000 🪙</div>
+      <div class="req">Открой 3 500 ящиков · ×1.75</div>
     </div>
   </div>
   <button class="btn" style="max-width:200px" onclick="toggleMap()">Закрыть</button>
@@ -409,65 +416,84 @@ function shade(h, p) {
   return '#' + ((1 << 24) + (f(n >> 16) << 16) + (f((n >> 8) & 255) << 8) + f(n & 255)).toString(16).slice(1);
 }
 
+// РЕДКОСТИ: у каждой редкости ровно одна цена. Редкость = богатство модели, баллы:
+// большой эффект (кристалл, огонь, шипы, лёд, корона, крылья, череп, гусь, тыква, бант) 2 · малый (звёзды, молнии, сердца, снежинки, конфетти) 1 · свечение 0.5
+// + узор: простой 1, богатый 2 · особый замок 0.5 · особая форма крышки 0.5 · особый металл 0.5.
+// ≤3 редкий · 3.5–4 суперредкий · 4.5–5 эпик · 5.5–6 легенда · 6.5–8 миф · 9+ ультра.
+// Не продаются: «Промо» (скины по промокодам) и «Обсидиан» (только Ящик Пасс).
+const RARITY = {
+  common:  { n:'Обычный',      c:'#94a3b8', price:0 },
+  rare:    { n:'Редкий',       c:'#5ee6a0', price:600 },
+  super:   { n:'Суперредкий',  c:'#3b9eff', price:1800 },
+  epic:    { n:'Эпический',    c:'#a855f7', price:4500 },
+  legend:  { n:'Легендарный',  c:'#ffd700', price:9000 },
+  mythic:  { n:'Мифический',   c:'#ff4d4d', price:18000 },
+  ultra:   { n:'Ультра',       c:'#ff8ad8', price:36000 },
+  promo:   { n:'Промо',        c:'#22d3ee', price:0 },
+  obsidian:{ n:'Обсидиан',     c:'#a78bfa', price:0 }
+};
 const SKINS = [
   { id:'default',   name:'Тайна',     desc:'Дуб и сталь',        price:0,    body:'#8a5a2e', lid:'#b07a42', metal:'#8a94a8', lock:'#cbd5e1', fx:[], rarity:'common' },
-  { id:'amethyst',  name:'Аметист',   desc:'Кристалл духа',      price:150,  body:'#a855f7', lid:'#d8b4fe', fx:['crystal','glow'], rarity:'rare' },
-  { id:'crimson',   name:'Багрянец',  desc:'Кровь древних',      price:300,  body:'#ef4444', lid:'#fca5a5', fx:['hearts','glow'], rarity:'rare' },
-  { id:'forest',    name:'Лес',       desc:'Живая чаща',         price:450,  body:'#22c55e', lid:'#86efac', fx:['crystal','glow'], rarity:'rare' },
-  { id:'sun',       name:'Солнце',    desc:'Золотой свет',       price:600,  body:'#d4af37', lid:'#f4d97a', metal:'#f59e0b', lock:'#fff', fx:['starsL','glow'], rarity:'super' },
-  { id:'moon',      name:'Луна',      desc:'Серебряный свет',    price:800,  body:'#94a3b8', lid:'#e2e8f0', fx:['stars','starsL'], rarity:'super' },
-  { id:'void',      name:'Пустота',   desc:'Из ниоткуда',        price:1000, body:'#4c1d95', lid:'#8b5cf6', metal:'#2e1065', fx:['stars','starsL','glow'], rarity:'epic' },
-  { id:'storm',     name:'Гроза',     desc:'Сила молний',        price:1200, body:'#3b82f6', lid:'#93c5fd', fx:['lightning','glow'], rarity:'epic' },
-  { id:'crystal',   name:'Кристалл',  desc:'Чистый минерал',     price:1500, body:'#06b6d4', lid:'#67e8f9', fx:['crystal','glow'], rarity:'epic' },
-  { id:'inferno',   name:'Инферно',   desc:'Адский огонь',       price:2000, body:'#ea580c', lid:'#fdba74', fx:['flame','spikes'], rarity:'legend' },
-  { id:'dream',     name:'Сон',       desc:'Сладкие грёзы',      price:2500, body:'#db2777', lid:'#fbcfe8', fx:['hearts','stars'], rarity:'legend' },
-  { id:'royal',     name:'Король',    desc:'Величие и власть',   price:3000, body:'#d4af37', lid:'#f4d97a', metal:'#a67c00', lock:'#fff', fx:['crown','glow'], rarity:'legend' },
-  { id:'frost',     name:'Мороз',     desc:'Ледяная стужа',      price:4000, body:'#0ea5e9', lid:'#bae6fd', fx:['ice','glow'], rarity:'mythic' },
-  { id:'toxic',     name:'Токсин',    desc:'Ядовитая мощь',      price:5000, body:'#65a30d', lid:'#bef264', fx:['flame','glow'], rarity:'mythic' },
-  { id:'angel',     name:'Ангел',     desc:'Небесная благодать', price:6000, body:'#fef08a', lid:'#fef9c3', metal:'#fde047', fx:['wings','starsL','glow'], rarity:'mythic' },
-  { id:'demon',     name:'Демон',     desc:'Тёмная сущность',    price:7000, body:'#e11d48', lid:'#fda4af', metal:'#4c0519', fx:['spikes','flame'], rarity:'ultra' },
-  { id:'celestial', name:'Небесный',  desc:'Звёздный свет',      price:8000, body:'#6366f1', lid:'#a5b4fc', fx:['stars','starsL','crystal'], rarity:'ultra' },
-  { id:'phoenix',   name:'Феникс',    desc:'Возрождение в огне', price:9000, body:'#f97316', lid:'#fdba74', fx:['flame','crystal','glow'], rarity:'ultra' },
-  { id:'neon',      name:'Неон',      desc:'Кибер-магия',        price:10000,body:'#0d9488', lid:'#5eead4', fx:['lightning','stars'], rarity:'ultra' },
-  { id:'cosmic',    name:'Космос',    desc:'Бесконечность',      price:12000,body:'#c026d3', lid:'#f0abfc', fx:['stars','starsL','crystal','glow'], rarity:'ultra' },
+  { id:'amethyst',  name:'Аметист',   desc:'Кристалл духа',      price:4500,  body:'#a855f7', lid:'#d8b4fe', fx:['crystal','glow'], deco:['gems'], lockStyle:'gem', rarity:'epic' },
+  { id:'crimson',   name:'Багрянец',  desc:'Кровь древних',      price:600,  body:'#ef4444', lid:'#fca5a5', fx:['hearts','glow'], deco:['veins'], lockStyle:'heart', rarity:'rare' },
+  { id:'forest',    name:'Лес',       desc:'Живая чаща',         price:4500,  body:'#22c55e', lid:'#86efac', fx:['crystal','glow'], deco:['vines'], rarity:'epic' },
+  { id:'sun',       name:'Солнце',    desc:'Золотой свет',       price:4500,  body:'#d4af37', lid:'#f4d97a', metal:'#f59e0b', lock:'#fff', fx:['starsL','glow'], deco:['rays'], lockStyle:'sun', rarity:'epic' },
+  { id:'moon',      name:'Луна',      desc:'Серебряный свет',    price:1800,  body:'#94a3b8', lid:'#e2e8f0', fx:['stars','starsL'], deco:['moon'], lidShape:'tall', rarity:'super' },
+  { id:'void',      name:'Пустота',   desc:'Из ниоткуда',        price:9000, body:'#4c1d95', lid:'#8b5cf6', metal:'#2e1065', fx:['stars','starsL','glow'], deco:['swirl'], lockStyle:'eye', lidShape:'tall', rarity:'legend' },
+  { id:'storm',     name:'Гроза',     desc:'Сила молний',        price:600, body:'#3b82f6', lid:'#93c5fd', fx:['lightning','glow'], deco:['bolts'], lidShape:'flat', rarity:'rare' },
+  { id:'crystal',   name:'Кристалл',  desc:'Чистый минерал',     price:9000, body:'#06b6d4', lid:'#67e8f9', fx:['crystal','glow'], deco:['facets'], lockStyle:'gem', lidShape:'flat', rarity:'legend' },
+  { id:'inferno',   name:'Инферно',   desc:'Адский огонь',       price:18000, body:'#ea580c', lid:'#fdba74', fx:['flame','spikes'], deco:['embers'], lockStyle:'skull', lidShape:'peak', rarity:'mythic' },
+  { id:'dream',     name:'Сон',       desc:'Сладкие грёзы',      price:1800, body:'#db2777', lid:'#fbcfe8', fx:['hearts','stars'], deco:['clouds'], lockStyle:'heart', lidShape:'tall', rarity:'super' },
+  { id:'royal',     name:'Король',    desc:'Величие и власть',   price:9000, body:'#d4af37', lid:'#f4d97a', metal:'#a67c00', lock:'#fff', fx:['crown','glow'], deco:['filigree'], lockStyle:'gem', lidShape:'peak', rarity:'legend' },
+  { id:'frost',     name:'Мороз',     desc:'Ледяная стужа',      price:4500, body:'#0ea5e9', lid:'#bae6fd', fx:['ice','glow'], deco:['cracks'], lidShape:'flat', rarity:'epic' },
+  { id:'toxic',     name:'Токсин',    desc:'Ядовитая мощь',      price:1800, body:'#65a30d', lid:'#bef264', fx:['flame','glow'], deco:['drips'], lockStyle:'skull', rarity:'super' },
+  { id:'angel',     name:'Ангел',     desc:'Небесная благодать', price:9000, body:'#fef08a', lid:'#fef9c3', metal:'#fde047', fx:['wings','starsL','glow'], deco:['clouds'], lockStyle:'sun', lidShape:'tall', rarity:'legend' },
+  { id:'demon',     name:'Демон',     desc:'Тёмная сущность',    price:18000, body:'#e11d48', lid:'#fda4af', metal:'#4c0519', fx:['spikes','flame'], deco:['scales'], lockStyle:'skull', lidShape:'peak', rarity:'mythic' },
+  { id:'celestial', name:'Небесный',  desc:'Звёздный свет',      price:18000, body:'#6366f1', lid:'#a5b4fc', fx:['stars','starsL','crystal'], deco:['constel'], lockStyle:'eye', rarity:'mythic' },
+  { id:'phoenix',   name:'Феникс',    desc:'Возрождение в огне', price:36000, body:'#f97316', lid:'#fdba74', fx:['flame','crystal','glow','firewings'], deco:['embers'], lockStyle:'sun', rarity:'ultra' },
+  { id:'neon',      name:'Неон',      desc:'Кибер-магия',        price:4500,body:'#0d9488', lid:'#5eead4', fx:['lightning','stars'], deco:['circuit'], lidShape:'flat', rarity:'epic' },
+  { id:'cosmic',    name:'Космос',    desc:'Бесконечность',      price:36000,body:'#c026d3', lid:'#f0abfc', fx:['stars','starsL','crystal','glow'], deco:['swirl', 'constel'], lockStyle:'eye', rarity:'ultra' },
   // Секретные скины
-  { id:'brawl',     name:'Бум',       desc:'Взрывной стиль',     price:0,    body:'#3b82f6', lid:'#facc15', metal:'#f43f5e', fx:['skull','stars'], secret:true, rarity:'epic' },
-  { id:'goose',     name:'Гусь',      desc:'Га-га-га!',          price:0,    body:'#f8fafc', lid:'#e2e8f0', metal:'#facc15', lock:'#f97316', fx:['goose','glow'], secret:true, rarity:'legend' },
-  { id:'halloween', name:'Хэллоуин',  desc:'Сладость или гадость', price:0,  body:'#ea580c', lid:'#c2410c', metal:'#a16207', fx:['pumpkin'], secret:true, rarity:'mythic' },
-  { id:'newyear',   name:'Новый год', desc:'С праздником!',      price:0,    body:'#991b1b', lid:'#dc2626', metal:'#f8fafc', fx:['snowflake','stars','bow','glow'], bpOnly:true, rarity:'ultra' },
-  { id:'arlequin',  name:'Арлекин',   desc:'Дух праздника',      price:0,    body:'#ff007f', lid:'#00ffff', metal:'#ffd700', lock:'#ff007f', fx:['confetti','glow'], bpOnly:true, rarity:'obsidian' }
+  { id:'brawl',     name:'Бум',       desc:'Взрывной стиль',     price:0,    body:'#3b82f6', lid:'#facc15', metal:'#f43f5e', fx:['skull','stars'], secret:true, deco:['bolts'], lidShape:'flat', rarity:'promo' },
+  { id:'goose',     name:'Гусь',      desc:'Га-га-га!',          price:0,    body:'#f8fafc', lid:'#e2e8f0', metal:'#facc15', lock:'#f97316', fx:['goose','glow'], secret:true, deco:['clouds'], rarity:'promo' },
+  { id:'halloween', name:'Хэллоуин',  desc:'Сладость или гадость', price:0,  body:'#ea580c', lid:'#c2410c', metal:'#a16207', fx:['pumpkin','glow'], secret:true, rarity:'promo' },
+  { id:'newyear',   name:'Новый год', desc:'С праздником!',      price:0,    body:'#991b1b', lid:'#dc2626', metal:'#f8fafc', fx:['snowflake','stars','bow','glow'], bpOnly:true, deco:['filigree'], rarity:'obsidian' },
+  { id:'arlequin',  name:'Арлекин',   desc:'Дух праздника',      price:0,    body:'#ff007f', lid:'#00ffff', metal:'#ffd700', lock:'#ff007f', fx:['confetti','glow'], bpOnly:true, deco:['harlequin'], lockStyle:'gem', rarity:'obsidian' }
 ];
 SKINS.forEach(s => {
+  if (!s.secret && !s.bpOnly && s.id !== 'default') s.price = RARITY[s.rarity].price;
   const m = s.metal || shade(s.body, -.4), k = s.lock || '#facc15';
   s.c = { body:s.body, bs:shade(s.body,-.55), lid:s.lid, ls:shade(s.lid,-.5), m, ms:shade(m,-.55), h:shade(s.lid,.3), hs:shade(s.lid,-.5), lock:k, lks:shade(k,-.55) };
 });
 
+const MULTI_CD = { 10: 30000, 25: 40000, 100: 90000 }; // пауза только для кнопки пачки (мс); ящик нажимается всегда. Прибавка к ручным ~60/мин: +20 / +37 / +67 ящ./мин
+const BP_XP_PER_BOX = 5, BP_PRICE = 3000, AUTO_MS = 6000;
 const BOOSTS = [
-  { id:'multi10', name:'Открыть 10', desc:'Мгновенно открыть 10 ящиков', price:200,  icon:'×10' },
-  { id:'x2coins', name:'×2 монеты',  desc:'Все награды ×2 (навсегда)',   price:500,  icon:'×2' },
-  { id:'lucky',   name:'Удача +',    desc:'Шанс редких наград +1',       price:800,  icon:'🍀' },
-  { id:'multi25', name:'Открыть 25', desc:'Мгновенно открыть 25 ящиков', price:900,  icon:'×25' },
-  { id:'x3coins', name:'×3 монеты',  desc:'Все награды ×3 (навсегда)',   price:1500, icon:'×3' },
-  { id:'lucky2',  name:'Удача ++',   desc:'Максимальный шанс редких',    price:2000, icon:'🍀²' },
-  { id:'auto',    name:'Авто',       desc:'Ящик раз в 30 сек',           price:1200, icon:'↻' },
-  { id:'multi100',name:'Открыть 100',desc:'Мгновенно открыть 100 ящиков',price:5000, icon:'×100' }
+  { id:'multi10', name:'Открыть 10',  desc:'Пачка из 10 ящиков, пауза 30 с', price:600,   icon:'×10' },
+  { id:'x2coins', name:'+50% монет',  desc:'Все награды ×1.5 (навсегда)',      price:900,   icon:'+50%' },
+  { id:'lucky',   name:'Удача +',     desc:'Редкие награды чаще (≈ +18% дохода)', price:1500, icon:'🍀' },
+  { id:'multi25', name:'Открыть 25',  desc:'Пачка из 25 ящиков, пауза 40 с',   price:3000,  icon:'×25' },
+  { id:'auto',    name:'Авто',        desc:'Сам открывает ящик раз в 6 сек',   price:3500,  icon:'↻' },
+  { id:'x3coins', name:'×2 монеты',   desc:'Все награды ×2 (навсегда)',        price:6000,  icon:'×2' },
+  { id:'lucky2',  name:'Удача ++',    desc:'Ещё чаще редкие (≈ +36% дохода)',  price:9000,  icon:'🍀²' },
+  { id:'multi100',name:'Открыть 100', desc:'Пачка из 100 ящиков, пауза 90 с',  price:15000, icon:'×100' }
 ];
 
 const WORLDS = {
-  1: { name: 'Начало', req: 0, mult: 1 },
-  2: { name: 'Пламя', req: 10000, mult: 1.5 },
-  3: { name: 'Космос', req: 25000, mult: 2.5 },
-  4: { name: 'Цветы', req: 50000, mult: 4.0 }
+  1: { name: 'Начало', req: 0,    mult: 1 },
+  2: { name: 'Пламя',  req: 300,  mult: 1.25 },
+  3: { name: 'Космос', req: 1200, mult: 1.5 },
+  4: { name: 'Цветы',  req: 3500, mult: 1.75 }
 };
 
 const REWARDS = [
   { name:'Пусто...', emoji:'😢', coins:0,   chance:28, type:'bad' },
   { name:'Пыль',     emoji:'💨', coins:1,   chance:22, type:'info' },
-  { name:'Монетка',  emoji:'🪙', coins:5,   chance:18, type:'good' },
-  { name:'Мешочек',  emoji:'💰', coins:15,  chance:14, type:'good' },
-  { name:'Сундук',   emoji:'🏆', coins:40,  chance:10, type:'good' },
-  { name:'Артефакт', emoji:'🔮', coins:80,  chance:5,  type:'epic' },
-  { name:'ДЖЕКПОТ!', emoji:'💎', coins:150, chance:3,  type:'epic' }
+  { name:'Монетка',  emoji:'🪙', coins:2,   chance:18, type:'good' },
+  { name:'Мешочек',  emoji:'💰', coins:3,   chance:14, type:'good' },
+  { name:'Сундук',   emoji:'🏆', coins:6,   chance:10, type:'good' },
+  { name:'Артефакт', emoji:'🔮', coins:15,  chance:5,  type:'epic' },
+  { name:'ДЖЕКПОТ!', emoji:'💎', coins:30,  chance:3,  type:'epic' }
 ];
 
 // ЯЩИК ПАСС: сезоны. Следующий сезон включается сам, когда заканчивается предыдущий.
@@ -483,21 +509,21 @@ function buildRewards(sid) {
   const out = [];
   for (let i = 1; i <= BP_TOTAL_LEVELS; i++) {
     let free, premium;
-    if (i === 1) free = { type:'coins', val:100, icon:'🪙' };
-    else if (i === 5) free = sid === 1 ? { type:'skin', val:'arlequin', icon:'🎁', name:'Арлекин (7д)' } : { type:'coins', val:300, icon:'🎁' };
-    else if (i === 10) free = { type:'chest', val:500, icon:'🎁' };
+    if (i === 1) free = { type:'coins', val:150, icon:'🪙' };
+    else if (i === 5) free = { type:'coins', val:400, icon:'🎁' };
+    else if (i === 10) free = { type:'chest', val:750, icon:'🎁' };
     else if (i === 15) free = { type:'xp', val:2000, icon:'⚡' };
-    else if (i === 20) free = { type:'coins', val:1000, icon:'💰' };
-    else if (i === 25) free = { type:'chest', val:1500, icon:'🎁' };
-    else if (i === 30) free = { type:'coins', val:2500, icon:'👑' };
-    else free = { type:'coins', val:50, icon:'🪙' };
+    else if (i === 20) free = { type:'coins', val:1500, icon:'💰' };
+    else if (i === 25) free = { type:'chest', val:2200, icon:'🎁' };
+    else if (i === 30) free = { type:'coins', val:3500, icon:'👑' };
+    else free = { type:'coins', val:75, icon:'🪙' };
 
     if (i === 30) premium = sid === 1 ? { type:'skin', val:'arlequin', icon:'🎭', name:'Арлекин' } : { type:'skin', val:'newyear', icon:'🎄', name:'Новый год' };
-    else if (i === 20) premium = { type:'chest', val:3000, icon:'🎁' };
-    else if (i === 15) premium = { type:'coins', val:1500, icon:'💰' };
+    else if (i === 20) premium = { type:'chest', val:4500, icon:'🎁' };
+    else if (i === 15) premium = { type:'coins', val:2500, icon:'💰' };
     else if (i === 10) premium = { type:'boost', val:'multi25', icon:'⚡' };
     else if (i === 5) premium = { type:'xp', val:3000, icon:'⚡' };
-    else premium = { type:'coins', val:150, icon:'🪙' };
+    else premium = { type:'coins', val:200, icon:'🪙' };
 
     out.push({ lvl: i, free, premium });
   }
@@ -506,11 +532,14 @@ function buildRewards(sid) {
 let bpRewardsSeason = currentSeason().id;
 let BP_REWARDS = buildRewards(bpRewardsSeason);
 
-const QUESTS = [
-  { id: 'open5', name: 'Открой 5 ящиков', total: 5, xp: 200, current: 0, done: false },
-  { id: 'open20', name: 'Открой 20 ящиков', total: 20, xp: 500, current: 0, done: false },
-  { id: 'coins500', name: 'Собери 500 монет', total: 500, xp: 300, current: 0, done: false }
+const QUESTS = [ // ежедневные: сбрасываются каждый день в 12:00 по Москве; вместе 600 XP в день
+  { id: 'open30', name: 'Открой 30 ящиков', total: 30, xp: 150, current: 0, done: false },
+  { id: 'open150', name: 'Открой 150 ящиков', total: 150, xp: 250, current: 0, done: false },
+  { id: 'coins1500', name: 'Заработай 1500 монет', total: 1500, xp: 200, current: 0, done: false }
 ];
+const MSK_RESET_UTC_H = 9; // 12:00 МСК = 09:00 UTC (в Москве нет перехода на летнее время)
+const questPeriod = () => Math.floor((Date.now() - MSK_RESET_UTC_H * 3600000) / 86400000);
+const nextQuestReset = () => (questPeriod() + 1) * 86400000 + MSK_RESET_UTC_H * 3600000;
 
 /* ============ ЯЩИК ============ */
 const FX = {
@@ -533,21 +562,69 @@ const FX = {
 const LID_FX = ['skull','goose','crown','crystal','bow','flame','spikes','ice','starsL','confetti'];
 const BODY_FX = ['stars','lightning','hearts','snowflake','confetti'];
 
+FX.firewings = () => `<path d="M52 62 Q0 20 12 86 Q40 74 52 62Z M148 62 Q200 20 188 86 Q160 74 148 62Z" fill="#f97316" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/><path d="M52 62 Q18 42 28 74 Q42 70 52 62Z M148 62 Q182 42 172 74 Q158 70 148 62Z" fill="#fde047"/>`;
+const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+const twinkle = (n, k, col, y0 = 40, y1 = 180) => Array.from({ length: n }, (_, i) => `<circle cx="${(38 + rnd(i, k) * 124).toFixed(1)}" cy="${(y0 + rnd(i, k + 9) * (y1 - y0)).toFixed(1)}" r="${(1.2 + rnd(i, k + 4) * 1.8).toFixed(1)}" fill="${col}"><animate attributeName="opacity" values=".15;1;.15" dur="${(1.5 + rnd(i, k + 2) * 2).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join('');
+const gem = (x, y, r, col) => `<path d="M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z" fill="${col}" stroke="${shade(col, -.5)}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${x - r} ${y}H${x + r}M${x} ${y - r}L${x - r * .4} ${y}L${x} ${y + r}L${x + r * .4} ${y}Z" stroke="#fff" stroke-opacity=".6" stroke-width="1" fill="#fff" fill-opacity=".2"/>`;
+const leaf = (x, y, a, col) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="3.2" transform="rotate(${a} ${x} ${y})" fill="${col}" stroke="${shade(col, -.5)}" stroke-width="1"/>`;
+const star4 = (x, y, r, col) => `<path d="M${x} ${y - r}L${x + r * .3} ${y - r * .3}L${x + r} ${y}L${x + r * .3} ${y + r * .3}L${x} ${y + r}L${x - r * .3} ${y + r * .3}L${x - r} ${y}L${x - r * .3} ${y - r * .3}Z" fill="${col}"/>`;
+const pat = (u, id, w, h, inner) => `<pattern id="${u}${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${inner}</pattern><rect x="30" y="30" width="140" height="160" fill="url(#${u}${id})"/>`;
+// Узоры: рисуются поверх всего ящика (и крышки, и корпуса)
+const DECO = {
+  veins: c => `<path d="M38 96Q58 118 46 140T58 178M162 96Q142 120 154 142T142 178M72 98Q86 112 78 126M128 98Q114 112 122 126M46 60Q70 52 84 62M154 60Q130 52 116 62" stroke="${shade(c.lid, .3)}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>${twinkle(4, 3, '#fff', 100, 176)}`,
+  vines: c => `<path d="M36 178Q56 150 42 128T56 98M164 178Q144 150 158 128T144 98M40 70Q62 56 90 66M160 70Q138 56 110 66" stroke="#166534" stroke-width="3.2" fill="none" stroke-linecap="round"/>${[[46,150,-40],[54,124,30],[50,104,-30],[154,150,220],[146,124,150],[150,104,210],[58,66,-20],[142,66,200],[80,66,20],[120,66,160]].map(q => leaf(q[0], q[1], q[2], c.lid)).join('')}`,
+  bolts: c => `<path d="M74 98L84 118L72 122L86 146L78 150M126 98L116 118L128 122L114 146L122 150M52 62L64 52L60 64L74 54" stroke="#fef08a" stroke-width="2.8" fill="none" stroke-linejoin="round"/><path d="M74 98L84 118L72 122L86 146M126 98L116 118L128 122L114 146" stroke="#fff" stroke-width="1" fill="none" opacity=".8"/>`,
+  rays: c => `${Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, b = a + .16; return `<path d="M100 121L${(100 + 120 * Math.cos(a)).toFixed(1)} ${(121 + 120 * Math.sin(a)).toFixed(1)}L${(100 + 120 * Math.cos(b)).toFixed(1)} ${(121 + 120 * Math.sin(b)).toFixed(1)}Z" fill="#fff" opacity=".2"/>`; }).join('')}<circle cx="100" cy="62" r="11" fill="#fff7c2" stroke="#b45309" stroke-width="2"/>`,
+  moon: c => `<path d="M112 66a17 17 0 1 1-20-16a13 13 0 0 0 20 16Z" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>${twinkle(9, 5, '#fff', 44, 176)}`,
+  clouds: c => `<g fill="#fff" opacity=".85"><ellipse cx="52" cy="176" rx="22" ry="9"/><ellipse cx="82" cy="180" rx="24" ry="9"/><ellipse cx="124" cy="178" rx="26" ry="10"/><ellipse cx="152" cy="176" rx="20" ry="8"/><ellipse cx="60" cy="52" rx="18" ry="6" opacity=".6"/><ellipse cx="146" cy="56" rx="18" ry="6" opacity=".6"/></g>`,
+  circuit: c => `<path d="M38 108H56V128H44V150H60M162 108H144V128H156V150H140M70 96V104H84M130 96V104H116M72 150H90V164M128 150H110V164M46 66H66V56H84M154 66H134V56H116" fill="none" stroke="${c.lid}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${[[56,108],[44,150],[144,108],[156,150],[90,164],[110,164],[66,56],[134,56]].map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#fff"/>`).join('')}`,
+  gems: c => [[62,64],[100,58],[138,64]].map(q => gem(q[0], q[1], 8, c.lid)).join('') + [[42,126],[158,126]].map(q => gem(q[0], q[1], 6, c.lid)).join('') + gem(100, 156, 7, c.lid),
+  facets: (c, u) => pat(u, 'fc', 26, 22, `<path d="M0 0L13 22L26 0Z" fill="#fff" opacity=".18"/><path d="M0 22L13 0L26 22Z" fill="#000" opacity=".13"/>`),
+  cracks: c => `<path d="M60 96L68 112L58 124L70 140M140 96L132 114L144 128L134 150M86 40L92 54L84 62M116 42L110 56L120 64" stroke="#fff" stroke-width="1.8" fill="none" opacity=".85" stroke-linejoin="round"/>${[44,58,76,124,142,156].map((x, i) => `<path d="M${x - 4} 92L${x + 4} 92L${x} ${106 + i % 3 * 6}Z" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2"/>`).join('')}`,
+  scales: (c, u) => pat(u, 'sc', 18, 12, `<path d="M0 12Q9-2 18 12" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1.6"/><path d="M0 6Q9-8 18 6" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>`),
+  drips: c => `${[46,62,138,154].map((x, i) => `<path d="M${x - 5} 92V${104 + i * 5}a5 5 0 0 0 10 0V92Z" fill="#a3e635" stroke="#4d7c0f" stroke-width="1.5"/>`).join('')}<g fill="#d9f99d" opacity=".8"><circle cx="76" cy="168" r="4"/><circle cx="124" cy="160" r="3"/><circle cx="64" cy="146" r="2.5"/></g>`,
+  swirl: c => `<path d="M100 112q22-34 50-6q-6 40-54 30q-48-14-22-56q38-30 64 4" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 112q-18 26-40 6" stroke="${c.lid}" stroke-opacity=".6" stroke-width="2.5" fill="none"/>${twinkle(14, 7, '#fff', 40, 178)}`,
+  constel: c => `<path d="M44 66L66 52L90 62L112 50L142 64M50 118L64 140L48 160M150 112L138 134L156 156" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>${[[44,66],[66,52],[90,62],[112,50],[142,64],[50,118],[64,140],[48,160],[150,112],[138,134],[156,156]].map(q => star4(q[0], q[1], 4, '#fff')).join('')}${twinkle(6, 11, c.lid, 40, 178)}`,
+  filigree: (c, u) => `<path d="M42 100q14 0 14 14q-9-10-14-6M158 100q-14 0-14 14q9-10 14-6M42 170q14 0 14-14q-9 10-14 6M158 170q-14 0-14-14q9 10 14 6M60 62q16-12 40-10q24-2 40 10" fill="none" stroke="url(#${u}gold)" stroke-width="2.4" stroke-linecap="round"/>${[70,85,115,130].map(x => `<circle cx="${x}" cy="94" r="1.8" fill="#fde68a"/>`).join('')}`,
+  embers: c => `${[44,64,86,110,134,156].map((x, i) => `<path d="M${x - 9} 184Q${x - 4} ${164 - i % 3 * 8} ${x} ${150 - i % 2 * 10}Q${x + 4} ${166 - i % 3 * 6} ${x + 9} 184Z" fill="#f97316" opacity=".85"/><path d="M${x - 4} 184Q${x} ${168 - i % 2 * 6} ${x + 4} 184Z" fill="#fde047"/>`).join('')}<path d="M62 96L70 112L60 124M140 100L132 116L142 130" stroke="#fde047" stroke-width="2.2" fill="none" opacity=".9"/>${twinkle(7, 13, '#fdba74', 90, 170)}`,
+  harlequin: (c, u) => pat(u, 'hq', 36, 36, `<path d="M18 0L36 18L18 36L0 18Z" fill="#ff007f" opacity=".7"/><path d="M0 0H18L0 18ZM36 0V18L18 0ZM0 36V18L18 36ZM36 36H18L36 18Z" fill="#00ffff" opacity=".6"/>`)
+};
+// Замки: форма зависит от скина
+const LOCK = {
+  gem: c => `<path d="M100 100L122 120L100 144L78 120Z" fill="${c.lock}" stroke="${c.lks}" stroke-width="4" stroke-linejoin="round"/><path d="M78 120H122M100 100L90 120L100 144L110 120Z" fill="#fff" fill-opacity=".25" stroke="${c.lks}" stroke-width="1.5"/>`,
+  heart: c => `<path d="M100 144C76 128 77 106 91 106C96 106 100 110 100 114C100 110 104 106 109 106C123 106 124 128 100 144Z" fill="${c.lock}" stroke="${c.lks}" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="120" r="3.5" fill="#1e293b"/><path d="M98 122h4l1 9h-6z" fill="#1e293b"/>`,
+  sun: c => `${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<path d="M${(100 + 17 * Math.cos(a)).toFixed(1)} ${(121 + 17 * Math.sin(a)).toFixed(1)}L${(100 + 25 * Math.cos(a)).toFixed(1)} ${(121 + 25 * Math.sin(a)).toFixed(1)}" stroke="${c.lks}" stroke-width="4" stroke-linecap="round"/>`; }).join('')}<circle cx="100" cy="121" r="16" fill="${c.lock}" stroke="${c.lks}" stroke-width="4"/><circle cx="100" cy="118" r="4" fill="#1e293b"/><path d="M98 120h4l1 8h-6z" fill="#1e293b"/>`,
+  eye: c => `<path d="M76 121Q100 98 124 121Q100 144 76 121Z" fill="#fff" stroke="${c.lks}" stroke-width="4"/><circle cx="100" cy="121" r="10" fill="${c.lid}" stroke="${c.lks}" stroke-width="2"/><ellipse cx="100" cy="121" rx="3.4" ry="8" fill="#0f172a"/>`,
+  skull: c => `<path d="M80 124Q78 100 100 100Q122 100 120 124Q120 132 112 134V142H88V134Q80 132 80 124Z" fill="${c.lock}" stroke="${c.lks}" stroke-width="4" stroke-linejoin="round"/><circle cx="91" cy="122" r="5.5" fill="#1e293b"/><circle cx="109" cy="122" r="5.5" fill="#1e293b"/><path d="M100 128L96 135H104Z" fill="#1e293b"/>`
+};
+
 function pumpkin(u) {
-  return `<path d="M38 100 Q16 135 38 172 Q100 198 162 172 Q184 135 162 100 Q100 76 38 100Z" fill="#ea580c" stroke="#c2410c" stroke-width="4"/>
-  <path d="M66 90 Q50 135 66 182M134 90 Q150 135 134 182" stroke="#c2410c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-  <rect x="82" y="16" width="36" height="22" rx="7" fill="#78350f" stroke="#451a03" stroke-width="3"/>
-  <path d="M55 122 Q68 104 80 122 Q68 138 55 122Z M145 122 Q132 104 120 122 Q132 138 145 122Z" fill="#fef08a" stroke="#9a3412" stroke-width="2.5"/>
-  <path d="M74 146 L85 141 L95 151 L105 141 L115 151 L126 146 L116 162 L105 156 L95 166 L84 156Z" fill="#7c2d12" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M40 100 Q18 135 40 172 Q100 198 160 172 Q182 135 160 100 Q100 76 40 100Z" fill="url(#${u}fl)"/>`;
+  const bat = (x, y, d) => `<g><path d="M0 0Q-8-8-17-2Q-11 0-9 5Q-4 1 0 5Q4 1 9 5Q11 0 17-2Q8-8 0 0Z" fill="#1e1b2e" stroke="#7c3aed" stroke-width="1"/><animateTransform attributeName="transform" type="translate" values="${x} ${y};${x + d} ${y - 8};${x} ${y}" dur="${2 + Math.abs(d) / 10}s" repeatCount="indefinite"/></g>`;
+  return `<defs><radialGradient id="${u}pk" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fdba74"/><stop offset=".5" stop-color="#ea580c"/><stop offset="1" stop-color="#7c2d12"/></radialGradient><radialGradient id="${u}pg"><stop offset="0" stop-color="#fef9c3"/><stop offset=".6" stop-color="#facc15"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient></defs>
+  <path d="M34 96Q6 140 34 180Q100 208 166 180Q194 140 166 96Q100 82 34 96Z" fill="url(#${u}pk)" stroke="#7c2d12" stroke-width="4"/>
+  <path d="M62 92Q36 138 62 188M100 90V200M138 92Q164 138 138 188" stroke="#7c2d12" stroke-width="3" fill="none" opacity=".5"/><path d="M68 94Q44 138 68 186M132 94Q156 138 132 186" stroke="#fdba74" stroke-width="2" fill="none" opacity=".35"/>
+  <ellipse cx="100" cy="140" rx="56" ry="36" fill="url(#${u}pg)"><animate attributeName="opacity" values=".5;.95;.6;1;.5" dur="2.4s" repeatCount="indefinite"/></ellipse>
+  <path d="M56 126L78 110L88 136Z M144 126L122 110L112 136Z" fill="#fef08a" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/><circle cx="76" cy="124" r="3.4" fill="#7c2d12"/><circle cx="124" cy="124" r="3.4" fill="#7c2d12"/>
+  <path d="M100 138L91 153H109Z" fill="#fef08a" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M58 158Q100 190 142 158L134 172L123 161L112 176L100 164L88 176L77 161L66 172Z" fill="#fef08a" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/><path d="M76 160L82 170L90 162ZM110 162L118 170L124 160Z" fill="#c2410c"/>
+  <path d="M166 98L140 106M166 98L152 126M166 98L166 134M159 102Q151 112 154 122M150 106Q140 116 144 126" stroke="#fff" stroke-opacity=".55" fill="none" stroke-width="1.2"/>
+  <path d="M24 96V116" stroke="#fff" stroke-opacity=".7"/><g><circle cx="24" cy="120" r="4.5" fill="#1e1b2e"/><path d="M19 118L14 114M19 122L14 126M29 118L34 114M29 122L34 126" stroke="#1e1b2e" stroke-width="1.5"/><animateTransform attributeName="transform" type="translate" values="0 0;0 12;0 0" dur="3.2s" repeatCount="indefinite"/></g>
+  ${bat(18, 20, 10)}${bat(184, 8, -10)}${twinkle(6, 21, '#fde047', 30, 190)}`;
+}
+function halLid(u) {
+  return `<g class="lid"><path d="M34 98Q26 66 56 54Q100 34 144 54Q174 66 166 98Q100 84 34 98Z" fill="url(#${u}pk)" stroke="#7c2d12" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M64 92Q46 62 68 50M100 88V40M136 92Q154 62 132 50" stroke="#7c2d12" stroke-width="3" fill="none" opacity=".5"/><path d="M58 72Q80 54 106 54" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M92 46Q88 28 96 14Q104 8 113 12Q109 30 109 46Z" fill="#78350f" stroke="#451a03" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M110 22Q130 4 142 20Q130 16 124 28" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="86" cy="30" rx="11" ry="5" transform="rotate(-30 86 30)" fill="#22c55e" stroke="#15803d" stroke-width="2"/></g>`;
 }
 
 function chest(s, u) {
   const c = s.c, fx = s.fx, hal = s.id === 'halloween';
   const mk = list => fx.filter(k => list.includes(k)).map(k => FX[k](c)).join('');
-  const lidFx = mk(LID_FX), bodyFx = mk(BODY_FX), backFx = mk(['wings']);
+  const dec = hal ? '' : [].concat(s.deco || []).map(k => DECO[k](c, u)).join('') + (['legend','mythic','ultra','obsidian','promo'].includes(s.rarity) ? '<rect x="-40" y="30" width="22" height="170" fill="#fff" opacity=".22" transform="skewX(-20)"><animate attributeName="x" values="-60;230;230" dur="4s" repeatCount="indefinite"/></rect>' : ''), lidFx = mk(LID_FX), bodyFx = mk(BODY_FX), backFx = mk(['wings', 'firewings']);
   const noLock = hal || fx.includes('snowflake');
-  const lidPath = 'M30 92 L170 92 L170 78 Q170 36 100 36 Q30 36 30 78Z';
+  const LIDS = { peak: 'M30 92 L170 92 L170 80 L100 30 L30 80Z', flat: 'M30 92 L170 92 L170 64 Q170 42 148 40 L52 40 Q30 42 30 64Z', tall: 'M30 92 L170 92 L170 70 Q170 18 100 18 Q30 18 30 70Z' };
+  const lidPath = LIDS[s.lidShape] || 'M30 92 L170 92 L170 78 Q170 36 100 36 Q30 36 30 78Z';
   const grad = (id, col) => `<linearGradient id="${u}${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(col,.25)}"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${shade(col,-.3)}"/></linearGradient>`;
   const rivet = (x, y) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${shade(c.m,.35)}" stroke="${c.ms}" stroke-width="1"/>`;
   const coin = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>`;
@@ -556,28 +633,31 @@ function chest(s, u) {
   const body = hal ? pumpkin(u) : `
     <rect x="35" y="88" width="130" height="94" rx="14" fill="url(#${u}b)" stroke="${c.bs}" stroke-width="4"/>
     <rect x="35" y="88" width="130" height="94" rx="14" fill="url(#${u}w)"/>
+    <rect x="35" y="88" width="130" height="94" rx="14" fill="url(#${u}fl)"/>
     <path d="M82 96V160M118 96V160" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/>
     <rect x="44" y="95" width="112" height="8" rx="4" fill="url(#${u}g)" opacity=".4"/>
     ${band(50,88,20,76)}${band(130,88,20,76)}${band(32,160,136,24,9)}
     <rect x="42" y="163" width="116" height="5" rx="2.5" fill="url(#${u}g)" opacity=".4"/>
-    ${rivet(60,100)}${rivet(60,150)}${rivet(140,100)}${rivet(140,150)}${rivet(48,173)}${rivet(100,173)}${rivet(152,173)}`;
+    <g clip-path="url(#${u}bc)">${dec}<rect x="35" y="88" width="130" height="14" fill="#000" opacity=".25"/><path d="M38 96V170" stroke="#fff" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/></g>${rivet(60,100)}${rivet(60,150)}${rivet(140,100)}${rivet(140,150)}${rivet(48,173)}${rivet(100,173)}${rivet(152,173)}`;
 
   const inside = `<g class="open-fx"><polygon points="48,90 152,90 186,-30 14,-30" fill="url(#${u}ray)"/><rect x="48" y="88" width="104" height="10" fill="${shade(c.bs,-.4)}"/><ellipse cx="100" cy="90" rx="62" ry="9" fill="${shade(c.bs,-.5)}"/><ellipse cx="100" cy="88" rx="52" ry="6" fill="url(#${u}gold)"/>${coin(78,87,5)}${coin(96,85,5)}${coin(116,87,5)}${coin(106,83,4)}</g>`;
 
-  const lid = `<g class="lid">
+  const lidStd = `<g class="lid">
     <path d="${lidPath}" fill="url(#${u}l)"/><path d="${lidPath}" fill="url(#${u}w)"/>
     <g clip-path="url(#${u}c)">${band(50,20,20,80)}${band(130,20,20,80)}</g>
     <path d="M44 74 Q44 50 100 47 Q156 50 156 74 Q128 58 100 58 Q72 58 44 74Z" fill="url(#${u}g)" opacity=".5"/>
+    <g clip-path="url(#${u}c)">${dec}</g>
     <path d="${lidPath}" fill="none" stroke="${c.ls}" stroke-width="4" stroke-linejoin="round"/>
     ${band(27,80,146,14,6)}${rivet(40,87)}${rivet(60,87)}${rivet(140,87)}${rivet(160,87)}
     ${hal ? '' : `<rect x="72" y="20" width="56" height="20" rx="10" fill="${c.h}" stroke="${c.hs}" stroke-width="4"/><rect x="80" y="24" width="40" height="5" rx="2.5" fill="#fff" opacity=".45"/>`}
     <g class="fxa">${lidFx}</g></g>`;
+  const lid = hal ? halLid(u) : lidStd;
 
   const lock = noLock ? '' : `
     <path d="M91 106V98Q91 87 100 87Q109 87 109 98V106" fill="none" stroke="${c.lks}" stroke-width="5.5" stroke-linecap="round"/>
-    <rect x="84" y="103" width="32" height="36" rx="7" fill="${c.lock}" stroke="${c.lks}" stroke-width="4"/>
+    ${LOCK[s.lockStyle] ? LOCK[s.lockStyle](c) : `    <rect x="84" y="103" width="32" height="36" rx="7" fill="${c.lock}" stroke="${c.lks}" stroke-width="4"/>
     <rect x="84" y="103" width="32" height="36" rx="7" fill="url(#${u}g)" opacity=".4"/>
-    <circle cx="100" cy="118" r="4.8" fill="#1e293b"/><path d="M97.5 121V129Q97.5 131.5 100 131.5Q102.5 131.5 102.5 129V121Z" fill="#1e293b"/>`;
+    <circle cx="100" cy="118" r="4.8" fill="#1e293b"/><path d="M97.5 121V129Q97.5 131.5 100 131.5Q102.5 131.5 102.5 129V121Z" fill="#1e293b"/>`}`;
 
   return `<defs>${grad('b',c.body)}${grad('l',c.lid)}${grad('m',c.m)}
     <linearGradient id="${u}fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
@@ -587,8 +667,8 @@ function chest(s, u) {
     <radialGradient id="${u}sh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".6" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <radialGradient id="${u}rg"><stop offset="0" stop-color="${c.lid}" stop-opacity=".5"/><stop offset="1" stop-color="${c.lid}" stop-opacity="0"/></radialGradient>
     <pattern id="${u}w" width="30" height="12" patternUnits="userSpaceOnUse"><path d="M0 3Q8 1 15 3T30 3M0 8Q8 6 15 8T30 8" stroke="rgba(0,0,0,.1)" stroke-width=".8" fill="none"/></pattern>
-    <clipPath id="${u}c"><path d="${lidPath}"/></clipPath></defs>
-    ${fx.includes('glow') ? `<ellipse cx="100" cy="95" rx="125" ry="100" fill="url(#${u}rg)"/>` : ''}
+    <clipPath id="${u}c"><path d="${lidPath}"/></clipPath><clipPath id="${u}bc"><rect x="35" y="88" width="130" height="94" rx="14"/></clipPath></defs>
+    ${fx.includes('glow') ? `<ellipse cx="100" cy="95" rx="125" ry="100" fill="url(#${u}rg)"><animate attributeName="opacity" values=".65;1;.65" dur="3s" repeatCount="indefinite"/></ellipse>` : ''}
     <ellipse cx="100" cy="188" rx="80" ry="11" fill="url(#${u}sh)"/>
     ${backFx}${body}${inside}<g class="fxa">${bodyFx}</g>${lid}${lock}`;
 }
@@ -596,7 +676,8 @@ const previewSVG = s => `<svg class="prev" viewBox="-30 -50 260 300" preserveAsp
 
 /* ============ СОСТОЯНИЕ ============ */
 const KEY = 'boxOfSecretsState_v29';
-const DEF = { coins:0, opened:0, ownedSkins:['default'], equippedSkin:'default', ownedBoosts:[], currentTab:'skins', invTab:'skins', sfxVolume:.7, musicVolume:.5, showLuck:true, vibration:true, bpLevel:0, bpXP:0, bpPremium:false, claimedFree:[], claimedPremium:[], currentWorld:1, quests:QUESTS };
+const DEF = { coins:0, opened:0, ownedSkins:['default'], equippedSkin:'default', ownedBoosts:[], currentTab:'skins', invTab:'skins', sfxVolume:.7, musicVolume:.5, showLuck:true, vibration:true, bpLevel:0, bpXP:0, multiUntil:0, questPeriod:0, bpPremium:false, claimedFree:[], claimedPremium:[], currentWorld:1, quests:QUESTS, econVer:2 };
+const ECON_VER = 2, ECON_COIN_CAP = 10000; // сохранения без econVer — до пересмотра экономики: монеты урезаются до 10 000 один раз
 function loadState() {
   try {
     const raw = localStorage.getItem(KEY) || localStorage.getItem('boxOfSecretsState_v28');
@@ -614,6 +695,9 @@ function loadState() {
     m.showLuck = s.showLuck !== false; m.vibration = s.vibration !== false;
     m.bpLevel = Number(s.bpLevel) || 0; m.bpXP = Number(s.bpXP) || 0;
     m.bpPremium = !!s.bpPremium;
+    m.econVer = Number(s.econVer) || 0;
+    if (m.econVer < ECON_VER) { window.__econCapped = !(m.coins <= ECON_COIN_CAP); m.coins = m.coins <= ECON_COIN_CAP ? m.coins : ECON_COIN_CAP; m.econVer = ECON_VER; }
+    m.multiUntil = Number(s.multiUntil) || 0; m.questPeriod = Number(s.questPeriod) || 0;
     m.bpSeason = Number(s.bpSeason) || 1;
     m.claimedFree = Array.isArray(s.claimedFree) ? s.claimedFree : [];
     m.claimedPremium = Array.isArray(s.claimedPremium) ? s.claimedPremium : [];
@@ -637,8 +721,8 @@ function toggleMap() {
 function selectWorld(id, el) {
   const world = WORLDS[id];
   if (!world) return;
-  if (state.coins < world.req) {
-    toast(`Нужно ${world.req} монет для открытия`, 'error');
+  if (state.opened < world.req) {
+    toast(`Открой ещё ${world.req - state.opened} ящиков (всего ${world.req})`, 'error');
     return;
   }
   state.currentWorld = id;
@@ -726,13 +810,27 @@ function applySkin(id) {
 
 /* ============ ЯЩИК ПАСС ============ */
 /* Если начался новый сезон, прогресс пасса и квесты начинаются заново */
+function syncQuests() {
+  if (state.questPeriod === questPeriod()) return false;
+  state.questPeriod = questPeriod();
+  state.quests = QUESTS.map(q => ({ ...q, current: 0, done: false }));
+  save();
+  return true;
+}
+function tickQuestTimer() {
+  if (syncQuests() && screens.battlepass.classList.contains('active')) { renderBP(); toast('Квесты обновились!', 'success'); }
+  const el = $('quest-timer'); if (!el) return;
+  const s = Math.max(0, Math.floor((nextQuestReset() - Date.now()) / 1000)), p = n => String(n).padStart(2, '0');
+  el.textContent = `Обновятся через ${p(Math.floor(s / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`;
+}
 function syncBPSeason() {
+  syncQuests();
   const sn = currentSeason();
   if (state.bpSeason !== sn.id) {
     state.bpSeason = sn.id;
     state.bpLevel = 0; state.bpXP = 0; state.bpPremium = false;
     state.claimedFree = []; state.claimedPremium = [];
-    state.quests = QUESTS.map(q => ({ ...q, current: 0, done: false }));
+    state.quests = QUESTS.map(q => ({ ...q, current: 0, done: false })); state.questPeriod = questPeriod();
     BP_REWARDS = buildRewards(sn.id); bpRewardsSeason = sn.id;
     save();
     return true;
@@ -803,8 +901,8 @@ function renderBP() {
     buyBtn.textContent = 'Премиум активен';
     buyBtn.disabled = true;
   } else {
-    buyBtn.textContent = 'Купить Премиум за 2500 🪙';
-    buyBtn.disabled = state.coins < 2500;
+    buyBtn.textContent = 'Купить Премиум за 3000 🪙';
+    buyBtn.disabled = state.coins < BP_PRICE;
   }
 
   // Квесты
@@ -821,6 +919,7 @@ function renderBP() {
     `;
     qList.appendChild(el);
   });
+  tickQuestTimer();
 }
 
 // Клик по наградам в пассе
@@ -904,8 +1003,8 @@ function addBPXP(amount) {
 $('bp-buy-btn').addEventListener('click', () => {
   if (syncBPSeason()) { renderBP(); return; }
   if (state.bpPremium) return;
-  if (state.coins < 2500) { toast('Не хватает монет', 'error'); Sound.error(); return; }
-  state.coins -= 2500; state.bpPremium = true;
+  if (state.coins < BP_PRICE) { toast('Не хватает монет', 'error'); Sound.error(); return; }
+  state.coins -= BP_PRICE; state.bpPremium = true;
   save(); updateAll(); renderBP();
   toast('Премиум Ящик Пасс активирован!', 'success'); Sound.purchase(); burst();
 });
@@ -927,7 +1026,7 @@ function skinCard(s) {
     : owned ? `<button class="buy equip" data-a="equip" data-id="${s.id}">Надеть</button>`
     : s.bpOnly ? `<button class="buy" disabled style="background:linear-gradient(180deg,#2a1b3d,#150a22);color:#fff;">Пропуск</button>`
     : `<button class="buy" data-a="buy-skin" data-id="${s.id}" ${can ? '' : 'disabled'}>${can ? 'Купить' : 'Мало монет'}</button>`;
-  el.innerHTML = `<div class="pw">${previewSVG(s)}</div><div class="iname">${s.name}</div><div class="idesc">${s.desc}</div><div class="price ${s.price ? '' : 'free'}">${s.bpOnly ? 'Только в БП' : s.price ? '🪙 ' + s.price : 'Бесплатно'}</div>${btn}`;
+  el.innerHTML = `<div class="pw">${previewSVG(s)}</div><div class="iname">${s.name}</div><div class="rar" style="color:${RARITY[s.rarity].c}">${RARITY[s.rarity].n}</div><div class="idesc">${s.desc}</div><div class="price ${s.price ? '' : 'free'}">${s.bpOnly ? 'Только в БП' : s.price ? '🪙 ' + s.price : 'Бесплатно'}</div>${btn}`;
   return el;
 }
 function boostCard(b) {
@@ -945,7 +1044,7 @@ function renderShop() {
   $('shop-coins').textContent = state.coins;
   document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === state.currentTab));
   shopGrid.innerHTML = '';
-  const availableSkins = SKINS.filter(s => !s.secret && !s.bpOnly);
+  const availableSkins = SKINS.filter(s => !s.secret && !s.bpOnly).sort((a, b) => a.price - b.price);
   (state.currentTab === 'skins' ? availableSkins.map(skinCard) : BOOSTS.map(boostCard)).forEach(c => shopGrid.appendChild(c));
 }
 function renderInventory() {
@@ -1026,7 +1125,7 @@ function applyDevCode(code) {
     state.bpLevel = 30;
     save(); updateAll(); renderShop(); renderInventory(); updateMulti(); setupAuto(); renderBP();
     toast('Код разработчика активирован! Всё разблокировано.', 'success');
-    Sound.epic(); burst(); vibrate(100);
+    Sound.epic(); burst(); vibrate([140, 50, 140, 50, 240]);
   } else { toast('Неверный код разработчика', 'error'); Sound.error(); }
 }
 
@@ -1051,26 +1150,32 @@ function getWorldMult() {
 function pickReward() {
   const t = REWARDS.map(r => ({ ...r }));
   const lv = hasBoost('lucky2') ? 2 : hasBoost('lucky') ? 1 : 0;
-  const tables = [null, [14,18,22,20,15,7,4], [6,10,18,22,22,14,8]];
+  const tables = [null, [20,20,20,17,13,7,3], [16,19,20,18,15,8,4]];
   if (lv) t.forEach((r, i) => r.chance = tables[lv][i]);
   let roll = Math.random() * t.reduce((s, r) => s + r.chance, 0);
   for (const r of t) { roll -= r.chance; if (roll <= 0) return r; }
   return t[t.length - 1];
 }
 function rollReward() {
-  const r = pickReward(), m = hasBoost('x3coins') ? 3 : hasBoost('x2coins') ? 2 : 1;
+  const r = pickReward(), m = hasBoost('x3coins') ? 2 : hasBoost('x2coins') ? 1.5 : 1;
   return { ...r, coins: Math.floor(r.coins * m * getWorldMult()) };
 }
 function updateMulti() {
   const n = hasBoost('multi100') ? 100 : hasBoost('multi25') ? 25 : hasBoost('multi10') ? 10 : 0;
   multiBtn.classList.toggle('on', !!n);
   if (n) { multiBtn.textContent = `⚡ Открыть ${n} ящиков`; multiBtn.dataset.amount = n; }
+  tickMulti();
+}
+function tickMulti() {
+  const left = (state.multiUntil || 0) - Date.now();
+  if (left > 0 && multiBtn.dataset.amount) { multiBtn.disabled = true; multiBtn.dataset.cd = '1'; multiBtn.textContent = `⏳ ${Math.ceil(left / 1000)} с`; }
+  else if (multiBtn.dataset.cd) { multiBtn.dataset.cd = ''; multiBtn.disabled = busy; updateMulti(); }
 }
 function setupAuto() {
   clearInterval(autoTimer); autoTimer = null;
-  if (hasBoost('auto')) autoTimer = setInterval(() => { if (!busy && screens.game.classList.contains('active')) openOnce(); }, 30000);
+  if (hasBoost('auto')) autoTimer = setInterval(() => { if (!busy && screens.game.classList.contains('active')) openOnce(); }, AUTO_MS);
 }
-function setBusy(v) { busy = v; boxEl.classList.toggle('busy', v); multiBtn.disabled = v; }
+function setBusy(v) { busy = v; boxEl.classList.toggle('busy', v); multiBtn.disabled = v || Date.now() < (state.multiUntil || 0); }
 function lidOpen() {
   if (!lidEl) return;
   lidEl.style.transform = 'translateY(-30px) rotate(-11deg)';
@@ -1092,13 +1197,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 function shake() { boxEl.classList.remove('shake'); void boxEl.getBoundingClientRect(); boxEl.classList.add('shake'); }
 
 function updateQuests(type, val) {
+  syncQuests();
   let changed = false;
   state.quests.forEach(q => {
     if (q.done || q.current >= q.total) return;
-    if (q.id === 'open5' || q.id === 'open20') {
+    if (q.id.startsWith('open')) {
       if (type === 'open') { q.current += val; changed = true; }
     }
-    if (q.id === 'coins500') {
+    if (q.id.startsWith('coins')) {
       if (type === 'coins') { q.current += val; changed = true; }
     }
     if (q.current > q.total) q.current = q.total;
@@ -1113,15 +1219,15 @@ async function openOnce() {
   const r = rollReward();
   state.coins += r.coins; state.opened++; save(); updateAll(); showPop(r);
   r.type === 'epic' ? Sound.epic() : r.coins > 0 ? Sound.win() : Sound.lose();
-  vibrate(20);
+  vibrate(r.type === 'epic' ? [110, 40, 110, 40, 200] : r.coins >= 40 ? [80, 30, 100] : r.coins > 0 ? 70 : 45);
   if (r.coins > 0) { const b = boxEl.getBoundingClientRect(); confetti(b.left + b.width / 2, b.top + b.height / 3, Math.min(100, 16 + r.coins)); }
-  addBPXP(100);
+  addBPXP(BP_XP_PER_BOX);
   updateQuests('open', 1);
   updateQuests('coins', r.coins);
   await wait(420); lidClose(); boxEl.classList.remove('shake'); setBusy(false);
 }
 async function openMulti(n) {
-  if (busy) return;
+  if (busy || Date.now() < (state.multiUntil || 0)) return;
   setBusy(true); $('sum').textContent = 'Открываем...'; lidOpen();
   let total = 0; const counts = {};
   
@@ -1135,12 +1241,14 @@ async function openMulti(n) {
   save(); updateAll();
   $('sum').innerHTML = `<b>+${total} 🪙</b> ` + Object.entries(counts).map(([e, c]) => `${e}×${c}`).join(' · ');
   const b = boxEl.getBoundingClientRect(); confetti(b.left + b.width / 2, b.top + b.height / 3, 140);
-  toast(`+${total} 🪙 за ${n} ящиков`, 'success'); Sound.win(); vibrate(40);
-  addBPXP(n * 100);
+  toast(`+${total} 🪙 за ${n} ящиков`, 'success'); Sound.win(); vibrate([100, 40, 160]);
+  addBPXP(n * BP_XP_PER_BOX);
   updateQuests('open', n);
   updateQuests('coins', total);
   
-  await wait(300); lidClose(); boxEl.classList.remove('shake'); setBusy(false);
+  await wait(300); lidClose(); boxEl.classList.remove('shake');
+  setBusy(false);
+  state.multiUntil = Date.now() + (MULTI_CD[n] || 0); save(); tickMulti();
 }
 boxEl.addEventListener('click', openOnce);
 multiBtn.addEventListener('click', () => openMulti(parseInt(multiBtn.dataset.amount) || 10));
@@ -1181,10 +1289,13 @@ function toast(text, kind = '') {
 }
 
 /* ============ СТАРТ ============ */
-syncBPSeason();
+syncBPSeason(); save();
 Sound.sfx = state.sfxVolume; Sound.mus = state.musicVolume;
 applySkin(state.equippedSkin); updateAll(); updateMulti(); setupAuto(); renderBP(); switchScreen('menu');
+if (window.__econCapped) toast('Экономика обновлена: баланс ограничен до 10 000 🪙', 'error');
 setInterval(checkBPSeason, 30000);
+setInterval(tickMulti, 250);
+setInterval(tickQuestTimer, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkBPSeason(); });
 document.addEventListener('click', () => {
   Sound.init(); Sound.sfx = state.sfxVolume;
