@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Жизнь — об игре 🎄</title>
+<style>
+:root{--bg:#16213e;--bgimg:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);--surface:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--tx:#eaeaea;--mut:#9aa5b1;--accent:#f9c74f;--acc-tx:#1a1a2e;--title:#f9c74f;--btn:#f9c74f;--btn-tx:#1a1a2e;--btn-sh:0 4px 16px rgba(249,199,79,.3);--sh:none;--tile:rgba(255,255,255,.05);--r:16px;--font:'Segoe UI',system-ui,-apple-system,sans-serif;--fc:#d4b3ff}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--bg);background-image:var(--bgimg,none);background-attachment:fixed;color:var(--tx);font:16px/1.55 var(--font);padding:max(16px,env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:0 auto;display:grid;gap:16px}
+.hero{display:flex;gap:16px;align-items:center;padding:18px 0 10px}
+.icon-box{position:relative;flex:none;width:96px;height:96px;border:2px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:22%;background:var(--surface);display:grid;place-items:center;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 20px rgba(0,0,0,.5);transition:transform .15s ease-out,border-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.icon-box:active{transform:scale(.9)}
+.icon-box:active img{filter:brightness(.7)}
+@media (hover:hover){.icon-box:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 12px 25px color-mix(in srgb,var(--accent) 28%,transparent)}}
+.icon-box .ph{font-size:42px;opacity:.5}
+.icon-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--bg)}
+h1{font-family:var(--hfont,var(--font));font-weight:900;font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.1;color:var(--title)}
+.tag{color:var(--tagc,var(--mut));margin-top:6px}
+.play{display:block;text-align:center;padding:14px;border-radius:var(--r);font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--btn-tx);background:var(--btn);box-shadow:var(--btn-sh)}
+.play:active{transform:translateY(2px)}
+.facts{display:flex;gap:8px;flex-wrap:wrap}
+.fact{flex:1 1 90px;padding:10px 12px;border:1px solid var(--line);border-radius:calc(var(--r)*.65);background:var(--tile)}
+.fact small{display:block;color:var(--mut);font-size:.78rem}
+.fact b{font-size:1.15rem;color:var(--fc,var(--accent))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);color:var(--ctx,var(--tx))}
+h2,summary{font-size:1.12rem;font-weight:800;color:var(--ctitle,var(--title))}
+h2{margin-bottom:8px}
+.card p+p{margin-top:10px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary span{flex:1}
+summary em{font-style:normal;font-weight:600;font-size:.85rem;color:var(--mut);margin-right:10px}
+summary::after{content:"\25BE";transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+details[open] .body{animation:open .25s ease-out}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin-top:14px;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:flex;gap:12px}
+ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:var(--sr,50%);background:var(--accent);color:var(--acc-tx);font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.tip{margin-top:14px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--tile);border-radius:8px;color:var(--ctx,var(--tx))}
+.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
+.grid li{padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:calc(var(--r)*.6);background:var(--tile)}
+.grid b{display:block}
+.grid span{color:var(--mut);font-size:.9rem}
+.grid+p{margin-top:12px}
+.icon-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.age{align-self:stretch;display:grid;place-items:center;height:26px;border-radius:999px;background:var(--ac);color:var(--at);font-size:.95rem;font-weight:900;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.icon-box{width:80px;height:80px}}
+
+.card{border-left:4px solid #f9c74f}
+
+/* soul layer */
+.aur{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aur>i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.26;background:radial-gradient(circle,var(--accent),transparent 62%);animation:drift 22s ease-in-out infinite alternate}
+.aur>i:nth-child(1){left:-20vmax;top:-18vmax}
+.aur>i:nth-child(2){right:-25vmax;top:30vh;animation-duration:28s;animation-delay:-9s;opacity:.17}
+.aur>i:nth-child(3){left:10vw;bottom:-30vmax;animation-duration:34s;animation-delay:-15s;opacity:.14}
+@keyframes drift{to{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+.fl{position:absolute;bottom:-40px;font-size:var(--s,22px);opacity:0;animation:rise var(--d,16s) linear var(--w,0s) infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%,90%{opacity:.5}100%{transform:translate3d(var(--x,30px),-112vh,0) rotate(var(--r,40deg));opacity:0}}
+.icon-box{animation:bob 4.5s ease-in-out infinite,glow 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes glow{50%{box-shadow:0 10px 34px color-mix(in srgb,var(--accent) 50%,transparent)}}
+.icon-box:active{animation:none}
+@media (hover:hover){.icon-box:hover{animation:none}}
+h1{background:linear-gradient(100deg,var(--title) 25%,var(--accent) 48%,var(--title) 72%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+h1.nogr{background:none;-webkit-text-fill-color:currentColor;animation:hglow 3.4s ease-in-out infinite}
+@keyframes shine{to{background-position:-230% 0}}
+@keyframes hglow{50%{filter:drop-shadow(0 0 10px var(--accent))}}
+.play{position:relative;overflow:hidden;animation:pulse 2.8s ease-in-out infinite}
+.play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes pulse{50%{transform:scale(1.025)}}
+.play:active{animation:none}
+.tipbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:calc(var(--r)*.65);background:var(--tile);color:var(--mut);font-size:.93rem;min-height:48px}
+.tb-t{transition:opacity .25s}
+.fact b{font-variant-numeric:tabular-nums}
+h2::before{content:"";display:inline-block;width:6px;height:1em;margin-right:8px;vertical-align:-.14em;border-radius:3px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.js .rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (hover:hover){.card.rv.in{transition:transform .25s,box-shadow .25s;transition-delay:0s}.card.rv.in:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.live{margin:0 0 10px;padding:8px 12px;border-radius:calc(var(--r)*.5);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--line);font-size:.93rem}
+.live b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--tile);font-size:.9rem}
+.promo{padding:0;overflow:hidden}
+.promo>summary{padding:14px 18px}
+.promo>.body{padding:0 18px 18px}
+.promo>summary span{color:var(--accent)}
+.pnote{color:var(--mut);font-size:.92rem}
+.pr-g{margin:16px 0 2px;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.pr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:8px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:calc(var(--r)*.6);background:var(--tile)}
+.pr-c{font:700 .98rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;word-break:break-all}
+.pr-r{color:var(--mut);font-size:.88rem;margin-top:2px}
+.pr-cp{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--tile);color:var(--tx);font-size:1.05rem;cursor:pointer}
+.pr-cp:active,.pr-c:active{transform:scale(.92)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:60;padding:10px 16px;border-radius:999px;background:var(--accent);color:var(--acc-tx);font-weight:800;font-size:.92rem;transition:.25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bs{position:fixed;z-index:50;pointer-events:none;font-size:22px}
+
+/* new year layer */
+body{padding-top:calc(max(16px,env(safe-area-inset-top)) + 28px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 90px rgba(190,225,255,.16),inset 0 -70px 90px -55px rgba(255,255,255,.28)}
+.aur>i:nth-child(2){background:radial-gradient(circle,#e63946,transparent 62%)}
+.aur>i:nth-child(3){background:radial-gradient(circle,#2fbf71,transparent 62%)}
+.lights{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:34px;display:flex;justify-content:space-between;padding:0 8px;margin:0;list-style:none;pointer-events:none;z-index:30}
+.lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:linear-gradient(90deg,#16301f,#2d5a43,#16301f)}
+.lights li{position:relative;margin-top:4px;width:9px;height:14px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:var(--bc);box-shadow:0 0 10px 2px var(--bc);animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.23s)}
+.lights li::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#2c3e35;border-radius:1px}
+@keyframes tw{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+.card{position:relative}
+.card::after{content:"";position:absolute;left:10px;right:10px;top:0;height:9px;pointer-events:none;background:radial-gradient(circle at 12px 0,rgba(255,255,255,.92) 8px,transparent 9px) 0 0/24px 100% repeat-x;border-radius:0 0 8px 8px;opacity:.88}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd div{padding:10px 4px;border:1px solid var(--line);border-radius:calc(var(--r)*.5);background:var(--tile)}
+.cd b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.cd small{color:var(--mut)}
+.gr{font-size:1.05rem}
+</style>
+</head>
+<body>
+<ul class="lights" aria-hidden="true"><li style="--bc:#ff4d4d;--i:0"></li><li style="--bc:#ffd166;--i:1"></li><li style="--bc:#2fbf71;--i:2"></li><li style="--bc:#4db8ff;--i:3"></li><li style="--bc:#ff8ad8;--i:4"></li><li style="--bc:#ff4d4d;--i:5"></li><li style="--bc:#ffd166;--i:6"></li><li style="--bc:#2fbf71;--i:7"></li><li style="--bc:#4db8ff;--i:8"></li><li style="--bc:#ff8ad8;--i:9"></li><li style="--bc:#ff4d4d;--i:10"></li><li style="--bc:#ffd166;--i:11"></li><li style="--bc:#2fbf71;--i:12"></li><li style="--bc:#4db8ff;--i:13"></li><li style="--bc:#ff8ad8;--i:14"></li><li style="--bc:#ff4d4d;--i:15"></li><li style="--bc:#ffd166;--i:16"></li><li style="--bc:#2fbf71;--i:17"></li><li style="--bc:#4db8ff;--i:18"></li><li style="--bc:#ff8ad8;--i:19"></li><li style="--bc:#ff4d4d;--i:20"></li><li style="--bc:#ffd166;--i:21"></li></ul>
+
+<main>
+<header class="hero">
+<div class="icon-col"><a class="icon-box" id="life-icon" href="life.html" aria-label="Играть: Жизнь"><span class="ph" aria-hidden="true">🌱</span><img src="life-icon-newyear.png" alt="" onerror="this.style.display='none'"></a>
+<span class="age" style="--ac:#e5383b;--at:#ffffff" role="img" aria-label="Возрастная категория 18+">18+</span></div>
+<div><h1>Жизнь</h1><p class="tag">Симулятор судьбы — от рождения до итога</p></div>
+</header>
+<a class="play" href="life.html">Играть</a>
+<section class="card"><h2>🎄 До Нового года</h2><div class="cd" data-ny></div></section>
+<section class="card"><h2>🎄 Новогодняя жизнь</h2><p>В игре есть достижение «🎄 Новый год».</p></section>
+
+<div class="facts"><div class="fact"><small>Старт</small><b>случайная судьба</b></div><div class="fact"><small>Финал</small><b>итог жизни</b></div><div class="fact"><small>Стран</small><b>40</b></div><div class="fact"><small>Достижений</small><b>110</b></div></div>
+<section class="card"><h2>Об игре</h2><p>Текстовый симулятор жизни. Ты рождаешься в случайной стране, с полом, семьёй и стартовыми условиями. Каждый год приносит событие, и каждый выбор меняет исход.</p><p>В конце получаешь итог жизни с достижениями и рекордами, а историю можно скачать. Игра содержит взрослые темы.</p></section>
+
+<details class="card"><summary>Как играть</summary><div class="body"><ol class="steps"><li><span>Нажми «Родиться». Если стартовые условия не нравятся, нажми «Перебросить».</span></li><li><span>Введи имя персонажа и нажми «Начать жизнь».</span></li><li><span>Читай событие и выбирай один из вариантов. Возраст растёт вместе с твоими решениями.</span></li><li><span>Следи за здоровьем, счастьем и деньгами. Если денег не хватает, можно взять в долг 50.</span></li><li><span>Когда условия подходят, появятся кнопки предложить партнёру ребёнка или усыновить его.</span></li><li><span>В конце смотри итог, достижения и рекорды. Затем скачай итог или нажми «Прожить ещё раз».</span></li></ol><p class="tip">Меню ☰ на главном экране хранит сохранение: экспорт и импорт прогресса одним кодом.</p></div></details>
+<section class="card"><h2>Что влияет на судьбу</h2><ul class="grid"><li style="--c:#90be6d"><b>❤️ Здоровье</b><span>Слабое здоровье сокращает жизнь.</span></li><li style="--c:#f8961e"><b>😊 Счастье</b><span>Растёт от близких и удачных решений.</span></li><li style="--c:#f9c74f"><b>💰 Деньги</b><span>Долг можно взять, но придётся отдавать.</span></li><li style="--c:#d4b3ff"><b>💼 Работа</b><span>Профессия и карьера, от уборщика и грузчика до успеха.</span></li><li style="--c:#e056fd"><b>💞 Отношения</b><span>Партнёр, дети и усыновление.</span></li></ul></section>
+
+<section class="card"><h2>40 стран</h2><p>Страна рождения задаёт стартовые деньги, здоровье, счастье и образование, так что каждая жизнь начинается по-своему.</p><div class="chips"><span>🇮🇷 Иран</span><span>🇺🇸 Америка</span><span>🇷🇺 Россия</span><span>🇧🇾 Беларусь</span><span>🇨🇳 Китай</span><span>🇫🇷 Франция</span><span>🇮🇳 Индия</span><span>🇯🇵 Япония</span><span>🇦🇿 Азербайджан</span><span>🇰🇿 Казахстан</span><span>🇰🇵 Северная Корея</span><span>🇰🇷 Южная Корея</span><span>🇲🇽 Мексика</span><span>🇮🇹 Италия</span><span>🇪🇬 Египет</span><span>🇫🇮 Финляндия</span><span>🇦🇫 Афганистан</span><span>🇹🇷 Турция</span><span>🇵🇰 Пакистан</span><span>🇵🇹 Португалия</span><span>🇩🇿 Алжир</span><span>🇸🇴 Сомали</span><span>🇻🇳 Вьетнам</span><span>🇦🇷 Аргентина</span><span>🇧🇷 Бразилия</span><span>🇬🇪 Грузия</span><span>🇦🇺 Австралия</span><span>🇨🇭 Швейцария</span><span>🇷🇸 Сербия</span><span>🇩🇪 Германия</span><span>🇹🇲 Туркменистан</span><span>🇮🇸 Исландия</span><span>🇵🇱 Польша</span><span>🇿🇦 ЮАР</span><span>🇳🇪 Нигер</span><span>🇬🇷 Греция</span><span>🇲🇬 Мадагаскар</span><span>🇸🇪 Швеция</span><span>🇳🇴 Норвегия</span><span>🇩🇰 Дания</span></div></section>
+<details class="card"><summary><span>Достижения</span><em>110</em></summary><div class="body"><p>В игре 110 достижений, которые открываются по ходу жизни. Вот часть из них:</p><div class="chips"><span>💰 Богач</span><span>❤️ Долгожитель</span><span>😊 Счастливчик</span><span>🎓 Эрудит</span><span>👨‍👩‍👧 Многодетный</span><span>✈️ Эмигрант</span><span>🛡️ Выживший</span><span>⚖️ Гармония</span><span>🥲 Скромная жизнь</span><span>💕 Нашёл любовь</span><span>🌈 Принял себя</span><span>🤫 Тайная жизнь</span><span>🔥 Смельчак</span><span>👶 Родитель</span><span>👨‍👩‍👧‍👦 Многодетный родитель</span><span>👯 Двойня</span></div></div></details>
+</main>
+<script>
+(()=>{
+const CFG={"e": ["🌱", "🕊️", "❄️", "🎄", "🎁", "⭐", "🔔", "🎅"], "t": ["🎄 С наступающим! Загляни в блок «Новогодние события».", "В игре 40 стран с разными стартовыми условиями.", "Достижений в игре: 110.", "Если денег не хватает, можно взять в долг 50.", "Сохранение лежит в меню ☰: экспорт и импорт одним кодом."]};
+const D=document,B=D.body,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+B.classList.add('js');
+const au=D.createElement('div');au.className='aur';au.innerHTML='<i></i><i></i><i></i>';B.prepend(au);
+if(!RM)for(let i=0;i<12;i++){const f=D.createElement('span');f.className='fl';f.textContent=CFG.e[i%CFG.e.length];f.style.cssText=`left:${Math.random()*96}vw;--s:${16+Math.random()*20}px;--d:${14+Math.random()*14}s;--w:${-Math.random()*20}s;--x:${(Math.random()-.5)*120}px;--r:${(Math.random()-.5)*160}deg`;au.appendChild(f)}
+const pl=D.querySelector('.play');
+if(pl&&CFG.t.length){const tb=D.createElement('div');tb.className='tipbar';tb.innerHTML='<span>💡</span><span class="tb-t"></span>';pl.after(tb);const tt=tb.lastChild;let k=Math.random()*CFG.t.length|0;const show=()=>{tt.style.opacity=0;setTimeout(()=>{tt.textContent=CFG.t[k++%CFG.t.length];tt.style.opacity=1},RM?0:250)};show();setInterval(show,6500)}
+const T=s=>new Date(s+'T00:00:00').getTime();
+D.querySelectorAll('[data-seasons]').forEach(el=>{try{const S=JSON.parse(el.dataset.seasons),n=Date.now(),dl=t=>Math.max(1,Math.ceil((t-n)/864e5)),c=S.find(s=>n<T(s.end));el.innerHTML=!c?'Сезон завершён. Скоро будет новый.':c.st&&n<T(c.st)?`Скоро: <b>${c.n}</b> · старт через ${dl(T(c.st))} дн.`:`Сейчас идёт: <b>${c.n}</b> · осталось ${dl(T(c.end))} дн.`}catch(_){}});
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+[...D.querySelectorAll('main>.facts,main>.card,main>.tipbar')].forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--dl',Math.min(i,5)*.07+'s');io?io.observe(el):el.classList.add('in')});
+if(!RM&&io){const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fio.unobserve(e.target);e.target.querySelectorAll('b').forEach(b=>{const m=b.textContent.match(/^(\d[\d ]*?)(\D.*)?$/);if(!m||/^[–-]/.test(m[2]||''))return;const sp=m[1].includes(' '),end=+m[1].replace(/ /g,''),suf=m[2]||'';if(end<3)return;const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-p,3)));b.textContent=(sp?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):v)+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}),{threshold:.6});const f=D.querySelector('.facts');f&&fio.observe(f)}
+const tst=D.createElement('div');tst.className='toast';B.appendChild(tst);let tm;
+const note=t=>{tst.textContent=t;tst.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tst.classList.remove('on'),1800)};
+const copy=t=>{const fb=()=>{const a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';B.appendChild(a);a.select();try{D.execCommand('copy')}catch(_){}a.remove();note('Скопировано: '+t)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>note('Скопировано: '+t),fb):fb()};
+D.addEventListener('click',e=>{const c=e.target.closest('[data-code]');if(c)copy(c.dataset.code)});
+const burst=(x,y)=>{for(let i=0;i<7;i++){const s=D.createElement('span');s.className='bs';s.textContent=CFG.e[Math.random()*CFG.e.length|0];s.style.left=x+'px';s.style.top=y+'px';B.appendChild(s);const a=Math.random()*6.28,d=40+Math.random()*60;s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-30}px)) scale(1.2) rotate(${(Math.random()-.5)*120}deg)`,opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}};
+if(!RM)D.addEventListener('pointerdown',e=>{if(!e.target.closest('a,summary,button,input'))burst(e.clientX,e.clientY)});
+})();
+</script>
+<script>
+(()=>{
+const D=document,B=D.body,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=D.querySelector('[data-ny]');
+if(el){const h2=el.parentNode.querySelector('h2'),pad=n=>String(n).padStart(2,'0');let bs=null;
+const tick=()=>{const n=new Date(),y=n.getFullYear();
+if(n.getMonth()===0&&n.getDate()<=7){h2.textContent='🎉 С Новым '+y+' годом!';el.innerHTML='<p class="gr" style="grid-column:1/-1">Пусть этот год будет удачным!</p>';bs=null;return}
+const t=new Date(n.getMonth()===0?y:y+1,0,1)-n,d=Math.floor(t/864e5),v=[d,Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60];
+if(!bs){el.innerHTML=['дн','ч','мин','сек'].map(l=>`<div><b></b><small>${l}</small></div>`).join('');bs=el.querySelectorAll('b')}
+bs.forEach((b,i)=>b.textContent=i?pad(v[i]):v[i])};
+tick();setInterval(tick,1000)}
+if(RM)return;
+const c=D.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45';B.appendChild(c);
+const x=c.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);let W,H;
+const rs=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+const F=[...Array(Math.round(Math.min(90,W/9)))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.9+.35,s:Math.random()*6.28,w:Math.random()*.02+.005}));
+let on=true;D.addEventListener('visibilitychange',()=>{on=!D.hidden;if(on)loop()});
+function loop(){if(!on)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const f of F){f.y+=f.v;f.s+=f.w;f.x+=Math.sin(f.s)*.5;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}requestAnimationFrame(loop)}
+loop();
+})();
+</script>
+</body>
+</html>

@@ -54,6 +54,55 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 @media (max-width:420px){.icon-box{width:80px;height:80px}}
 
 .card,.play,.fact,.icon-box{border:3px solid #2b1d4a}.icon-box:hover{border-color:#2b1d4a}.play{border-radius:14px}h1{text-shadow:3px 3px 0 #2b1d4a}.fact{background:#f6efdc;color:#0d1f1a;box-shadow:3px 3px 0 #2b1d4a}.fact small{color:#4b5a50}.icon-box{background:#f6efdc;box-shadow:4px 4px 0 #2b1d4a}@media (hover:hover){.icon-box:hover{box-shadow:6px 6px 0 #2b1d4a}}.grid li{border-width:2px;border-left-width:6px;border-color:#2b1d4a;border-left-color:var(--c)}
+
+/* soul layer */
+.aur{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aur>i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.26;background:radial-gradient(circle,var(--accent),transparent 62%);animation:drift 22s ease-in-out infinite alternate}
+.aur>i:nth-child(1){left:-20vmax;top:-18vmax}
+.aur>i:nth-child(2){right:-25vmax;top:30vh;animation-duration:28s;animation-delay:-9s;opacity:.17}
+.aur>i:nth-child(3){left:10vw;bottom:-30vmax;animation-duration:34s;animation-delay:-15s;opacity:.14}
+@keyframes drift{to{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+.fl{position:absolute;bottom:-40px;font-size:var(--s,22px);opacity:0;animation:rise var(--d,16s) linear var(--w,0s) infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%,90%{opacity:.5}100%{transform:translate3d(var(--x,30px),-112vh,0) rotate(var(--r,40deg));opacity:0}}
+.icon-box{animation:bob 4.5s ease-in-out infinite,glow 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes glow{50%{box-shadow:0 10px 34px color-mix(in srgb,var(--accent) 50%,transparent)}}
+.icon-box:active{animation:none}
+@media (hover:hover){.icon-box:hover{animation:none}}
+h1{background:linear-gradient(100deg,var(--title) 25%,var(--accent) 48%,var(--title) 72%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+h1.nogr{background:none;-webkit-text-fill-color:currentColor;animation:hglow 3.4s ease-in-out infinite}
+@keyframes shine{to{background-position:-230% 0}}
+@keyframes hglow{50%{filter:drop-shadow(0 0 10px var(--accent))}}
+.play{position:relative;overflow:hidden;animation:pulse 2.8s ease-in-out infinite}
+.play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes pulse{50%{transform:scale(1.025)}}
+.play:active{animation:none}
+.tipbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:calc(var(--r)*.65);background:var(--tile);color:var(--mut);font-size:.93rem;min-height:48px}
+.tb-t{transition:opacity .25s}
+.fact b{font-variant-numeric:tabular-nums}
+h2::before{content:"";display:inline-block;width:6px;height:1em;margin-right:8px;vertical-align:-.14em;border-radius:3px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.js .rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (hover:hover){.card.rv.in{transition:transform .25s,box-shadow .25s;transition-delay:0s}.card.rv.in:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.live{margin:0 0 10px;padding:8px 12px;border-radius:calc(var(--r)*.5);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--line);font-size:.93rem}
+.live b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--tile);font-size:.9rem}
+.promo{padding:0;overflow:hidden}
+.promo>summary{padding:14px 18px}
+.promo>.body{padding:0 18px 18px}
+.promo>summary span{color:var(--accent)}
+.pnote{color:var(--mut);font-size:.92rem}
+.pr-g{margin:16px 0 2px;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.pr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:8px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:calc(var(--r)*.6);background:var(--tile)}
+.pr-c{font:700 .98rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;word-break:break-all}
+.pr-r{color:var(--mut);font-size:.88rem;margin-top:2px}
+.pr-cp{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--tile);color:var(--tx);font-size:1.05rem;cursor:pointer}
+.pr-cp:active,.pr-c:active{transform:scale(.92)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:60;padding:10px 16px;border-radius:999px;background:var(--accent);color:var(--acc-tx);font-weight:800;font-size:.92rem;transition:.25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bs{position:fixed;z-index:50;pointer-events:none;font-size:22px}
 </style>
 </head>
 <body>
@@ -64,12 +113,38 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 <div><h1>Весёлая ферма</h1><p class="tag">Лови яйца с полки и не дай им упасть</p></div>
 </header>
 <a class="play" href="Funny%20farm.html">Играть</a>
-<div class="facts"><div class="fact"><small>Героев</small><b>14</b></div><div class="fact"><small>Уровней</small><b>5</b></div><div class="fact"><small>Режимы</small><b>Соло / Дуо</b></div></div>
+<div class="facts"><div class="fact"><small>Героев</small><b>14</b></div><div class="fact"><small>Уровней</small><b>5</b></div><div class="fact"><small>Режимы</small><b>Соло / Дуо</b></div><div class="fact"><small>Языки</small><b>RU / EN / 中文</b></div></div>
 <section class="card"><h2>Об игре</h2><p>Аркада про ловлю яиц. Они падают с полки, а ты управляешь героем и подставляешь его под яйца, пока ни одно не разбилось.</p><p>Играть можно одному или вдвоём в режиме «Дуо». Герои различаются способностями, а за яйца в магазине и Яй-пассе открываются скины, питомец и особое яйцо.</p></section>
 
 <details class="card"><summary>Как играть</summary><div class="body"><ol class="steps"><li><span>Выбери режим: «Соло» или «Дуо» для двоих игроков.</span></li><li><span>Выбери уровень и героя. У каждого героя своя скорость и способность.</span></li><li><span>Лови яйца, пока они не упали. Серия пойманных подряд растит множитель очков.</span></li><li><span>Гнилые яйца не лови, а розовые лечат.</span></li><li><span>Набери нужное число очков, чтобы пройти уровень и открыть следующий.</span></li></ol><p class="tip">Если пройти уровни, откроются бонусный уровень и Гусь. В «Питомце» нужно греть, кормить и гладить вылупившегося друга.</p></div></details>
 <section class="card"><h2>Уровни и цели</h2><ul class="grid"><li style="--c:#6fdc7e"><b>🏠 Ферма</b><span>Набери 400 очков.</span></li><li style="--c:#5cc3ff"><b>💧 Озеро</b><span>Набери 800 очков.</span></li><li style="--c:#ffcf8a"><b>🏜️ Пустыня</b><span>Набери 1300 очков.</span></li><li style="--c:#c2431f"><b>🌋 Вулкан</b><span>Набери 1900 очков.</span></li><li style="--c:#ff9a5c"><b>✨ Бонус</b><span>Набери 3500 очков.</span></li></ul><p>Герои: Курочка, Петух, Синица, Черепаха, Крокодил, Лягушка, Змея, Орёл, Страус, Дракон, Ящерица, Феникс, Ультра Феникс и Гусь. Способности: Золотое касание, Рывок, Прыжок, Огонь, Замедление, Магнит и Пасть.</p></section>
 
+<details class="card"><summary><span>Яй-пасс</span><em>30 уровней</em></summary><div class="body"><p class="live" data-seasons='[{"n": "Год гуся", "end": "2026-12-01"}, {"n": "Новогоднее яйцо", "end": "2027-01-01"}]'></p><p>30 уровней, на каждый нужно 150 опыта. Премиум-трек открывается за 1200 🪙.</p><ul class="grid"><li style="--c:#ffd34d"><b>Год гуся</b><span>Скины героев по уровням, особое яйцо на 15-м и Гусь в смокинге на 30-м.</span></li><li style="--c:#ff6b6b"><b>Новогоднее яйцо</b><span>Красное яйцо для питомца на 15-м уровне премиума и Курочка-Санта на 30-м.</span></li></ul></div></details>
+<section class="card"><h2>Питомец</h2><p>Особое яйцо выдаёт Яй-пасс. Из него вылупляется друг, который растёт по трём стадиям: малыш, подросток и взрослый. Его нужно согревать, кормить и гладить, а ещё можно покрутить и поиграть с ним.</p><p>В режиме «Дуо» у каждого игрока свой питомец.</p></section>
+<section class="card"><h2>Скины героев</h2><ul class="grid"><li style="--c:#d6a15a"><b>🤠 Ковбой</b><span>300 🪙</span></li><li style="--c:#7dd3ff"><b>🧊 Ледяной</b><span>400 🪙</span></li><li style="--c:#a78bfa"><b>🥷 Ниндзя</b><span>450 🪙</span></li><li style="--c:#ffd700"><b>👑 Королевский</b><span>700 🪙</span></li></ul><p>Скины Смокинг и монокль, а также Санта выдаются только в Яй-пассе.</p></section>
+<section class="card"><h2>Умения героев</h2><ul class="grid"><li style="--c:#ffd34d"><b>Золотое касание</b><span>Гусь</span></li><li style="--c:#7dd3ff"><b>Рывок</b><span>Синица и Орёл</span></li><li style="--c:#5ee6a0"><b>Прыжок</b><span>Лягушка и Страус</span></li><li style="--c:#ff7a3d"><b>Огонь</b><span>Дракон</span></li><li style="--c:#8fb0d9"><b>Замедление</b><span>Черепаха</span></li><li style="--c:#a855f7"><b>Магнит</b><span>Змея</span></li><li style="--c:#ff6b6b"><b>Пасть</b><span>Крокодил</span></li><li style="--c:#ffb454"><b>Слепота ×2</b><span>Феникс</span></li><li style="--c:#ff8ad8"><b>Полёт</b><span>Ультра Феникс</span></li></ul><p>Игра работает на русском, английском и китайском. Язык меняется в настройках.</p></section>
 </main>
+<script>
+(()=>{
+const CFG={"e": ["🥚", "🐔", "🪿", "🐣", "⭐", "🌽"], "t": ["Серия пойманных яиц растит множитель очков.", "Розовые яйца лечат, а гнилые ловить не нужно.", "В режиме «Дуо» открыты все уровни.", "Питомца нужно греть, кормить и гладить."]};
+const D=document,B=D.body,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+B.classList.add('js');D.querySelector('h1').classList.add('nogr');
+const au=D.createElement('div');au.className='aur';au.innerHTML='<i></i><i></i><i></i>';B.prepend(au);
+if(!RM)for(let i=0;i<12;i++){const f=D.createElement('span');f.className='fl';f.textContent=CFG.e[i%CFG.e.length];f.style.cssText=`left:${Math.random()*96}vw;--s:${16+Math.random()*20}px;--d:${14+Math.random()*14}s;--w:${-Math.random()*20}s;--x:${(Math.random()-.5)*120}px;--r:${(Math.random()-.5)*160}deg`;au.appendChild(f)}
+const pl=D.querySelector('.play');
+if(pl&&CFG.t.length){const tb=D.createElement('div');tb.className='tipbar';tb.innerHTML='<span>💡</span><span class="tb-t"></span>';pl.after(tb);const tt=tb.lastChild;let k=Math.random()*CFG.t.length|0;const show=()=>{tt.style.opacity=0;setTimeout(()=>{tt.textContent=CFG.t[k++%CFG.t.length];tt.style.opacity=1},RM?0:250)};show();setInterval(show,6500)}
+const T=s=>new Date(s+'T00:00:00').getTime();
+D.querySelectorAll('[data-seasons]').forEach(el=>{try{const S=JSON.parse(el.dataset.seasons),n=Date.now(),dl=t=>Math.max(1,Math.ceil((t-n)/864e5)),c=S.find(s=>n<T(s.end));el.innerHTML=!c?'Сезон завершён. Скоро будет новый.':c.st&&n<T(c.st)?`Скоро: <b>${c.n}</b> · старт через ${dl(T(c.st))} дн.`:`Сейчас идёт: <b>${c.n}</b> · осталось ${dl(T(c.end))} дн.`}catch(_){}});
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+[...D.querySelectorAll('main>.facts,main>.card,main>.tipbar')].forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--dl',Math.min(i,5)*.07+'s');io?io.observe(el):el.classList.add('in')});
+if(!RM&&io){const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fio.unobserve(e.target);e.target.querySelectorAll('b').forEach(b=>{const m=b.textContent.match(/^(\d[\d ]*?)(\D.*)?$/);if(!m||/^[–-]/.test(m[2]||''))return;const sp=m[1].includes(' '),end=+m[1].replace(/ /g,''),suf=m[2]||'';if(end<3)return;const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-p,3)));b.textContent=(sp?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):v)+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}),{threshold:.6});const f=D.querySelector('.facts');f&&fio.observe(f)}
+const tst=D.createElement('div');tst.className='toast';B.appendChild(tst);let tm;
+const note=t=>{tst.textContent=t;tst.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tst.classList.remove('on'),1800)};
+const copy=t=>{const fb=()=>{const a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';B.appendChild(a);a.select();try{D.execCommand('copy')}catch(_){}a.remove();note('Скопировано: '+t)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>note('Скопировано: '+t),fb):fb()};
+D.addEventListener('click',e=>{const c=e.target.closest('[data-code]');if(c)copy(c.dataset.code)});
+const burst=(x,y)=>{for(let i=0;i<7;i++){const s=D.createElement('span');s.className='bs';s.textContent=CFG.e[Math.random()*CFG.e.length|0];s.style.left=x+'px';s.style.top=y+'px';B.appendChild(s);const a=Math.random()*6.28,d=40+Math.random()*60;s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-30}px)) scale(1.2) rotate(${(Math.random()-.5)*120}deg)`,opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}};
+if(!RM)D.addEventListener('pointerdown',e=>{if(!e.target.closest('a,summary,button,input'))burst(e.clientX,e.clientY)});
+})();
+</script>
 </body>
 </html>

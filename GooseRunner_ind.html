@@ -53,6 +53,55 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 @media (max-width:420px){.icon-box{width:80px;height:80px}}
 
 .card,.fact{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}h1{font-weight:800}.hero{position:relative;padding-bottom:20px}.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#f4e6c3 0 24px,transparent 24px 40px);opacity:.6}
+
+/* soul layer */
+.aur{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aur>i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.26;background:radial-gradient(circle,var(--accent),transparent 62%);animation:drift 22s ease-in-out infinite alternate}
+.aur>i:nth-child(1){left:-20vmax;top:-18vmax}
+.aur>i:nth-child(2){right:-25vmax;top:30vh;animation-duration:28s;animation-delay:-9s;opacity:.17}
+.aur>i:nth-child(3){left:10vw;bottom:-30vmax;animation-duration:34s;animation-delay:-15s;opacity:.14}
+@keyframes drift{to{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+.fl{position:absolute;bottom:-40px;font-size:var(--s,22px);opacity:0;animation:rise var(--d,16s) linear var(--w,0s) infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%,90%{opacity:.5}100%{transform:translate3d(var(--x,30px),-112vh,0) rotate(var(--r,40deg));opacity:0}}
+.icon-box{animation:bob 4.5s ease-in-out infinite,glow 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes glow{50%{box-shadow:0 10px 34px color-mix(in srgb,var(--accent) 50%,transparent)}}
+.icon-box:active{animation:none}
+@media (hover:hover){.icon-box:hover{animation:none}}
+h1{background:linear-gradient(100deg,var(--title) 25%,var(--accent) 48%,var(--title) 72%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+h1.nogr{background:none;-webkit-text-fill-color:currentColor;animation:hglow 3.4s ease-in-out infinite}
+@keyframes shine{to{background-position:-230% 0}}
+@keyframes hglow{50%{filter:drop-shadow(0 0 10px var(--accent))}}
+.play{position:relative;overflow:hidden;animation:pulse 2.8s ease-in-out infinite}
+.play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes pulse{50%{transform:scale(1.025)}}
+.play:active{animation:none}
+.tipbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:calc(var(--r)*.65);background:var(--tile);color:var(--mut);font-size:.93rem;min-height:48px}
+.tb-t{transition:opacity .25s}
+.fact b{font-variant-numeric:tabular-nums}
+h2::before{content:"";display:inline-block;width:6px;height:1em;margin-right:8px;vertical-align:-.14em;border-radius:3px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.js .rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (hover:hover){.card.rv.in{transition:transform .25s,box-shadow .25s;transition-delay:0s}.card.rv.in:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.live{margin:0 0 10px;padding:8px 12px;border-radius:calc(var(--r)*.5);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--line);font-size:.93rem}
+.live b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--tile);font-size:.9rem}
+.promo{padding:0;overflow:hidden}
+.promo>summary{padding:14px 18px}
+.promo>.body{padding:0 18px 18px}
+.promo>summary span{color:var(--accent)}
+.pnote{color:var(--mut);font-size:.92rem}
+.pr-g{margin:16px 0 2px;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.pr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:8px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:calc(var(--r)*.6);background:var(--tile)}
+.pr-c{font:700 .98rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;word-break:break-all}
+.pr-r{color:var(--mut);font-size:.88rem;margin-top:2px}
+.pr-cp{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--tile);color:var(--tx);font-size:1.05rem;cursor:pointer}
+.pr-cp:active,.pr-c:active{transform:scale(.92)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:60;padding:10px 16px;border-radius:999px;background:var(--accent);color:var(--acc-tx);font-weight:800;font-size:.92rem;transition:.25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bs{position:fixed;z-index:50;pointer-events:none;font-size:22px}
 </style>
 </head>
 <body>
@@ -63,12 +112,39 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 <div><h1>Goose Runner</h1><p class="tag">Забег по мирам от Goose Games</p></div>
 </header>
 <a class="play" href="GooseRunner.html">Играть</a>
-<div class="facts"><div class="fact"><small>Дорожек</small><b>3</b></div><div class="fact"><small>Локаций</small><b>4</b></div><div class="fact"><small>Сложностей</small><b>4</b></div></div>
+<div class="facts"><div class="fact"><small>Дорожек</small><b>3</b></div><div class="fact"><small>Локаций</small><b>4</b></div><div class="fact"><small>Сложностей</small><b>4</b></div><div class="fact"><small>Персонажей</small><b>5</b></div></div>
+<details class="card promo"><summary><span>🎁 Промокоды</span><em>1 код</em></summary><div class="body"><p class="pnote">Вводится в игре. Регистр не важен, код работает один раз.</p><div class="pr"><div><button class="pr-c" data-code="goosegames9m">goosegames9m</button><div class="pr-r">Персонаж «Гусь в смокинге» со щитом</div></div><button class="pr-cp" data-code="goosegames9m" aria-label="Скопировать код goosegames9m">⧉</button></div></div></details>
+
 <section class="card"><h2>Об игре</h2><p>Трёхмерный раннер: герой бежит вперёд по трём дорожкам, собирает предметы и уворачивается от препятствий. Забег ведёт через разные миры, а итоговый рекорд измеряется в метрах.</p><p>На монеты покупаются персонажи со своими способностями и усилители. Есть и сезонный Новогодний пасс с бесплатной и премиум-наградами.</p></section>
 
 <details class="card"><summary>Как играть</summary><div class="body"><ol class="steps"><li><span>Нажми «Играть». Забег стартует сразу.</span></li><li><span>Меняй дорожку стрелками ← → или свайпом в сторону. ↑ — прыжок, ↓ — скольжение.</span></li><li><span>Собирай предметы, их счётчик с 🪙 виден сверху. Врезался в препятствие — забег окончен.</span></li><li><span>Между забегами открой «Персонажи» или «Усилители» и потрать накопленные монеты.</span></li><li><span>В настройках выбери сложность от «Легко» до «Кошмар» и подстрой чувствительность свайпа.</span></li></ol><p class="tip">Если свайпы срабатывают не с первого раза, подними чувствительность: тогда хватит более короткого движения.</p></div></details>
 <section class="card"><h2>Локации</h2><ul class="grid"><li style="--c:#78c24d"><b>🌾 Ферма</b><span>Зелёные луга и просёлочная дорога.</span></li><li style="--c:#5a1370"><b>🎰 Казино</b><span>Неоновая ночь и пурпурный асфальт.</span></li><li style="--c:#ff9d3a"><b>🌻 Поле подсолнухов</b><span>Золотой закат над полем.</span></li><li style="--c:#f6a9d0"><b>🌸 Лес сакуры</b><span>Розовые кроны и мягкий свет.</span></li></ul><p>Персонажи: Торговец (магнит, 0 🪙), Пришелец (радар, 300 🪙), Кот J (ловкость, 600 🪙). Усилители: Щит (60), Магнит (60) и Рывок на старте (90).</p></section>
 
+<section class="card"><h2>Персонажи</h2><ul class="grid"><li style="--c:#7dd3ff"><b>🧔 Торговец</b><span>Магнит: подбирает предметы из соседних дорожек. Доступен сразу.</span></li><li style="--c:#5ee6a0"><b>👽 Пришелец</b><span>Радар: время замедляется рядом с препятствиями. 300 🪙.</span></li><li style="--c:#ffb454"><b>🐱 Кот J</b><span>Ловкость: прыгает выше и быстрее меняет дорожку. 600 🪙.</span></li><li style="--c:#ffe49a"><b>🪿 Гусь в смокинге</b><span>Щит: переживает одно столкновение за забег. Только по промокоду.</span></li><li style="--c:#ff6b6b"><b>🎅 Санта</b><span>Подарки: на 10% больше монет за забег. Награда Новогоднего пасса.</span></li></ul></section>
+<details class="card"><summary><span>Новогодний пасс</span><em>30 уровней</em></summary><div class="body"><p class="live" data-seasons='[{"n": "Новогодний пасс", "st": "2026-12-01", "end": "2027-01-01"}]'></p><p>30 уровней, на каждый нужно 500 опыта. Премиум-трек стоит 1200 🪙. Опыт даёт каждый забег: четверть пройденной дистанции плюс по 2 за предмет.</p><p>Бесплатные и премиум-награды открываются по уровням. Персонаж Санта ждёт на самом верху.</p></div></details>
+<section class="card"><h2>Усилители</h2><ul class="grid"><li style="--c:#6fc3ff"><b>🛡 Щит · 60 🪙</b><span>Переживает одно столкновение за забег.</span></li><li style="--c:#ff6b6b"><b>🧲 Магнит · 60 🪙</b><span>25 секунд притягивает предметы.</span></li><li style="--c:#ffb454"><b>⚡ Рывок на старте · 90 🪙</b><span>Ускорение в начале забега.</span></li></ul></section>
 </main>
+<script>
+(()=>{
+const CFG={"e": ["🪿", "🪙", "🌾", "🌸", "🎰", "🌻"], "t": ["Опыт Новогоднего пасса даёт каждый забег.", "Санта добавляет 10% монет за забег.", "Если свайпы срабатывают не сразу, подними чувствительность в настройках.", "Щит переживает одно столкновение за забег."]};
+const D=document,B=D.body,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+B.classList.add('js');
+const au=D.createElement('div');au.className='aur';au.innerHTML='<i></i><i></i><i></i>';B.prepend(au);
+if(!RM)for(let i=0;i<12;i++){const f=D.createElement('span');f.className='fl';f.textContent=CFG.e[i%CFG.e.length];f.style.cssText=`left:${Math.random()*96}vw;--s:${16+Math.random()*20}px;--d:${14+Math.random()*14}s;--w:${-Math.random()*20}s;--x:${(Math.random()-.5)*120}px;--r:${(Math.random()-.5)*160}deg`;au.appendChild(f)}
+const pl=D.querySelector('.play');
+if(pl&&CFG.t.length){const tb=D.createElement('div');tb.className='tipbar';tb.innerHTML='<span>💡</span><span class="tb-t"></span>';pl.after(tb);const tt=tb.lastChild;let k=Math.random()*CFG.t.length|0;const show=()=>{tt.style.opacity=0;setTimeout(()=>{tt.textContent=CFG.t[k++%CFG.t.length];tt.style.opacity=1},RM?0:250)};show();setInterval(show,6500)}
+const T=s=>new Date(s+'T00:00:00').getTime();
+D.querySelectorAll('[data-seasons]').forEach(el=>{try{const S=JSON.parse(el.dataset.seasons),n=Date.now(),dl=t=>Math.max(1,Math.ceil((t-n)/864e5)),c=S.find(s=>n<T(s.end));el.innerHTML=!c?'Сезон завершён. Скоро будет новый.':c.st&&n<T(c.st)?`Скоро: <b>${c.n}</b> · старт через ${dl(T(c.st))} дн.`:`Сейчас идёт: <b>${c.n}</b> · осталось ${dl(T(c.end))} дн.`}catch(_){}});
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+[...D.querySelectorAll('main>.facts,main>.card,main>.tipbar')].forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--dl',Math.min(i,5)*.07+'s');io?io.observe(el):el.classList.add('in')});
+if(!RM&&io){const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fio.unobserve(e.target);e.target.querySelectorAll('b').forEach(b=>{const m=b.textContent.match(/^(\d[\d ]*?)(\D.*)?$/);if(!m||/^[–-]/.test(m[2]||''))return;const sp=m[1].includes(' '),end=+m[1].replace(/ /g,''),suf=m[2]||'';if(end<3)return;const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-p,3)));b.textContent=(sp?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):v)+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}),{threshold:.6});const f=D.querySelector('.facts');f&&fio.observe(f)}
+const tst=D.createElement('div');tst.className='toast';B.appendChild(tst);let tm;
+const note=t=>{tst.textContent=t;tst.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tst.classList.remove('on'),1800)};
+const copy=t=>{const fb=()=>{const a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';B.appendChild(a);a.select();try{D.execCommand('copy')}catch(_){}a.remove();note('Скопировано: '+t)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>note('Скопировано: '+t),fb):fb()};
+D.addEventListener('click',e=>{const c=e.target.closest('[data-code]');if(c)copy(c.dataset.code)});
+const burst=(x,y)=>{for(let i=0;i<7;i++){const s=D.createElement('span');s.className='bs';s.textContent=CFG.e[Math.random()*CFG.e.length|0];s.style.left=x+'px';s.style.top=y+'px';B.appendChild(s);const a=Math.random()*6.28,d=40+Math.random()*60;s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-30}px)) scale(1.2) rotate(${(Math.random()-.5)*120}deg)`,opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}};
+if(!RM)D.addEventListener('pointerdown',e=>{if(!e.target.closest('a,summary,button,input'))burst(e.clientX,e.clientY)});
+})();
+</script>
 </body>
 </html>

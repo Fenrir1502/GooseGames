@@ -1493,6 +1493,29 @@
       max-width: 700px; margin: 0 auto; width: 100%;
     }
   }
+
+.gg-target{position:absolute;z-index:7;font-size:44px;cursor:pointer;padding:8px;animation:ggBob 1.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,255,255,.6))}
+@keyframes ggBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+#ach-btn,#w-btn{width:48px;height:48px;border-radius:50%;background:rgba(10,30,15,.6);border:2px solid rgba(120,200,120,.5);font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+#gg-panel{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:16px}
+.gg-card{background:rgba(15,35,22,.97);border:1.5px solid rgba(120,200,120,.4);border-radius:16px;padding:18px;max-width:380px;width:100%;max-height:80vh;display:flex;flex-direction:column;gap:12px;text-align:center}
+.gg-body{overflow-y:auto;text-align:left;font-size:14px;line-height:1.5}
+.gg-ach{display:flex;gap:10px;padding:8px;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:6px}
+.gg-ach.off{opacity:.45}
+#gg-toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:150;background:rgba(15,35,22,.95);border:1px solid rgba(120,200,120,.5);border-radius:12px;padding:10px 16px;font-size:14px;display:none;max-width:90%;text-align:center}
+#bg::after{content:'';position:absolute;inset:0;pointer-events:none;transition:background .8s}
+#bg[data-zone="1"]::after{background:linear-gradient(180deg,rgba(255,235,170,.14),transparent 60%)}
+#bg[data-zone="2"]::after{background:radial-gradient(circle at 80% 10%,rgba(255,190,100,.2),transparent 50%)}
+#bg[data-zone="3"]::after{background:linear-gradient(180deg,rgba(110,140,190,.22),rgba(60,70,90,.18))}
+#bg[data-zone="4"]::after{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 45% 60%,#cfe,transparent),radial-gradient(1.5px 1.5px at 85% 55%,#fff,transparent),linear-gradient(180deg,rgba(20,20,70,.35),transparent)}
+.gg-box{background:rgba(255,255,255,.07);border:1px solid rgba(120,200,120,.3);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5}
+.gg-b{margin:2px 3px;padding:6px 12px;border-radius:8px;border:1px solid rgba(120,200,120,.5);background:rgba(20,50,30,.7);color:inherit;font-size:13px;cursor:pointer}
+.gg-b.on{background:rgba(90,200,110,.5)}.gg-b:disabled{opacity:.4;cursor:default}
+.gg-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+#gg-weather{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.gg-drop{position:absolute;top:-30px;font-size:14px;opacity:.7;animation:ggFall linear infinite}
+@keyframes ggFall{to{transform:translateY(110vh)}}
+#gg-weather.w-drought{background:rgba(255,160,40,.14)}#gg-weather.w-storm{background:rgba(30,30,70,.25)}
 </style>
 </head>
 <body>
@@ -1549,6 +1572,7 @@
     <div id="specialization"></div>
     <div id="actives-mount"></div>
     <div id="zone-filter"></div>
+    <div id="gg-shop"></div>
     <div id="upgrade-list"></div>
   </div>
 </div>
@@ -1725,7 +1749,8 @@ const SETTINGS_KEY = 'photosynthesis_settings_v1';
 const ACTIVE_KEY = 'photosynthesis_active';
 const KIRA_KEY = 'photosynthesis_kira_visible';
 const KIRA_CONFIG_KEY = 'photosynthesis_kira_config_v1';
-const DEV_CODE = 'GGGG1502';
+function _h(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+const DEV_HASH = 2191919805;
 
 const GAME_START_MINUTES = 8 * 60;
 
@@ -1757,7 +1782,7 @@ function createDefaultState() {
     totalGoldenLeaves: 0, bestEnergy: 0,
     activeBuffs: [], activeCooldowns: {},
     _kiraFirstBuy: false, _kiraFirstCrit: false,
-    _kiraGoldenSeen: false, _kiraPermSeen: false,
+    _kiraGoldenSeen: false, _kiraPermSeen: false, ach: {}, pestKills: 0, eventsCaught: 0, rebirths: 0, prot: {},
   };
 }
 
@@ -1780,7 +1805,7 @@ function isDaytime() {
 }
 
 function getDayBonus() {
-  return isDaytime() ? 1.5 : 1.0;
+  const h = getGameHour(); return (h === 5 || h === 17) ? 1.25 : (isDaytime() ? 1.5 : 1.0);
 }
 
 // ============================================================
@@ -2074,7 +2099,7 @@ function loadRace(raceId) {
       _kiraFirstBuy: !!data._kiraFirstBuy,
       _kiraFirstCrit: !!data._kiraFirstCrit,
       _kiraGoldenSeen: !!data._kiraGoldenSeen,
-      _kiraPermSeen: !!data._kiraPermSeen,
+      _kiraPermSeen: !!data._kiraPermSeen, ach: (data.ach && typeof data.ach === 'object') ? data.ach : {}, pestKills: Number.isFinite(data.pestKills) ? data.pestKills : 0, eventsCaught: Number.isFinite(data.eventsCaught) ? data.eventsCaught : 0, rebirths: Math.max(0, Math.min(11, data.rebirths | 0)), prot: (data.prot && typeof data.prot === 'object') ? data.prot : {},
     };
 
     const now = Date.now();
@@ -2134,15 +2159,15 @@ function load() {
   const now = Date.now();
   for (const raceId of RACE_ORDER) {
     const r = plantsData[raceId];
-    const elapsed = Math.min(now - r.lastSaveAt, 2 * 3600 * 1000);
+    const elapsed = Math.min(now - r.lastSaveAt, offlineCapMs(r));
     if (elapsed > 5000) {
       const savedState = state, savedBuffs = activeBuffs, savedCD = activeCooldowns;
       state = r; activeBuffs = r.activeBuffs; activeCooldowns = r.activeCooldowns;
-      const offlineEPS = getEPS();
+      const offlineEPS = getEPS() / getDayBonus() * 1.25 + getAutoClickRate() * getClickPower();
       state = savedState; activeBuffs = savedBuffs; activeCooldowns = savedCD;
       const offlineGain = offlineEPS * (elapsed / 1000);
       if (offlineGain > 0) {
-        r.energy += offlineGain; r.totalEarned += offlineGain;
+        r.energy += offlineGain; r.totalEarned += offlineGain; if (raceId === activePlant) window._offline = { secs: elapsed / 1000, gain: offlineGain, cap: offlineCapMs(r) / 1000, capped: (now - r.lastSaveAt) > offlineCapMs(r) };
       }
     }
   }
@@ -2186,7 +2211,7 @@ function getGlobalMult() {
   let m = 1;
   for (const u of UPGRADES) if (u.globalMult && (state.bought[u.id] || 0) > 0) m *= Math.pow(u.globalMult, (state.bought[u.id] || 0));
   for (const b of activeBuffs) if (b.effect.type === 'global') m *= b.effect.mult;
-  m *= getPermanentMult('global');
+  m *= getPermanentMult('global') * achMult();
   return m;
 }
 
@@ -2226,7 +2251,7 @@ function getEPS() {
   cleanBuffs();
   let eps = getBaseEPS() * getGlobalMult() * getPathMults().eps * getPermanentMult('eps') * getEpsMultFromUpgrades();
   for (const b of activeBuffs) if (b.effect.type === 'eps') eps *= b.effect.mult;
-  eps *= getDayBonus();
+  eps *= getDayBonus() * pestMult() * weather.m;
   return eps;
 }
 
@@ -2244,7 +2269,7 @@ function getClickMult() {
 
 function getClickPower() {
   cleanBuffs();
-  let power = (1 + getClickFlat()) * getClickMult() * getGlobalMult() * getPathMults().click * getPermanentMult('click');
+  let power = Math.pow(2, state.rebirths || 0) * (1 + getClickFlat()) * getClickMult() * getGlobalMult() * getPathMults().click * getPermanentMult('click');
   for (const b of activeBuffs) if (b.effect.type === 'click') power *= b.effect.mult;
   return power;
 }
@@ -3069,18 +3094,20 @@ function buyBoost(b) {
 // ДЕЙСТВИЯ
 // ============================================================
 function buyUpgrade(u) {
-  const cost = getUpgradeCost(u);
+  let cost = getUpgradeCost(u);
   if (cost === null || state.energy < cost) { AudioSys.error(); return; }
-  state.energy -= cost;
-  state.bought[u.id] = (state.bought[u.id] || 0) + 1;
+  const want = buyMode === 'max' ? Infinity : buyMode;
+  for (let n = 0; n < want && cost !== null && state.energy >= cost; n++) {
+    state.energy -= cost; state.bought[u.id] = (state.bought[u.id] || 0) + 1; cost = getUpgradeCost(u);
+  }
   AudioSys.purchase(u.rarity);
 
   if (kiraVisible) {
     if (!state._kiraFirstBuy) {
       state._kiraFirstBuy = true;
-      showKiraBubble('🎉 Первое улучшение! Поздравляю, ты на верном пути!', 5000);
+      showKiraBubble('🎉 Первое улучшение! Я так рада за тебя, у тебя всё получается!', 5000);
     } else if (Math.random() < 0.15) {
-      const praises = ['🌿 Отлично!', '👏 Восхитительно!', '💚 Молодец!', '✨ Растение чувствует твою заботу!'];
+      const praises = kiraVoice().praise.concat(['✨ Растение чувствует твою заботу!']);
       showKiraBubble(praises[Math.floor(Math.random() * praises.length)], 3500);
     }
   }
@@ -3173,7 +3200,7 @@ function confirmReset() {
 // КОД РАЗРАБОТЧИКА
 // ============================================================
 function applyDevCode(code) {
-  if (code !== DEV_CODE) {
+  if (_h(code) !== DEV_HASH) {
     AudioSys.error();
     showKiraBubble('❌ Неверный код', 2500);
     return;
@@ -3246,6 +3273,273 @@ function gameLoop(now) {
 // ============================================================
 // ФОН / ИНИЦИАЛИЗАЦИЯ
 // ============================================================
+// ============================================================
+// ОБНОВЛЕНИЕ: достижения, вредители, события, день/ночь, офлайн, Кира
+// ============================================================
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fmtT = sec => sec >= 3600 ? (sec / 3600).toFixed(1) + ' ч' : Math.max(1, Math.round(sec / 60)) + ' мин';
+function zoneOf(s) { let z = 0; for (let i = 0; i < ZONES.length; i++) if (s.totalEarned >= ZONES[i].threshold) z = i; return z; }
+function offlineCapMs(r) { return (2 + zoneOf(r)) * 3600 * 1000; }
+function toast(t, ms = 3500) { let e = document.getElementById('gg-toast'); if (!e) { e = document.createElement('div'); e.id = 'gg-toast'; document.body.appendChild(e); } e.textContent = t; e.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => e.style.display = 'none', ms); }
+function say(t, ms = 4000) { if (kiraVisible) showKiraBubble(t, ms); else toast(t, ms); }
+function panel(title, html) { let p = document.getElementById('gg-panel'); if (!p) { p = document.createElement('div'); p.id = 'gg-panel'; document.body.appendChild(p); } p.innerHTML = `<div class="gg-card"><h3>${title}</h3><div class="gg-body">${html}</div><button class="btn" style="padding:10px 30px;font-size:14px" onclick="this.closest('#gg-panel').style.display='none'">Закрыть</button></div>`; p.style.display = 'flex'; }
+
+// --- Достижения (каждое даёт постоянный бонус ко всему) ---
+const ACHS = [
+  { id: 'c100', n: 'Первые касания', d: '100 кликов', b: 0.01, f: s => s.totalClicks >= 100 },
+  { id: 'c2k', n: 'Садовник', d: '2 000 кликов', b: 0.02, f: s => s.totalClicks >= 2000 },
+  { id: 'c20k', n: 'Мастер кликов', d: '20 000 кликов', b: 0.03, f: s => s.totalClicks >= 20000 },
+  { id: 'e1m', n: 'Миллионер', d: '1M энергии за всё время', b: 0.02, f: s => s.totalEarned >= 1e6 },
+  { id: 'e1b', n: 'Миллиардер', d: '1B энергии за всё время', b: 0.03, f: s => s.totalEarned >= 1e9 },
+  { id: 'e1t', n: 'Магнат фотосинтеза', d: '1T энергии за всё время', b: 0.05, f: s => s.totalEarned >= 1e12 },
+  { id: 'z2', n: 'Хозяин комнаты', d: 'Дойти до зоны «Комната»', b: 0.02, f: s => zoneOf(s) >= 2 },
+  { id: 'z4', n: 'Покоритель планеты', d: 'Дойти до зоны «Планета»', b: 0.05, f: s => zoneOf(s) >= 4 },
+  { id: 'p10', n: 'Садовый страж', d: 'Прогнать 10 вредителей', b: 0.02, f: s => (s.pestKills || 0) >= 10 },
+  { id: 'p100', n: 'Истребитель', d: 'Прогнать 100 вредителей', b: 0.04, f: s => (s.pestKills || 0) >= 100 },
+  { id: 'ev25', n: 'Ловец удачи', d: 'Поймать 25 событий', b: 0.03, f: s => (s.eventsCaught || 0) >= 25 },
+  { id: 'up20', n: 'Коллекционер', d: 'Купить 20 улучшений', b: 0.02, f: s => Object.values(s.bought).reduce((a, n) => a + n, 0) >= 20 },
+];
+function achMult() { let m = 1; if (state.ach) for (const a of ACHS) if (state.ach[a.id]) m += a.b; return m; }
+function checkAch() {
+  for (const id of RACE_ORDER) {
+    const r = plantsData[id]; r.ach = r.ach || {};
+    for (const a of ACHS) if (!r.ach[a.id] && a.f(r)) {
+      r.ach[a.id] = true;
+      if (id === activePlant) { AudioSys.purchase('epic'); say(`🏆 ${kiraVoice().praise[1]} «${a.n}»: бонус +${Math.round(a.b * 100)}% ко всему!`, 5000); saveRace(id); }
+    }
+  }
+}
+function showAch() {
+  const got = state.ach || {};
+  const tot = ACHS.reduce((s, a) => s + (got[a.id] ? a.b : 0), 0);
+  panel(`🏆 Достижения · +${Math.round(tot * 100)}%`, ACHS.map(a => `<div class="gg-ach ${got[a.id] ? '' : 'off'}"><div>${got[a.id] ? '✅' : '🔒'}</div><div><b>${a.n}</b> <small>(+${Math.round(a.b * 100)}%)</small><br><small>${a.d}</small></div></div>`).join(''));
+}
+(function () {
+  const b = document.createElement('button'); b.id = 'ach-btn'; b.textContent = '🏆'; b.title = 'Достижения';
+  b.onclick = showAch; document.getElementById('top-left').appendChild(b);
+})();
+
+// --- Цели на экране: вредители и события зон ---
+let pestUntil = 0, nextPest = Date.now() + 45000, nextEvent = Date.now() + 70000, nextTip = Date.now() + 180000;
+function pestMult() { return (Date.now() < pestUntil && state === plantsData[activePlant]) ? 1 - pestPenalty() : 1; }
+function spawnTarget(icon, ttl, onTap, onMiss) {
+  if (currentScreen !== 'game') return false;
+  const el = document.createElement('div'); el.className = 'gg-target'; el.textContent = icon;
+  el.style.left = (8 + Math.random() * 75) + '%'; el.style.top = (18 + Math.random() * 45) + '%';
+  let done = false;
+  const end = hit => { if (done) return; done = true; el.remove(); hit ? onTap() : (onMiss && onMiss()); };
+  el.addEventListener('pointerdown', e => { e.stopPropagation(); end(true); });
+  document.getElementById('game').appendChild(el); setTimeout(() => end(false), ttl); return true;
+}
+function giveEnergy(g) { state.energy += g; state.totalEarned += g; }
+function pestPenalty() { return Math.max(0, 0.3 - 0.1 * ((state.prot && state.prot.net) || 0)); }
+function killPest(auto) {
+  state.pestKills = (state.pestKills || 0) + 1;
+  const g = Math.max(20, getEPS() * 30 + getClickPower() * 10); giveEnergy(g);
+  AudioSys.crit(); say((auto ? '🐞 Божья коровка поймала вредителя! +' : '✅ ' + kiraVoice().praise[0] + ' +') + formatNum(g), 2500); renderUI();
+}
+function pestGap() { return (1 + 0.25 * ((state.prot && state.prot.scare) || 0)) * (weather.id === 'rain' ? 1.5 : weather.id === 'drought' ? 0.7 : 1); }
+function spawnPest() {
+  if (currentScreen !== 'game') return;
+  if (Math.random() < 0.15 * ((state.prot && state.prot.bug) || 0)) { killPest(true); return; }
+  const icon = pick(!isDaytime() ? ['🦟', '🪲', '🦗'] : ['🐛', '🐌', '🐜']), V = kiraVoice();
+  if (spawnTarget(icon, 12000, () => killPest(false), () => {
+    const p = pestPenalty();
+    if (p > 0) { pestUntil = Date.now() + 30000; say(V.miss + ` Доход −${Math.round(p * 100)}% на 30 с.`, 4500); } else say('🕸️ Сетка не пустила вредителя к растению!', 3500);
+  })) say(icon + ' ' + V.pest, 3500);
+}
+const ZEVENTS = [
+  { i: '💧', n: 'Капля росы', sec: 60 },
+  { i: '☀️', n: 'Солнечный зайчик', buff: ['click', 3, 20000] },
+  { i: '🦋', n: 'Бабочка', buff: ['eps', 2, 30000] },
+  { i: '☁️', n: 'Дождевое облако', buff: ['eps', 3, 20000] },
+  { i: '☄️', n: 'Метеор', sec: 300 },
+];
+const FIREFLY = { i: '✨', n: 'Светлячок', sec: 120 };
+function spawnEvent() {
+  const ev = (!isDaytime() && Math.random() < 0.5) ? FIREFLY : ZEVENTS[getZone()];
+  spawnTarget(ev.i, 9000, () => {
+    state.eventsCaught = (state.eventsCaught || 0) + 1; AudioSys.buff();
+    if (ev.buff) {
+      const [t, m, d] = ev.buff, id = 'golden_' + t, now = Date.now(), ex = activeBuffs.find(b => b.id === id);
+      if (ex) ex.expiresAt = Math.max(ex.expiresAt, now) + d; else activeBuffs.push({ id, expiresAt: now + d, effect: { type: t, mult: m } });
+      say(`${ev.i} ${ev.n}: ×${m} к ${t === 'eps' ? 'доходу' : 'клику'} на ${d / 1000} с!`);
+    } else { const g = Math.max(30, getEPS() * ev.sec); giveEnergy(g); say(`${ev.i} ${ev.n}: +${formatNum(g)} энергии!`); }
+    renderUI();
+  });
+}
+
+// --- Кира: советы по ситуации ---
+function bestBuy() {
+  let best = null; const z = getZone();
+  for (const u of UPGRADES) {
+    if (!u.eps || u.zone > z) continue;
+    const c = getUpgradeCost(u); if (c === null) continue;
+    const g = u.eps * getZoneBoost(u.zone) * (1 + getSynergyBonus(u)), pay = c / g;
+    if (!best || pay < best.pay) best = { u, c, pay, g };
+  }
+  return best;
+}
+const _ukc = updateKiraContent;
+updateKiraContent = function (isUserClick) {
+  _ukc(isUserClick);
+  const b = document.getElementById('kira-body'), lv = kiraConfig.hintLevel;
+  if (!b) return;
+  b.insertAdjacentHTML('afterbegin', `<div class="kira-tip" style="border-left-color:#ff9fc4"><div>${kiraVoice().care}</div></div>`);
+  if (lv === 'low') return;
+  const tip = (t, x) => `<div class="kira-tip"><div class="kira-tip-title">${t}</div><div>${x}</div></div>`;
+  let h = '', bb = bestBuy();
+  if (bb) {
+    const m = getBaseEPS() > 0 ? getEPS() / getBaseEPS() : 1, mins = bb.c / (bb.g * m) / 60;
+    h += tip('Что купить', `Самое выгодное сейчас — «${bb.u.name}» (${formatNum(bb.c)})` + (lv === 'high' ? `, окупится примерно за ${mins < 1 ? 'минуту' : Math.round(mins) + ' мин'}.` : '.') + (bb.c <= state.energy ? ' Тебе уже хватает!' : ''));
+  }
+  h += tip(isDaytime() ? 'День' : 'Ночь', isDaytime() ? 'Доход ×1.5. Вредителей мало, но события зон случаются.' : 'Доход ×1, зато светлячки дают много энергии, а вредители ходят чаще. Держи палец наготове!');
+  if (lv === 'high') {
+    const got = ACHS.filter(a => state.ach && state.ach[a.id]).length;
+    h += tip('Достижения и офлайн', `Открыто ${got} из ${ACHS.length} достижений (кнопка 🏆). Пока тебя нет, растение копит энергию до ${fmtT(offlineCapMs(state) / 1000)}; лимит растёт с каждой зоной.`);
+  }
+  b.insertAdjacentHTML('beforeend', h);
+};
+
+// --- Офлайн при возврате в приложение ---
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (!hiddenAt) return;
+  const away = (Date.now() - hiddenAt) / 1000; hiddenAt = 0;
+  if (away < 30) return;
+  let shown = 0;
+  for (const id of RACE_ORDER) {
+    const r = plantsData[id], sv = [state, activeBuffs, activeCooldowns];
+    state = r; activeBuffs = r.activeBuffs || []; activeCooldowns = r.activeCooldowns || {};
+    const secs = Math.min(away, offlineCapMs(r) / 1000);
+    const g = (getEPS() / getDayBonus() * 1.25 + getAutoClickRate() * getClickPower()) * secs;
+    [state, activeBuffs, activeCooldowns] = sv;
+    r.energy += g; r.totalEarned += g; if (id === activePlant) shown = g;
+  }
+  if (shown > 0 && away >= 60) panel('🌙 Пока тебя не было', `Прошло ${fmtT(away)}.<br>Растение накопило <b>+${formatNum(shown)}</b> энергии.`);
+});
+
+// --- Голос Киры зависит от скина ---
+const VOICE = {
+  '👩‍🔬': { pest: 'Ой, вредитель! Давай вместе, смахни его.', miss: 'Ничего страшного, мы просто учимся.', day: '🌅 Доброе утро! Доход ×1.5, вредителей меньше.', night: '🌙 Ночь. Доход ×1, зато светлячки щедрее. Не волнуйся.', praise: ['Умница!', 'Какое чудесное открытие!'], care: '🔬 Я рядом. Растению не нужна спешка, только твоя забота. У тебя отлично получается.' },
+  '👩‍🎤': { pest: 'Эй, незваный гость! Прогони его, у тебя точно выйдет!', miss: 'Ничего, одна фальшивая нота не портит песню!', day: '🌅 Новый день, новый ритм! Доход ×1.5.', night: '🌙 Ночной концерт! Доход ×1, светлячки как софиты.', praise: ['Ты зажигаешь!', 'Это бис!'], care: '🎸 Я твоя главная поклонница. Не торопись, ты отлично ведёшь наш хит.' },
+  '🧛‍♀️': { pest: 'Тсс… кто-то крадётся к растению. Мягко прогони его.', miss: 'Тише-тише, это пустяк. Тени отступят.', day: '🌅 Солнце вернулось, мне чуть жмурко, но с тобой не страшно. Доход ×1.5.', night: '🌙 Моё любимое время. Доход ×1, светлячки поют для тебя.', praise: ['Как это чудесно…', 'Растение тянется к тебе.'], care: '🌙 Днём или ночью, я рядом. Отдыхай, когда нужно: растение подождёт.' },
+  '🧙‍♀️': { pest: 'Ох, нежеланный гость! Взмахни пальцем, и его нет.', miss: 'Не грусти, у любой магии бывают осечки.', day: '🌅 Утро, магия светлеет. Доход ×1.5.', night: '🌙 Звёзды проснулись. Доход ×1, светлячки несут волшебство.', praise: ['Волшебно!', 'Магия растёт с твоей заботой.'], care: '✨ Я с тобой. Любому чуду нужно время, и у тебя всё получится.' },
+  '👩‍🎨': { pest: 'Ах, пятнышко на нашей картине! Смахни его.', miss: 'Ничего, любой мазок можно поправить.', day: '🌅 Свет утра такой нежный! Доход ×1.5.', night: '🌙 Ночные краски глубокие и тёплые. Доход ×1, светлячки как искры.', praise: ['Какая красота!', 'Настоящее искусство!'], care: '🎨 Я рядом. Спешить некуда, мы рисуем это растение вместе.' },
+  '👮‍♀️': { pest: 'Нарушитель у растения! Я прикрою, смахни его.', miss: 'Всё под контролем, вместе справимся.', day: '🌅 Смена началась спокойно. Доход ×1.5.', night: '🌙 Ночной дозор. Доход ×1, вредители активнее, но я рядом.', praise: ['Отличная работа!', 'Горжусь тобой!'], care: '🛡️ Я на посту и присматриваю за тобой. Не переутомляйся, отдыхать тоже важно.' },
+  '👩‍⚕️': { pest: 'Растению грозит беда! Помоги ему, смахни вредителя.', miss: 'Не переживай, растение быстро поправится.', day: '🌅 Доброе утро! Растение здорово. Доход ×1.5.', night: '🌙 Время отдыха. Доход ×1, светлячки щедрые. Береги себя.', praise: ['Прекрасно!', 'Растение расцветает от твоей заботы.'], care: '💚 Растение здорово, и ты тоже молодец. Не забывай про перерывы.' },
+};
+function kiraVoice() { return VOICE[kiraConfig.avatar] || VOICE['👩‍🔬']; }
+
+// --- Покупка ×1 / ×10 / ×макс ---
+let buyMode = 1;
+function setBuyMode(m) { buyMode = m === 'max' ? 'max' : +m; renderGG(); }
+
+// --- Перерождение: клик ×2, ×4 ... ×2048 ---
+function rebirthCost() { return 5e5 * Math.pow(6, state.rebirths || 0); }
+function ggRebirth() {
+  const n = state.rebirths || 0; if (n >= 11) return;
+  if (state.energy < rebirthCost()) { AudioSys.error(); return; }
+  showConfirm(`🔄 Переродить растение?<br>Прогресс растения сбросится, но клик станет <b>×${Math.pow(2, n + 1)}</b> навсегда. Достижения и статистика сохранятся.`, () => {
+    const old = state, ns = createDefaultState();
+    ns.rebirths = n + 1; ns.ach = old.ach || {}; ns.pestKills = old.pestKills || 0; ns.eventsCaught = old.eventsCaught || 0;
+    plantsData[activePlant] = ns; state = ns; activeBuffs = ns.activeBuffs; activeCooldowns = ns.activeCooldowns;
+    lastRenderedZone = -1; buildShop(); buildSpecialization(); renderUI(); renderBoostShop();
+    saveRace(activePlant); saveAll(); AudioSys.purchase('epic'); renderGG();
+    say(`🔄 ${kiraVoice().praise[0]} Новое перерождение: клик ×${Math.pow(2, n + 1)}!`, 5000);
+  });
+}
+
+// --- Защита от вредителей ---
+const PROT = [
+  { id: 'net', i: '🕸️', n: 'Сетка', d: 'вредитель отнимает на 10% меньше дохода', max: 3, c: 3000, k: 5 },
+  { id: 'bug', i: '🐞', n: 'Божья коровка', d: '+15% шанс, что вредителя поймают сами', max: 5, c: 20000, k: 5 },
+  { id: 'scare', i: '🧸', n: 'Пугало', d: 'вредители приходят на 25% реже', max: 3, c: 100000, k: 6 },
+];
+function protCost(p) { return Math.ceil(p.c * Math.pow(p.k, (state.prot && state.prot[p.id]) || 0)); }
+function ggProt(id) {
+  const p = PROT.find(x => x.id === id); state.prot = state.prot || {};
+  const l = state.prot[id] || 0, c = protCost(p);
+  if (l >= p.max || state.energy < c) { AudioSys.error(); return; }
+  state.energy -= c; state.prot[id] = l + 1; AudioSys.purchase('epic'); renderUI(); saveRace(activePlant); renderGG();
+}
+
+// --- Погода ---
+const WEATHER = [
+  { id: 'clear', i: '⛅', n: 'Ясно', m: 1, t: 'без особенностей' },
+  { id: 'rain', i: '🌧️', n: 'Дождь', m: 1.25, t: 'доход +25%, вредителей меньше' },
+  { id: 'drought', i: '🏜️', n: 'Засуха', m: 0.8, t: 'доход −20%, вредителей больше' },
+  { id: 'storm', i: '⛈️', n: 'Гроза', m: 1, t: 'молнии ⚡ приносят много энергии' },
+];
+let weather = WEATHER[0], weatherUntil = Date.now() + rnd(150, 300) * 1000, nextBolt = 0;
+function weatherVisual() {
+  let L = document.getElementById('gg-weather');
+  if (!L) { L = document.createElement('div'); L.id = 'gg-weather'; document.getElementById('game').appendChild(L); }
+  const e = { rain: '💧', storm: '💧' }[weather.id];
+  L.className = 'w-' + weather.id;
+  L.innerHTML = e ? Array.from({ length: 18 }, () => `<span class="gg-drop" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 2}s;animation-duration:${0.9 + Math.random()}s">${e}</span>`).join('') : '';
+  const b = document.getElementById('w-btn'); if (b) b.textContent = weather.i;
+}
+function weatherTick(now) {
+  if (now >= weatherUntil) {
+    weatherUntil = now + rnd(150, 300) * 1000;
+    const r = Math.random(), w = r < 0.4 ? WEATHER[0] : r < 0.7 ? WEATHER[1] : r < 0.85 ? WEATHER[2] : WEATHER[3];
+    if (w !== weather) { weather = w; weatherVisual(); say(`${w.i} ${w.n}: ${w.t}`, 4500); }
+  }
+  if (weather.id === 'storm' && now >= nextBolt) {
+    nextBolt = now + rnd(15, 30) * 1000;
+    spawnTarget('⚡', 6000, () => { const g = Math.max(40, getEPS() * 90); giveEnergy(g); AudioSys.crit(); say('⚡ Молния! +' + formatNum(g), 2500); renderUI(); });
+  }
+}
+(function () {
+  const b = document.createElement('button'); b.id = 'w-btn'; b.onclick = () => toast(`${weather.i} ${weather.n}: ${weather.t}`);
+  document.getElementById('top-left').appendChild(b); weatherVisual();
+})();
+
+// --- Панель в магазине ---
+function renderGG() {
+  const el = document.getElementById('gg-shop'); if (!el) return;
+  const n = state.rebirths || 0, rc = rebirthCost();
+  let h = `<div class="gg-box"><b>🛒 Покупка:</b> ${[1, 10, 'max'].map(m => `<button class="gg-b ${buyMode === m ? 'on' : ''}" onclick="setBuyMode('${m}')">×${m === 'max' ? 'макс' : m}</button>`).join('')}</div>`;
+  h += `<div class="gg-box"><b>🔄 Перерождение (${n}/11)</b><br>Сейчас клик ×${Math.pow(2, n)}.` + (n >= 11 ? ' Максимум достигнут!' :
+    `<div class="gg-row"><span>Дальше ×${Math.pow(2, n + 1)}<br><small>Сбросит растение. Цена ${formatNum(rc)}</small></span><button class="gg-b" ${state.energy >= rc ? '' : 'disabled'} onclick="ggRebirth()">Переродить</button></div>`) + '</div>';
+  h += `<div class="gg-box"><b>🛡️ Защита от вредителей</b>` + PROT.map(p => {
+    const l = (state.prot && state.prot[p.id]) || 0, c = protCost(p);
+    return `<div class="gg-row"><span>${p.i} ${p.n} ${l}/${p.max}<br><small>${p.d}</small></span>` + (l >= p.max ? '<span>✅</span>' : `<button class="gg-b" ${state.energy >= c ? '' : 'disabled'} onclick="ggProt('${p.id}')">${formatNum(c)}</button>`) + '</div>';
+  }).join('') + '</div>';
+  if (el.innerHTML !== h) el.innerHTML = h;
+}
+
+// --- Главный тик раз в секунду ---
+let lastZ = -1, lastDay = isDaytime(), lastAch = 0;
+setInterval(() => {
+  const now = Date.now();
+  if (window._offline) {
+    const o = window._offline; window._offline = null;
+    if (o.gain > 0 && o.secs >= 60) panel('🌙 Пока тебя не было', `Прошло ${fmtT(o.secs)}${o.capped ? ` (лимит ${fmtT(o.cap)})` : ''}.<br>Растение накопило <b>+${formatNum(o.gain)}</b> энергии.<br><small>Лимит офлайна: 2 ч + 1 ч за каждую открытую зону.</small>`);
+  }
+  const z = getZone();
+  if (z !== lastZ) {
+    document.getElementById('bg').dataset.zone = z;
+    if (lastZ >= 0 && z > lastZ) say(`${ZONES[z].icon} Новая зона: ${ZONES[z].name}! Теперь здесь случаются «${ZEVENTS[z].n}».`, 5000);
+    lastZ = z;
+  }
+  const d = isDaytime();
+  if (d !== lastDay) { lastDay = d; say(d ? kiraVoice().day : kiraVoice().night, 5000); }
+  weatherTick(now); if (currentScreen === 'shop') renderGG();
+  if (now - lastAch > 2000) { lastAch = now; checkAch(); }
+  if (now >= nextPest) { nextPest = now + (d ? rnd(60, 100) : rnd(30, 60)) * 1000 * pestGap(); if (state.totalEarned >= 500) spawnPest(); }
+  if (now >= nextEvent) { nextEvent = now + rnd(80, 140) * 1000; if (state.totalEarned >= 100) spawnEvent(); }
+  if (now >= nextTip) {
+    nextTip = now + rnd(150, 240) * 1000;
+    if (kiraVisible && !kiraDialogOpen && kiraConfig.hintLevel !== 'low' && currentScreen === 'game') {
+      const bb = bestBuy(); if (bb) say(bb.c <= state.energy ? `💡 Тебе хватает на «${bb.u.name}», это самая выгодная покупка!` : `💡 Копи на «${bb.u.name}», это самая выгодная покупка.`, 5000);
+    }
+  }
+}, 1000);
+
 function spawnSpores() {
   const bg = document.getElementById('bg');
   for (let i = 0; i < 15; i++) {

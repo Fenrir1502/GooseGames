@@ -608,6 +608,47 @@
   #screen-game[data-skin="skin_newyear"] .upgrade-center-text { background: linear-gradient(160deg, #0a1a3a, #050a1a); border-color: #ffd700; }
   #screen-game[data-skin="skin_newyear"] .mole-grid { background: linear-gradient(160deg, #0a1a3a, #050a1a); border-color: #ffd700; }
 
+  /* СКРЕТЧ-КАРТЫ И НАПЁРСТКИ */
+  .sc-wrap, .sh-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  .sc-card { position: relative; width: 100%; max-width: 340px; aspect-ratio: 3 / 2; background: var(--skin-card); border: 3px solid var(--gold); border-radius: 16px; overflow: hidden; box-shadow: 0 0 18px rgba(0, 0, 0, 0.5); }
+  .sc-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6px; padding: 10px; }
+  .sc-cell { display: flex; justify-content: center; align-items: center; font-size: 2.5em; background: rgba(0, 0, 0, 0.1); border-radius: 10px; }
+  .sc-cell.win { background: rgba(255, 215, 0, 0.5); box-shadow: 0 0 12px var(--gold); animation: popIn 0.4s ease; }
+  .sc-cover { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .sc-cover.off { opacity: 0; pointer-events: none; transition: opacity 0.45s; }
+  .sc-prizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 340px; font-size: 0.78em; text-align: center; }
+  .sc-prizes span { background: var(--skin-bg); border: 1px solid var(--gold); color: var(--gold); border-radius: 8px; padding: 3px 7px; font-weight: 700; }
+  .sc-btns { display: flex; gap: 8px; width: 100%; max-width: 340px; }
+  .sc-btns button, .sh-start { flex: 1; padding: 14px 8px; font-size: 0.9em; font-weight: 800; border-radius: 12px; border: 2px solid var(--gold); color: #fff; min-height: 52px; background: linear-gradient(135deg, var(--pink), var(--pink-dark)); transition: all 0.15s; }
+  .sc-btns button.alt { background: var(--skin-bg); }
+  .sc-btns button:active:not(:disabled), .sh-start:active:not(:disabled) { transform: scale(0.96); }
+  .sc-btns button:disabled, .sh-start:disabled { opacity: 0.35; cursor: not-allowed; }
+  .sh-stage { position: relative; width: 100%; max-width: 340px; height: 190px; background: var(--skin-table); border: 2px solid var(--gold); border-radius: 16px; overflow: hidden; }
+  .sh-cup { position: absolute; bottom: 12px; left: calc(var(--slot) * 33.333%); width: 33.333%; height: 120px; display: flex; justify-content: center; align-items: flex-end; transition: left var(--t, 0.3s) ease; }
+  .sh-cup.pick { cursor: pointer; }
+  .sh-ball { position: absolute; bottom: 6px; font-size: 1.8em; visibility: hidden; }
+  .sh-cup.has.up .sh-ball { visibility: visible; }
+  .sh-cupico { position: relative; font-size: 4.2em; line-height: 1; transition: transform 0.3s; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.6)); }
+  .sh-cup.up .sh-cupico { transform: translateY(-62px); }
+  .sh-diff { display: flex; gap: 6px; width: 100%; max-width: 340px; }
+  .sh-diff button { flex: 1; padding: 9px 4px; border-radius: 10px; border: 1.5px solid rgba(255, 215, 0, 0.3); background: rgba(0, 0, 0, 0.3); color: #ccc; font-weight: 700; font-size: 0.78em; }
+  .sh-diff button.active { background: linear-gradient(135deg, var(--pink), var(--pink-dark)); border-color: var(--gold); color: #fff; }
+  .sh-diff button:disabled { opacity: 0.6; }
+  /* СКИН ФЕРМА */
+  #screen-game[data-skin="skin_farm"] { --gold: #f2c14e; --pink: #d9552b; --pink-dark: #8f3216; --purple: #3b2412; --purple-dark: #1d1008; --skin-table: linear-gradient(145deg, #2a1a0c, #3a2412); --skin-bg: rgba(242, 193, 78, 0.08); --skin-card: #fff6dc; --skin-die: #fff6dc; }
+  #screen-game[data-skin="skin_farm"] .reel { border-color: #f2c14e; background: #2a1a0c; box-shadow: inset 0 0 15px #d9552b; }
+  #screen-game[data-skin="skin_farm"] .reel .symbol { color: #f2c14e; text-shadow: 0 0 8px #d9552b; }
+  #screen-game[data-skin="skin_farm"] .reels { background: #1d1008; border: 2px solid #f2c14e; box-shadow: 0 0 20px #d9552b; }
+  #screen-game[data-skin="skin_farm"] .machine { background: linear-gradient(145deg, #2a1a0c, #3a2412); border-color: #f2c14e; box-shadow: 0 0 20px rgba(217, 85, 43, 0.4); }
+  #screen-game[data-skin="skin_farm"] .card, #screen-game[data-skin="skin_farm"] .hl-card, #screen-game[data-skin="skin_farm"] .hl-history .hl-mini { background: #fff6dc; border: 1px solid #f2c14e; box-shadow: 0 0 10px #d9552b; color: #8f3216; }
+  #screen-game[data-skin="skin_farm"] .card.red, #screen-game[data-skin="skin_farm"] .hl-card.red { color: #8f3216; }
+  #screen-game[data-skin="skin_farm"] .card.hidden, #screen-game[data-skin="skin_farm"] .hl-card.hidden { background: #1d1008; border: 2px solid #f2c14e; box-shadow: inset 0 0 20px #d9552b; color: #f2c14e; }
+  #screen-game[data-skin="skin_farm"] .die { background: #fff6dc; border-color: #f2c14e; color: #8f3216; box-shadow: 0 0 15px #d9552b; }
+  #screen-game[data-skin="skin_farm"] .bj-table { background: linear-gradient(145deg, #2a1a0c, #3a2412); border-color: #f2c14e; box-shadow: 0 0 20px rgba(217, 85, 43, 0.4); }
+  #screen-game[data-skin="skin_farm"] .dice-bets button, #screen-game[data-skin="skin_farm"] .keno-cell, #screen-game[data-skin="skin_farm"] .mine-cell { background: #2a1a0c; border-color: #f2c14e; color: #f2c14e; }
+  #screen-game[data-skin="skin_farm"] .mole-grid { background: linear-gradient(145deg, #2a1a0c, #3a2412); border-color: #f2c14e; }
+  #screen-game[data-skin="skin_farm"] .sh-stage { background: linear-gradient(180deg, #8fd0f0 0 52%, #6a9a3a 52% 100%); }
+  #screen-game[data-skin="skin_farm"] .sc-card { background: #fff6dc; }
   /* СКИН БИОЛОГ */
   #screen-game[data-skin="skin_bio"] { --gold: #a8ff60; --pink: #66cc33; --pink-dark: #3d8020; --purple: #0f2a0f; --purple-dark: #051005; --skin-table: linear-gradient(145deg, #0a1a08, #1a2a10); --skin-bg: rgba(168, 255, 96, 0.08); --skin-card: #f0fff0; --skin-die: #f0fff0; }
   #screen-game[data-skin="skin_bio"] .reel { border-color: #a8ff60; background: #0a1a08; box-shadow: inset 0 0 15px #66cc33; }
@@ -1009,8 +1050,8 @@
           <button class="bet-btn" id="cBetPlus">+</button>
         </div>
         <div class="coin-bets">
-          <button class="btn-heads" id="cBetHeads">🦅 <span data-i18n="heads">Орёл</span> ×2</button>
-          <button class="btn-tails" id="cBetTails">👑 <span data-i18n="tails">Решка</span> ×2</button>
+          <button class="btn-heads" id="cBetHeads"><span id="cIcoH">🦅</span> <span data-i18n="heads">Орёл</span> ×2</button>
+          <button class="btn-tails" id="cBetTails"><span id="cIcoT">👑</span> <span data-i18n="tails">Решка</span> ×2</button>
         </div>
       </div>
       <div class="message" id="coinMessage"></div>
@@ -1249,6 +1290,34 @@
       <div class="message" id="hlMessage"></div>
     </div>
 
+    <div class="game-view" id="view-scratch">
+      <div class="sc-wrap">
+        <div class="sc-card" id="scCard"><div class="sc-grid" id="scGrid"></div><canvas class="sc-cover off" id="scCover"></canvas></div>
+        <div class="sc-prizes" id="scPrizes"></div>
+        <div class="bet-control">
+          <button class="bet-btn" id="scBetMinus">−</button>
+          <div class="bet-value"><span data-i18n="bet">Ставка</span>: <span id="scBet">10</span></div>
+          <button class="bet-btn" id="scBetPlus">+</button>
+        </div>
+        <div class="sc-btns"><button id="scBuy"></button><button class="alt" id="scAll"></button></div>
+      </div>
+      <div class="message" id="scMessage"></div>
+    </div>
+
+    <div class="game-view" id="view-shell">
+      <div class="sh-wrap">
+        <div class="sh-stage" id="shStage"></div>
+        <div class="sh-diff" id="shDiff"><button></button><button></button><button></button></div>
+        <div class="bet-control">
+          <button class="bet-btn" id="shBetMinus">−</button>
+          <div class="bet-value"><span data-i18n="bet">Ставка</span>: <span id="shBet">10</span></div>
+          <button class="bet-btn" id="shBetPlus">+</button>
+        </div>
+        <div class="sc-btns"><button id="shStart" class="sh-start"></button></div>
+      </div>
+      <div class="message" id="shMessage"></div>
+    </div>
+
   </div>
 </div>
 
@@ -1359,7 +1428,7 @@
     authScreen: document.getElementById('authScreen'), authUser: document.getElementById('authUser'), authPass: document.getElementById('authPass'), authSubmit: document.getElementById('authSubmit'), authError: document.getElementById('authError'), authSuccess: document.getElementById('authSuccess'), authToggleBtn: document.getElementById('authToggleBtn'), authToggleText: document.getElementById('authToggleText'), appEl: document.getElementById('appEl'), bottomNav: document.getElementById('bottomNav'), accountModal: document.getElementById('accountModal'), accountList: document.getElementById('accountList'), addAccountBtn: document.getElementById('addAccountBtn'), closeAccountModal: document.getElementById('closeAccountModal'), switchAccountBtn: document.getElementById('switchAccountBtn'), tryonModal: document.getElementById('tryonModal'), tryonTitle: document.getElementById('tryonTitle'), tryonPreview: document.getElementById('tryonPreview'), tryonBuyBtn: document.getElementById('tryonBuyBtn'), tryonCloseBtn: document.getElementById('tryonCloseBtn'), promoModal: document.getElementById('promoModal'), promoInput: document.getElementById('promoInput'), promoMsg: document.getElementById('promoMsg'), promoApplyBtn: document.getElementById('promoApplyBtn'), promoCloseBtn: document.getElementById('promoCloseBtn'), promoBtn: document.getElementById('promoBtn'), devModal: document.getElementById('devModal'), devInput: document.getElementById('devInput'), devMsg: document.getElementById('devMsg'), devApplyBtn: document.getElementById('devApplyBtn'), devCloseBtn: document.getElementById('devCloseBtn'), devBtn: document.getElementById('devBtn'),
     screens: { home: document.getElementById('screen-home'), games: document.getElementById('screen-games'), settings: document.getElementById('screen-settings'), shop: document.getElementById('screen-shop'), inventory: document.getElementById('screen-inventory'), avatar: document.getElementById('screen-avatar'), game: document.getElementById('screen-game') },
     gamesGrid: document.getElementById('gamesGrid'), shopTabs: document.getElementById('shopTabs'), shopGrid: document.getElementById('shopGrid'), inventoryContent: document.getElementById('inventoryContent'), avatarSections: document.getElementById('avatarSections'), avatarBig: document.getElementById('avatarBig'), avatarName: document.getElementById('avatarName'), headerAvatar: document.getElementById('headerAvatar'), headerTitle: document.getElementById('headerTitle'), headerUserClick: document.getElementById('headerUserClick'), headerUsername: document.getElementById('headerUsername'), headerBalance: document.getElementById('headerBalance'), headerBonusTimer: document.getElementById('headerBonusTimer'), settingsUsername: document.getElementById('settingsUsername'), volumeSlider: document.getElementById('volumeSlider'), volumeValue: document.getElementById('volumeValue'), changePassBtn: document.getElementById('changePassBtn'), logoutBtn: document.getElementById('logoutBtn'), statGames: document.getElementById('statGames'), statWins: document.getElementById('statWins'), statBest: document.getElementById('statBest'), gameover: document.getElementById('gameoverOverlay'), restart: document.getElementById('restartBtn'), bonusToast: document.getElementById('bonusToast'), gameTitle: document.getElementById('gameTitle'), backToGamesBtn: document.getElementById('backToGamesBtn'), screenGame: document.getElementById('screen-game'),
-    views: { slots: document.getElementById('view-slots'), roulette: document.getElementById('view-roulette'), blackjack: document.getElementById('view-blackjack'), dice: document.getElementById('view-dice'), coin: document.getElementById('view-coin'), wheel: document.getElementById('view-wheel'), rocket: document.getElementById('view-rocket'), keno: document.getElementById('view-keno'), mines: document.getElementById('view-mines'), plinko: document.getElementById('view-plinko'), russian: document.getElementById('view-russian'), mole: document.getElementById('view-mole'), upgrade: document.getElementById('view-upgrade'), hilo: document.getElementById('view-hilo') }
+    views: { slots: document.getElementById('view-slots'), roulette: document.getElementById('view-roulette'), blackjack: document.getElementById('view-blackjack'), dice: document.getElementById('view-dice'), coin: document.getElementById('view-coin'), wheel: document.getElementById('view-wheel'), rocket: document.getElementById('view-rocket'), keno: document.getElementById('view-keno'), mines: document.getElementById('view-mines'), plinko: document.getElementById('view-plinko'), russian: document.getElementById('view-russian'), mole: document.getElementById('view-mole'), upgrade: document.getElementById('view-upgrade'), hilo: document.getElementById('view-hilo'), scratch: document.getElementById('view-scratch'), shell: document.getElementById('view-shell') }
   };
 
   let audioCtx = null;
@@ -1439,7 +1508,7 @@
   el.addAccountBtn.addEventListener('click', () => { saveCurrentUser(); closeAccountModal(); el.authScreen.classList.remove('hidden'); el.appEl.classList.add('hidden'); el.bottomNav.classList.add('hidden'); setAuthMode('register'); el.authUser.value = ''; el.authPass.value = ''; el.authError.textContent = ''; el.authSuccess.textContent = ''; });
 
   const PROMOCODES = {
-    'halloween31': { type: 'skin', id: 'skin_halloween', name: 'Хэллоуинский скин (на все игры)' }, 'halloween666': { type: 'money', amount: 666, name: '+666 монет' }, 'Goosegames': { type: 'hat', id: 'hat_goose', amount: 500, name: 'Шапка-гусь с моноклем + 500 монет' }, 'santa1sh': { type: 'hat', id: 'hat_santa', name: 'Шапка Санты' }, 'newyear31dec': { type: 'skin', id: 'skin_newyear', name: 'Новогодний скин (на все игры)' }, 'newyear1jan': { type: 'money', amount: 1111, name: '+1111 монет' }, 'StupidJulia67': { type: 'title', id: 'title_stupid', name: 'Титул «Тупенький»' }, 'pizda11': { type: 'title', id: 'title_woman', name: 'Титул «Женщина»' }, 'zalupa22': { type: 'title', id: 'title_man', name: 'Титул «Мужчина»' }, 'minet33': { type: 'title', id: 'title_goodmouth', name: 'Титул «Хороший ротик»' }, 'kuni44': { type: 'title', id: 'title_fasttongue', name: 'Титул «Быстрый язык»' }
+    'smilecrip2004': { type: 'title', id: 'title_joker', name: 'Титул «Джокер»' }, 'halloween31': { type: 'skin', id: 'skin_halloween', name: 'Хэллоуинский скин (на все игры)' }, 'halloween666': { type: 'money', amount: 666, name: '+666 монет' }, 'Goosegames': { type: 'hat', id: 'hat_goose', amount: 500, name: 'Шапка-гусь с моноклем + 500 монет' }, 'santa1sh': { type: 'hat', id: 'hat_santa', name: 'Шапка Санты' }, 'newyear31dec': { type: 'skin', id: 'skin_newyear', name: 'Новогодний скин (на все игры)' }, 'newyear1jan': { type: 'money', amount: 1111, name: '+1111 монет' }, 'StupidJulia67': { type: 'title', id: 'title_stupid', name: 'Титул «Тупенький»' }, 'pizda11': { type: 'title', id: 'title_woman', name: 'Титул «Женщина»' }, 'zalupa22': { type: 'title', id: 'title_man', name: 'Титул «Мужчина»' }, 'minet33': { type: 'title', id: 'title_goodmouth', name: 'Титул «Хороший ротик»' }, 'kuni44': { type: 'title', id: 'title_fasttongue', name: 'Титул «Быстрый язык»' }
   };
 
   el.promoBtn.addEventListener('click', () => { el.promoInput.value = ''; el.promoMsg.textContent = ''; el.promoMsg.className = 'promo-msg'; el.promoModal.classList.add('show'); });
@@ -1501,6 +1570,7 @@
     skin5: { symbols: ['🌸', '🌺', '🎴', '🏮', '🦊', '⛩️'], payouts: { '⛩️': 100, '🌸': 50, '🎴': 30, '🦊': 20, '🏮': 15, '🌺': 10 }, mole: { normal: '🦊', gold: '🌸', bomb: '💣' } },
     skin_bio: { symbols: ['🧪', '🌿', '🔬', '🧬', '🍀', '🦠'], payouts: { '🧬': 100, '🧪': 50, '🔬': 30, '🌿': 20, '🍀': 15, '🦠': 10 }, mole: { normal: '🌿', gold: '🍀', bomb: '🦠' } },
     skin_cosmos: { symbols: ['🌟', '🪐', '🌙', '☄️', '👽', '🚀'], payouts: { '🪐': 100, '🌟': 50, '☄️': 30, '🌙': 20, '👽': 15, '🚀': 10 }, mole: { normal: '👽', gold: '🌟', bomb: '☄️' } },
+    skin_farm: { symbols: ['🚜', '🐄', '🐷', '🐔', '🌽', '🥕'], payouts: { '🚜': 100, '🐄': 50, '🐷': 30, '🐔': 20, '🌽': 15, '🥕': 10 }, mole: { normal: '🐀', gold: '🥚', bomb: '🐺' }, bomb: '🐺', gem: '🥚', rocket: '🛩️', coin: ['🐓', '🌾'], shell: ['🧺', '🥚'] },
     default: { symbols: ['🍒', '💎', '🔔', '7️⃣', '🍋', '⭐'], payouts: { '7️⃣': 100, '🍒': 50, '💎': 30, '⭐': 20, '🔔': 15, '🍋': 10 }, mole: { normal: '🐹', gold: '🌟', bomb: '💣' } }
   };
 
@@ -1693,7 +1763,7 @@
   }
   el.tryonCloseBtn.addEventListener('click', () => el.tryonModal.classList.remove('show'));
 
-  const GAME_LIST = [{ key: 'slots', title: 'Слоты', titleEn: 'Slots', ico: '🎰' }, { key: 'roulette', title: 'Рулетка', titleEn: 'Roulette', ico: '🎡' }, { key: 'blackjack', title: 'Блэкджек', titleEn: 'Blackjack', ico: '🃏' }, { key: 'dice', title: 'Кости', titleEn: 'Dice', ico: '🎲' }, { key: 'coin', title: 'Монета', titleEn: 'Coin', ico: '🪙' }, { key: 'wheel', title: 'Колесо', titleEn: 'Wheel', ico: '🎯' }, { key: 'rocket', title: 'Ракета', titleEn: 'Rocket', ico: '🚀' }, { key: 'keno', title: 'Кено', titleEn: 'Keno', ico: '🎟️' }, { key: 'mines', title: 'Мины', titleEn: 'Mines', ico: '💣' }, { key: 'plinko', title: 'Плинко', titleEn: 'Plinko', ico: '🎯' }, { key: 'russian', title: 'Русская рулетка', titleEn: 'Russian Roulette', ico: '🔫' }, { key: 'mole', title: 'Кроты', titleEn: 'Whack-a-Mole', ico: '🐹' }, { key: 'upgrade', title: 'Апгрейдер', titleEn: 'Upgrader', ico: '⬆️' }, { key: 'hilo', title: 'Хай-Лоу', titleEn: 'Hi-Lo', ico: '🔺' }];
+  const GAME_LIST = [{ key: 'slots', title: 'Слоты', titleEn: 'Slots', ico: '🎰' }, { key: 'roulette', title: 'Рулетка', titleEn: 'Roulette', ico: '🎡' }, { key: 'blackjack', title: 'Блэкджек', titleEn: 'Blackjack', ico: '🃏' }, { key: 'dice', title: 'Кости', titleEn: 'Dice', ico: '🎲' }, { key: 'coin', title: 'Монета', titleEn: 'Coin', ico: '🪙' }, { key: 'wheel', title: 'Колесо', titleEn: 'Wheel', ico: '🎯' }, { key: 'rocket', title: 'Ракета', titleEn: 'Rocket', ico: '🚀' }, { key: 'keno', title: 'Кено', titleEn: 'Keno', ico: '🎟️' }, { key: 'mines', title: 'Мины', titleEn: 'Mines', ico: '💣' }, { key: 'plinko', title: 'Плинко', titleEn: 'Plinko', ico: '🎯' }, { key: 'russian', title: 'Русская рулетка', titleEn: 'Russian Roulette', ico: '🔫' }, { key: 'mole', title: 'Кроты', titleEn: 'Whack-a-Mole', ico: '🐹' }, { key: 'upgrade', title: 'Апгрейдер', titleEn: 'Upgrader', ico: '⬆️' }, { key: 'hilo', title: 'Хай-Лоу', titleEn: 'Hi-Lo', ico: '🔺' }, { key: 'scratch', title: 'Скретч-карты', titleEn: 'Scratch Cards', ico: '🎫' }, { key: 'shell', title: 'Напёрстки', titleEn: 'Shell Game', ico: '🥤' }];
   function renderGamesGrid() { if (!el.gamesGrid) return; el.gamesGrid.innerHTML = ''; GAME_LIST.forEach(g => { const hasSkin = activeGameSkins[g.key] && activeGameSkins[g.key] !== 'skin0'; const name = currentLang === 'ru' ? g.title : g.titleEn; const tile = document.createElement('div'); tile.className = 'game-tile'; tile.innerHTML = `${hasSkin ? '<span class="skin-badge">SKIN</span>' : ''}<div class="ico">${g.ico}</div><div class="name">${name}</div>`; tile.addEventListener('click', () => { switchGame(g.key); switchScreen('game'); }); el.gamesGrid.appendChild(tile); }); }
 
   const CATALOG = {
@@ -1716,20 +1786,21 @@
       { id: 'skin5', name: 'Сакура', nameEn: 'Sakura', price: 450, css: { '--gold': '#e8b4c8', '--pink': '#ff85a2', '--pink-dark': '#c94f6d', '--skin-table': 'linear-gradient(160deg, #1a0a14 0%, #2d1424 50%, #3a1a2e 100%)', '--skin-bg': 'rgba(255, 133, 162, 0.1)', '--skin-card': '#fff5f8', '--skin-die': '#fff5f8' } },
       { id: 'skin_bio', name: 'Биолог', nameEn: 'Biologist', price: 400, css: { '--gold': '#a8ff60', '--pink': '#66cc33', '--pink-dark': '#3d8020', '--skin-table': 'linear-gradient(145deg, #0a1a08, #1a2a10)', '--skin-bg': 'rgba(168, 255, 96, 0.08)', '--skin-card': '#f0fff0', '--skin-die': '#f0fff0' } },
       { id: 'skin_cosmos', name: 'Космос', nameEn: 'Cosmos', price: 500, css: { '--gold': '#aaddff', '--pink': '#6655ff', '--pink-dark': '#3322aa', '--skin-table': 'linear-gradient(145deg, #05001a, #0a0030)', '--skin-bg': 'rgba(100, 100, 255, 0.08)', '--skin-card': '#e8e8ff', '--skin-die': '#e8e8ff' } },
+      { id: 'skin_farm', name: 'Ферма', nameEn: 'Farm', price: 450, css: { '--gold': '#f2c14e', '--pink': '#d9552b', '--pink-dark': '#8f3216', '--skin-table': 'linear-gradient(145deg, #2a1a0c, #3a2412)', '--skin-bg': 'rgba(242, 193, 78, 0.08)', '--skin-card': '#fff6dc', '--skin-die': '#fff6dc' } },
       { id: 'skin_halloween', name: 'Хэллоуин', nameEn: 'Halloween', price: 0, css: { '--gold': '#ff8800', '--pink': '#cc00aa', '--pink-dark': '#880077', '--skin-table': 'linear-gradient(145deg, #1a0a00, #2a0515)', '--skin-bg': 'rgba(50, 0, 50, 0.6)', '--skin-card': '#f5e6d0', '--skin-die': '#f5e6d0' } },
       { id: 'skin_newyear', name: 'Новый год', nameEn: 'New Year', price: 0, css: { '--gold': '#ffd700', '--pink': '#ff2244', '--pink-dark': '#aa001a', '--skin-table': 'linear-gradient(160deg, #0a1a3a 0%, #1a0a1a 50%, #050a1a 100%)', '--skin-bg': 'rgba(255, 215, 0, 0.08)', '--skin-card': '#f0f5ff', '--skin-die': '#f0f5ff' } }
     ],
     titles: [
-      { id: 'title_stupid', name: 'Тупенький', nameEn: 'Silly', price: 0 }, { id: 'title_woman', name: 'Женщина', nameEn: 'Woman', price: 0 }, { id: 'title_man', name: 'Мужчина', nameEn: 'Man', price: 0 }, { id: 'title_goodmouth', name: 'Хороший ротик', nameEn: 'Good Mouth', price: 0 }, { id: 'title_fasttongue', name: 'Быстрый язык', nameEn: 'Fast Tongue', price: 0 },
+      { id: 'title_stupid', name: 'Тупенький', nameEn: 'Silly', price: 0 }, { id: 'title_woman', name: 'Женщина', nameEn: 'Woman', price: 0 }, { id: 'title_man', name: 'Мужчина', nameEn: 'Man', price: 0 }, { id: 'title_goodmouth', name: 'Хороший ротик', nameEn: 'Good Mouth', price: 0 }, { id: 'title_fasttongue', name: 'Быстрый язык', nameEn: 'Fast Tongue', price: 0 }, { id: 'title_joker', name: 'Джокер', nameEn: 'Joker', price: 0 },
       { id: 'title_lucky', name: 'Везунчик', nameEn: 'Lucky One', price: 500 }, { id: 'title_highroller', name: 'Хайроллер', nameEn: 'High Roller', price: 750 }, { id: 'title_newbie', name: 'Новичок', nameEn: 'Newbie', price: 200 }, { id: 'title_king', name: 'Король казино', nameEn: 'Casino King', price: 1500 }, { id: 'title_phoenix', name: 'Феникс', nameEn: 'Phoenix', price: 1000 }, { id: 'title_ludik', name: 'Лудик', nameEn: 'Gambler', price: 1500 }
     ]
   };
 
-  const TITLES = { slots: { ru: '🎰 СЛОТЫ 🎰', en: '🎰 SLOTS 🎰' }, roulette: { ru: '🎡 РУЛЕТКА 🎡', en: '🎡 ROULETTE 🎡' }, blackjack: { ru: '🃏 БЛЭКДЖЕК 🃏', en: '🃏 BLACKJACK 🃏' }, dice: { ru: '🎲 КОСТИ 🎲', en: '🎲 DICE 🎲' }, coin: { ru: '🪙 МОНЕТА 🪙', en: '🪙 COIN 🪙' }, wheel: { ru: '🎯 КОЛЕСО 🎯', en: '🎯 WHEEL 🎯' }, rocket: { ru: '🚀 РАКЕТА 🚀', en: '🚀 ROCKET 🚀' }, keno: { ru: '🎟️ КЕНО 🎟️', en: '🎟️ KENO 🎟️' }, mines: { ru: '💣 МИНЫ 💣', en: '💣 MINES 💣' }, plinko: { ru: '🎯 ПЛИНКО 🎯', en: '🎯 PLINKO 🎯' }, russian: { ru: '🔫 РУССКАЯ РУЛЕТКА 🔫', en: '🔫 RUSSIAN ROULETTE 🔫' }, mole: { ru: '🐹 КРОТЫ И МОЛОТОЧКИ 🐹', en: '🐹 WHACK-A-MOLE 🐹' }, upgrade: { ru: '⬆️ АПГРЕЙДЕР ⬆️', en: '⬆️ UPGRADER ⬆️' }, hilo: { ru: '🔺 ХАЙ-ЛОУ', en: '🔺 HI-LO' } };
+  const TITLES = { slots: { ru: '🎰 СЛОТЫ 🎰', en: '🎰 SLOTS 🎰' }, roulette: { ru: '🎡 РУЛЕТКА 🎡', en: '🎡 ROULETTE 🎡' }, blackjack: { ru: '🃏 БЛЭКДЖЕК 🃏', en: '🃏 BLACKJACK 🃏' }, dice: { ru: '🎲 КОСТИ 🎲', en: '🎲 DICE 🎲' }, coin: { ru: '🪙 МОНЕТА 🪙', en: '🪙 COIN 🪙' }, wheel: { ru: '🎯 КОЛЕСО 🎯', en: '🎯 WHEEL 🎯' }, rocket: { ru: '🚀 РАКЕТА 🚀', en: '🚀 ROCKET 🚀' }, keno: { ru: '🎟️ КЕНО 🎟️', en: '🎟️ KENO 🎟️' }, mines: { ru: '💣 МИНЫ 💣', en: '💣 MINES 💣' }, plinko: { ru: '🎯 ПЛИНКО 🎯', en: '🎯 PLINKO 🎯' }, russian: { ru: '🔫 РУССКАЯ РУЛЕТКА 🔫', en: '🔫 RUSSIAN ROULETTE 🔫' }, scratch: { ru: '🎫 СКРЕТЧ-КАРТЫ 🎫', en: '🎫 SCRATCH CARDS 🎫' }, shell: { ru: '🥤 НАПЁРСТКИ 🥤', en: '🥤 SHELL GAME 🥤' }, mole: { ru: '🐹 КРОТЫ И МОЛОТОЧКИ 🐹', en: '🐹 WHACK-A-MOLE 🐹' }, upgrade: { ru: '⬆️ АПГРЕЙДЕР ⬆️', en: '⬆️ UPGRADER ⬆️' }, hilo: { ru: '🔺 ХАЙ-ЛОУ', en: '🔺 HI-LO' } };
 
   function switchGame(game) {
     Object.keys(el.views).forEach(k => el.views[k].classList.toggle('active', k === game)); el.gameTitle.textContent = TITLES[game][currentLang]; applyGameSkin(game);
-    if (game !== 'slots') slotsSpinning = false; if (game !== 'blackjack' && bjState.active) bjReset(false); if (game !== 'keno' && kenoState.playing) kenoReset(false); if (game !== 'mines' && minesState.active) minesReset(false); if (game !== 'russian' && rrState.spinning) rrReset(false); if (game !== 'mole' && moleState.active) moleReset(false); updateAllButtons();
+    if (game !== 'slots') slotsSpinning = false; if (game !== 'blackjack' && bjState.active) bjReset(false); if (game !== 'keno' && kenoState.playing) kenoReset(false); if (game !== 'mines' && minesState.active) minesReset(false); if (game !== 'russian' && rrState.spinning) rrReset(false); if (game !== 'mole' && moleState.active) moleReset(false); if (game !== 'scratch' && scS.active) scFinish(true); if (game !== 'shell' && shS.active) { shReset(); updateBalance(0); } updateAllButtons();
   }
 
   let slotsSymbols = ['🍒', '💎', '🔔', '7️⃣', '🍋', '⭐']; let slotsPayouts = { '7️⃣': 100, '🍒': 50, '💎': 30, '⭐': 20, '🔔': 15, '🍋': 10 }; const PAIR_PAYOUT = 2; let slotsBet = 10, slotsSpinning = false; const slotsReels = ['🍒', '🍒', '🍒'];
@@ -1811,8 +1882,8 @@
   function updateCoinButtons() { coinEl.bet.textContent = coinBet; const dis = coinFlipping; coinEl.betMinus.disabled = dis || coinBet <= MIN_BET; coinEl.betPlus.disabled = dis || coinBet >= MAX_BET || coinBet >= balance; const canBet = !dis && coinBet <= balance && balance > 0; coinEl.heads.disabled = !canBet; coinEl.tails.disabled = !canBet; }
   async function coinPlay(side) {
     if (coinFlipping) return; if (coinBet > balance) { setCoinMsg(t('notEnough'), 'lose'); return; } coinFlipping = true; gameBusy = true; updateBalance(-coinBet); updateCoinButtons(); setCoinMsg('...'); coinEl.coin.classList.add('flipping');
-    const start = performance.now(); let last = 0; while (performance.now() - start < 1400) { if (performance.now() - last > 100) { coinEl.coin.textContent = Math.random() > 0.5 ? '🦅' : '👑'; last = performance.now(); } await sleep(30); }
-    const result = Math.random() > 0.5 ? 'heads' : 'tails'; coinEl.coin.classList.remove('flipping'); coinEl.coin.textContent = result === 'heads' ? '🦅' : '👑';
+    const start = performance.now(); let last = 0; while (performance.now() - start < 1400) { if (performance.now() - last > 100) { coinEl.coin.textContent = SK('coin', ['🦅', '👑'])[Math.random() > 0.5 ? 0 : 1]; last = performance.now(); } await sleep(30); }
+    const result = Math.random() > 0.5 ? 'heads' : 'tails'; coinEl.coin.classList.remove('flipping'); coinEl.coin.textContent = SK('coin', ['🦅', '👑'])[result === 'heads' ? 0 : 1];
     if (result === side) { const win = coinBet * 2; updateBalance(win); setCoinMsg(`🎉 +${win}`, 'win'); playWin(); trackGame(win); if (win >= coinBet * 2) spawnConfetti(); } else { setCoinMsg('0', 'lose'); playLose(); trackGame(0); }
     coinFlipping = false; gameBusy = false; updateCoinButtons(); if (balance <= 0 && !gameBusy) setTimeout(() => el.gameover.classList.add('show'), 700);
   }
@@ -1883,10 +1954,10 @@
   }
   function minesReveal(idx) {
     if (!minesState.active || minesState.revealed.has(idx)) return; const cell = minesEl.grid.querySelector(`[data-idx="${idx}"]`); if (!cell) return;
-    if (minesState.bombs.has(idx)) { minesState.active = false; gameBusy = false; cell.classList.add('revealed-bomb'); cell.textContent = '💣'; playLose(); trackGame(0); setTimeout(() => { minesState.bombs.forEach(b => { const c = minesEl.grid.querySelector(`[data-idx="${b}"]`); if (c && b !== idx) { c.classList.add('revealed-bomb'); c.textContent = '💣'; } }); }, 300); setMinesMsg(`💥 −${minesState.betPlaced}`, 'lose'); updateMinesUI(); if (balance <= 0 && !gameBusy) setTimeout(() => el.gameover.classList.add('show'), 700); return; }
-    minesState.revealed.add(idx); cell.classList.add('revealed-safe'); cell.textContent = '💎'; minesState.currentMult = calcMinesMult(minesState.revealed.size, minesBombs); updateMinesUI(); if (minesState.revealed.size === MINES_SIZE - minesBombs) { minesCashout(); return; }
+    if (minesState.bombs.has(idx)) { minesState.active = false; gameBusy = false; cell.classList.add('revealed-bomb'); cell.textContent = SK('bomb', '💣'); playLose(); trackGame(0); setTimeout(() => { minesState.bombs.forEach(b => { const c = minesEl.grid.querySelector(`[data-idx="${b}"]`); if (c && b !== idx) { c.classList.add('revealed-bomb'); c.textContent = SK('bomb', '💣'); } }); }, 300); setMinesMsg(`💥 −${minesState.betPlaced}`, 'lose'); updateMinesUI(); if (balance <= 0 && !gameBusy) setTimeout(() => el.gameover.classList.add('show'), 700); return; }
+    minesState.revealed.add(idx); cell.classList.add('revealed-safe'); cell.textContent = SK('gem', '💎'); minesState.currentMult = calcMinesMult(minesState.revealed.size, minesBombs); updateMinesUI(); if (minesState.revealed.size === MINES_SIZE - minesBombs) { minesCashout(); return; }
   }
-  function minesCashout() { if (!minesState.active || minesState.revealed.size === 0) return; const win = Math.floor(minesState.betPlaced * minesState.currentMult); updateBalance(win); minesState.active = false; gameBusy = false; minesState.bombs.forEach(b => { const c = minesEl.grid.querySelector(`[data-idx="${b}"]`); if (c && !c.classList.contains('revealed-safe')) { c.classList.add('revealed-bomb'); c.textContent = '💣'; } }); setMinesMsg(`💰 +${win}`, 'win'); playWin(); trackGame(win); if (minesState.currentMult >= 2) spawnConfetti(); updateMinesUI(); }
+  function minesCashout() { if (!minesState.active || minesState.revealed.size === 0) return; const win = Math.floor(minesState.betPlaced * minesState.currentMult); updateBalance(win); minesState.active = false; gameBusy = false; minesState.bombs.forEach(b => { const c = minesEl.grid.querySelector(`[data-idx="${b}"]`); if (c && !c.classList.contains('revealed-safe')) { c.classList.add('revealed-bomb'); c.textContent = SK('bomb', '💣'); } }); setMinesMsg(`💰 +${win}`, 'win'); playWin(); trackGame(win); if (minesState.currentMult >= 2) spawnConfetti(); updateMinesUI(); }
   minesEl.startBtn.addEventListener('click', minesStart); minesEl.cashoutBtn.addEventListener('click', minesCashout); minesEl.setup.querySelectorAll('button').forEach(btn => { btn.addEventListener('click', () => { if (minesState.active) return; minesBombs = parseInt(btn.dataset.mines, 10); updateMinesUI(); }); }); buildMinesGrid();
 
   const PLINKO_ROWS = 9, PLINKO_SLOTS = 10; const PLINKO_MULTIPLIERS = { low: [4, 2, 1.5, 1.2, 1, 0.7, 1, 1.2, 1.5, 2], medium: [10, 5, 2, 1, 0.5, 0.3, 0.5, 1, 2, 5], high: [100, 20, 10, 3, 0.5, 0.2, 0.5, 3, 10, 20] }; const PLINKO_COLORS = ['#ff2244', '#ff8800', '#ffdd00', '#00dd66', '#00aaff', '#00aaff', '#00dd66', '#ffdd00', '#ff8800', '#ff2244'];
@@ -2040,16 +2111,131 @@
   function setHLMsg(t, type) { hlEl.msg.textContent = t; hlEl.msg.className = 'message' + (type ? ' ' + type : ''); }
   hlEl.higher.addEventListener('click', () => playHilo('higher')); hlEl.lower.addEventListener('click', () => playHilo('lower')); hlEl.betMinus.addEventListener('click', () => { if (hlActive) return; hlBet = Math.max(MIN_BET, hlBet - BET_STEP); updateHLButtons(); }); hlEl.betPlus.addEventListener('click', () => { if (hlActive) return; const nb = Math.min(MAX_BET, hlBet + BET_STEP); if (nb <= balance) { hlBet = nb; updateHLButtons(); } });
 
-  function updateAllButtons() { updateSlotsButtons(); updateRouletteButtons(); updateBJButtons(); updateDiceButtons(); updateCoinButtons(); updateWheelButtons(); updateRocketButtons(); updateKenoUI(); updateMinesUI(); updatePlinkoUI(); updateRussianRouletteUI(); updateMoleUI(); updateUpgradeUI(); updateHLButtons(); }
+  /* ===== СКРЕТЧ-КАРТЫ, НАПЁРСТКИ И ЭМОДЗИ СКИНОВ ===== */
+  const $id = id => document.getElementById(id);
+  const tr = (r, e) => currentLang === 'ru' ? r : e;
+  function SK(k, d) { return (currentSkinCfg && currentSkinCfg[k]) || d; }
+  [['skin_halloween', '🎃', '💀'], ['skin_newyear', '🎁', '⭐'], ['skin5', '🏮', '🌸'], ['skin_bio', '🧫', '🦠'], ['skin_cosmos', '🛸', '🌟']].forEach(([k, c, b]) => { SKIN_SYMBOL_CONFIG[k].shell = [c, b]; });
+  const scShuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // --- Скретч-карты: 3 одинаковых символа из 6 — выигрыш, множители по редкости символа скина
+  const SC_MULT = [50, 20, 10, 5, 3, 2], SC_W = [1, 3, 6, 12, 20, 30], SC_P = 0.19;
+  const scEl = { card: $id('scCard'), grid: $id('scGrid'), cover: $id('scCover'), prizes: $id('scPrizes'), bet: $id('scBet'), betMinus: $id('scBetMinus'), betPlus: $id('scBetPlus'), buy: $id('scBuy'), all: $id('scAll'), msg: $id('scMessage') };
+  const scS = { active: false, card: null, ctx: null, drawing: false, last: null, tick: 0, paid: 0 };
+  let scBet = 10;
+  const setScMsg = (m, c) => { scEl.msg.textContent = m; scEl.msg.className = 'message' + (c ? ' ' + c : ''); };
+  function scSyms() { const p = currentSkinCfg.payouts; return currentSkinCfg.symbols.slice().sort((a, b) => p[b] - p[a]); }
+  function scGen() {
+    const S = scSyms(), pair = a => a.flatMap(x => [x, x]);
+    if (Math.random() < SC_P) {
+      let r = Math.random() * 72, w = 0; while (w < 5 && r >= SC_W[w]) { r -= SC_W[w]; w++; }
+      return { cells: scShuf([S[w], S[w], S[w], ...scShuf(pair(S.filter((_, i) => i !== w))).slice(0, 3)]), sym: S[w], mult: SC_MULT[w] };
+    }
+    return { cells: scShuf(pair(S)).slice(0, 6), sym: null, mult: 0 };
+  }
+  function scIdle() { scEl.grid.innerHTML = '<div class="sc-cell">❔</div>'.repeat(6); scEl.cover.classList.add('off'); setScMsg(tr('3 одинаковых символа — выигрыш', 'Match 3 symbols to win')); }
+  function scRenderPrizes() { scEl.prizes.innerHTML = scSyms().map((s, i) => `<span>${s} ×${SC_MULT[i]}</span>`).join(''); }
+  function updateScUI() { scEl.bet.textContent = scBet; const d = scS.active; scEl.betMinus.disabled = d || scBet <= MIN_BET; scEl.betPlus.disabled = d || scBet >= MAX_BET || scBet >= balance; scEl.buy.disabled = d || scBet > balance || balance <= 0; scEl.all.disabled = !d; scEl.buy.textContent = tr('🎫 КУПИТЬ КАРТУ', '🎫 BUY CARD'); scEl.all.textContent = tr('СТЕРЕТЬ ВСЁ', 'SCRATCH ALL'); }
+  function scDrawCover() {
+    const c = scEl.cover, dpr = Math.min(window.devicePixelRatio || 1, 2), W = scEl.card.clientWidth, H = scEl.card.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; const x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(dpr, 0, 0, dpr, 0, 0); scS.ctx = x; scS.W = W;
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#c4c8ce'); g.addColorStop(0.5, '#eef0f2'); g.addColorStop(1, '#a3a8af'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.globalAlpha = 0.3; x.fillStyle = getComputedStyle(el.screenGame).getPropertyValue('--gold').trim() || '#ffd700'; x.fillRect(0, 0, W, H);
+    x.globalAlpha = 0.28; x.font = '28px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; const sy = currentSkinCfg.symbols;
+    for (let r = 0, yy = 22; yy < H; yy += 42, r++) for (let k = 0, xx = r % 2 ? 20 : 42; xx < W; xx += 44, k++) x.fillText(sy[(r + k) % sy.length], xx, yy);
+    x.globalAlpha = 1;
+  }
+  function scErase(a, b) {
+    const x = scS.ctx; x.globalCompositeOperation = 'destination-out'; x.lineWidth = 38; x.lineCap = 'round'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.globalCompositeOperation = 'source-over';
+    const now = performance.now(); if (now - scS.tick < 150) return; scS.tick = now; scCheck();
+  }
+  function scCheck() {
+    if (!scS.active) return; const d = scS.ctx.getImageData(0, 0, scEl.cover.width, scEl.cover.height).data; let n = 0, k = 0; for (let i = 3; i < d.length; i += 64) { k++; if (d[i] < 40) n++; }
+    if (n / k > 0.55) scFinish(false);
+  }
+  function scFinish(auto) {
+    if (!scS.active) return; scS.active = false; scS.drawing = false; scEl.cover.classList.add('off'); gameBusy = false;
+    const cd = scS.card, win = scS.paid * cd.mult;
+    [...scEl.grid.children].forEach(c => { if (cd.sym && c.textContent === cd.sym) c.classList.add('win'); });
+    if (win > 0) { updateBalance(win); setScMsg(`🎉 +${win}`, 'win'); playWin(); trackGame(win); if (auto) showToast(`🎫 +${win}`); else spawnConfetti(); }
+    else { updateBalance(0); setScMsg(tr('Не повезло', 'No luck'), 'lose'); playLose(); trackGame(0); }
+    updateScUI();
+  }
+  function scBuy() {
+    if (scS.active) return; if (scBet > balance) { setScMsg(t('notEnough'), 'lose'); return; }
+    updateBalance(-scBet); gameBusy = true; scS.active = true; scS.paid = scBet; scS.card = scGen();
+    scEl.grid.innerHTML = scS.card.cells.map(s => `<div class="sc-cell">${s}</div>`).join(''); scEl.cover.classList.remove('off'); scDrawCover();
+    setScMsg(tr('Стирай защитный слой!', 'Scratch off the cover!')); playClick(); updateScUI();
+  }
+  function scReset() { scS.active = false; scS.drawing = false; scIdle(); updateScUI(); }
+  const scPos = e => { const r = scEl.cover.getBoundingClientRect(), k = scS.W / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  scEl.cover.addEventListener('pointerdown', e => { if (!scS.active) return; e.preventDefault(); scEl.cover.setPointerCapture(e.pointerId); scS.drawing = true; scS.last = scPos(e); scErase(scS.last, scS.last); });
+  scEl.cover.addEventListener('pointermove', e => { if (!scS.drawing || !scS.active) return; const p = scPos(e); scErase(scS.last, p); scS.last = p; });
+  ['pointerup', 'pointercancel'].forEach(ev => scEl.cover.addEventListener(ev, () => { scS.drawing = false; scCheck(); }));
+  scEl.betMinus.addEventListener('click', () => { if (scS.active) return; scBet = Math.max(MIN_BET, scBet - BET_STEP); updateScUI(); });
+  scEl.betPlus.addEventListener('click', () => { if (scS.active) return; const nb = Math.min(MAX_BET, scBet + BET_STEP); if (nb <= balance) { scBet = nb; updateScUI(); } });
+  scEl.buy.addEventListener('click', scBuy); scEl.all.addEventListener('click', () => scFinish(false));
+
+  // --- Напёрстки: запомни шарик, следи за перестановками, выбери стаканчик
+  const SH_LV = [{ m: 1.5, n: 6, t: 480 }, { m: 2, n: 9, t: 340 }, { m: 3, n: 13, t: 240 }];
+  const shEl = { stage: $id('shStage'), bet: $id('shBet'), betMinus: $id('shBetMinus'), betPlus: $id('shBetPlus'), start: $id('shStart'), msg: $id('shMessage'), diff: [...document.querySelectorAll('#shDiff button')] };
+  const shS = { active: false, phase: 'idle', run: 0, ball: 0, slot: [0, 1, 2], cups: [] };
+  let shBet = 10, shLv = 1;
+  const setShMsg = (m, c) => { shEl.msg.textContent = m; shEl.msg.className = 'message' + (c ? ' ' + c : ''); };
+  function shBuild() {
+    const [cup, ball] = SK('shell', ['🥤', '🔴']); shEl.stage.innerHTML = ''; shS.slot = [0, 1, 2];
+    shS.cups = [0, 1, 2].map(i => { const d = document.createElement('div'); d.className = 'sh-cup'; d.style.setProperty('--slot', i); d.innerHTML = `<span class="sh-ball">${ball}</span><span class="sh-cupico">${cup}</span>`; d.addEventListener('click', () => shPick(i)); shEl.stage.appendChild(d); return d; });
+  }
+  function updateShUI() {
+    shEl.bet.textContent = shBet; const d = shS.active; shEl.betMinus.disabled = d || shBet <= MIN_BET; shEl.betPlus.disabled = d || shBet >= MAX_BET || shBet >= balance;
+    shEl.start.disabled = d || shBet > balance || balance <= 0; shEl.start.textContent = tr('ИГРАТЬ', 'PLAY'); const nm = [tr('Лёгко', 'Easy'), tr('Средне', 'Medium'), tr('Сложно', 'Hard')];
+    shEl.diff.forEach((b, i) => { b.disabled = d; b.classList.toggle('active', i === shLv); b.textContent = nm[i] + ' ×' + SH_LV[i].m; });
+  }
+  async function shPlay() {
+    if (shS.active) return; if (shBet > balance) { setShMsg(t('notEnough'), 'lose'); return; }
+    const run = ++shS.run, lv = SH_LV[shLv]; shBuild(); const c = shS.cups;
+    shS.active = true; gameBusy = true; shS.phase = 'show'; shS.ball = Math.random() * 3 | 0; updateBalance(-shBet); updateShUI(); setShMsg(tr('👀 Запомни, где шарик!', '👀 Remember the ball!'));
+    shEl.stage.style.setProperty('--t', (lv.t * 0.8 / 1000) + 's');
+    c[shS.ball].classList.add('has', 'up'); await sleep(1000); if (run !== shS.run) return; c[shS.ball].classList.remove('up'); await sleep(450); if (run !== shS.run) return;
+    shS.phase = 'shuffle'; setShMsg(tr('Следи внимательно…', 'Follow closely…'));
+    for (let k = 0; k < lv.n; k++) {
+      const a = Math.random() * 3 | 0; let b; do { b = Math.random() * 3 | 0; } while (b === a);
+      [shS.slot[a], shS.slot[b]] = [shS.slot[b], shS.slot[a]]; c[a].style.setProperty('--slot', shS.slot[a]); c[b].style.setProperty('--slot', shS.slot[b]); playTone(300 + k * 15, 0.04);
+      await sleep(lv.t); if (run !== shS.run) return;
+    }
+    shS.phase = 'pick'; c.forEach(x => x.classList.add('pick')); setShMsg(tr('Где шарик? Выбери напёрсток', 'Where is the ball? Pick a cup')); updateShUI();
+  }
+  async function shPick(i) {
+    if (shS.phase !== 'pick') return; shS.phase = 'done'; const run = shS.run, c = shS.cups; c.forEach(x => x.classList.remove('pick')); c[i].classList.add('up');
+    const ok = i === shS.ball, win = Math.round(shBet * SH_LV[shLv].m);
+    if (!ok) { await sleep(500); if (run !== shS.run) return; c[shS.ball].classList.add('up'); }
+    shS.active = false; gameBusy = false;
+    if (ok) { updateBalance(win); setShMsg(`🎉 +${win}`, 'win'); playWin(); trackGame(win); spawnConfetti(); }
+    else { updateBalance(0); setShMsg(tr('Мимо!', 'Missed!'), 'lose'); playLose(); trackGame(0); }
+    updateShUI();
+  }
+  function shReset() { shS.run++; shS.active = false; shS.phase = 'idle'; gameBusy = false; shBuild(); setShMsg(''); updateShUI(); }
+  shEl.betMinus.addEventListener('click', () => { if (shS.active) return; shBet = Math.max(MIN_BET, shBet - BET_STEP); updateShUI(); });
+  shEl.betPlus.addEventListener('click', () => { if (shS.active) return; const nb = Math.min(MAX_BET, shBet + BET_STEP); if (nb <= balance) { shBet = nb; updateShUI(); } });
+  shEl.diff.forEach((b, i) => b.addEventListener('click', () => { if (shS.active) return; shLv = i; updateShUI(); }));
+  shEl.start.addEventListener('click', shPlay);
+
+  // --- Применение эмодзи активного скина к играм (ракета, монета, призы скретча, напёрстки)
+  function skinUI() {
+    rocketEl.emoji.textContent = SK('rocket', '🚀'); const cf = SK('coin', ['🦅', '👑']); if (!coinFlipping) coinEl.coin.textContent = cf[0]; const ih = $id('cIcoH'), it = $id('cIcoT'); if (ih) ih.textContent = cf[0]; if (it) it.textContent = cf[1];
+    scRenderPrizes(); if (!scS.active) scIdle(); if (!shS.active) shBuild();
+  }
+
+  function updateAllButtons() { skinUI(); updateSlotsButtons(); updateRouletteButtons(); updateBJButtons(); updateDiceButtons(); updateCoinButtons(); updateWheelButtons(); updateRocketButtons(); updateKenoUI(); updateMinesUI(); updatePlinkoUI(); updateRussianRouletteUI(); updateMoleUI(); updateUpgradeUI(); updateHLButtons(); updateScUI(); updateShUI(); }
   function resetAllGames() {
     slotsBet = rouletteBet = bjBet = diceBet = coinBet = wheelBet = rocketBet = kenoBet = minesBet = plinkoBet = rrBet = moleBet = 10; upgradeBet = 10; upgradeMult = 2; hlBet = 10;
     slotsReels[0] = slotsReels[1] = slotsReels[2] = slotsSymbols[0] || '🍒'; [0,1,2].forEach(i => renderReel(i, slotsReels[i]));
     rouletteHistory = []; rouletteEl.history.innerHTML = ''; rouletteEl.display.textContent = '?'; rouletteEl.display.className = 'roulette-display'; setSlotsMsg(''); setRouletteMsg('');
-    bjReset(); diceEl.die1.textContent = '⚀'; diceEl.die2.textContent = '⚀'; diceEl.total.textContent = ''; setDiceMsg(''); coinEl.coin.textContent = '🦅'; setCoinMsg('');
+    bjReset(); diceEl.die1.textContent = '⚀'; diceEl.die2.textContent = '⚀'; diceEl.total.textContent = ''; setDiceMsg(''); coinEl.coin.textContent = SK('coin', ['🦅', '👑'])[0]; setCoinMsg('');
     wheelEl.wheel.style.transform = 'rotate(0deg)'; wheelRotation = 0; wheelSelectedSector = null; wheelEl.selectedColorLabel.textContent = t('notChosen'); wheelEl.betsContainer.querySelectorAll('.wheel-bet-btn').forEach(b => b.classList.remove('selected')); wheelEl.result.textContent = t('chooseColor'); setWheelMsg('');
     resetRocketVisual(); rocketInFlight = false; if (rocketAnimationId) cancelAnimationFrame(rocketAnimationId); setRocketMsg('');
     kenoReset(true); minesBombs = 3; minesReset(true); plinkoRisk = 'low'; plinkoBallsTotal = 1; plinkoBallsDropping = 0; plinkoDropping = false; plinkoBuildSlots(); updatePlinkoUI(); setPlinkoMsg('');
-    rrReset(true); setRRMsg(''); moleReset(true); setMoleMsg(''); setUpgradeMsg(''); setUpgradeAngle(0); hlEl.history.innerHTML = ''; renderHLCard(hlEl.current, null, true); renderHLCard(hlEl.next, null, true); setHLMsg(''); hlFirstClick = true; hlActive = false;
+    rrReset(true); setRRMsg(''); moleReset(true); setMoleMsg(''); setUpgradeMsg(''); setUpgradeAngle(0); hlEl.history.innerHTML = ''; renderHLCard(hlEl.current, null, true); renderHLCard(hlEl.next, null, true); setHLMsg(''); hlFirstClick = true; hlActive = false; scBet = shBet = 10; scReset(); shReset();
     el.gameover.classList.remove('show'); gameBusy = false;
   }
   el.restart.addEventListener('click', () => { updateBalance(START_BALANCE); resetAllGames(); updateAllButtons(); });

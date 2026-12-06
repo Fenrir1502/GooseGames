@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Торговец Эпох</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap');
 
   :root {
     --bg: #0b0e14;
@@ -171,15 +171,82 @@
     .slot { padding: 8px 10px; }
     .slot-good { font-size: 0.85rem; }
   }
+  .relicbar{display:flex;gap:8px;justify-content:center;font-size:1.3rem}.relicbar:empty{display:none}
+  .era-rule{font-size:.7rem;color:var(--purple);margin-top:4px;font-weight:600}
+  .contract{font-size:.75rem;color:var(--gold);text-align:center}.contract:empty{display:none}
+  .native{font-size:.7rem;color:var(--purple);font-weight:700;margin-top:2px}
+  .choice-btn{width:100%;margin-bottom:8px;flex:none;text-align:left}
+  /* === Редизайн === */
+  :root{--serif:'Fraunces',Georgia,'Times New Roman',serif;--card:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 60%),var(--surface);--ring:inset 0 1px 0 rgba(255,255,255,.06)}
+  body{background:radial-gradient(900px 500px at 12% -5%,rgba(251,191,36,.07),transparent 60%),radial-gradient(800px 500px at 100% 105%,rgba(139,92,246,.09),transparent 60%),var(--bg);background-attachment:fixed}
+  .era,.slot.filled,.good,.stat-box,.shop-item,.overlay .panel{background:var(--card);box-shadow:var(--shadow),var(--ring)}
+  button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .stat-box{overflow:hidden}
+  .stat-box .label{text-transform:none;letter-spacing:.2px;font-size:.7rem}
+  .stat-box.gold .label::before{content:"💰 "}.stat-box.record .label::before{content:"🏆 "}.stat-box.stability .label::before{content:"⏳ "}
+  .stat-box .value{font-family:var(--serif);font-weight:800;font-variant-numeric:tabular-nums}
+  .stat-box.gold{box-shadow:var(--shadow),var(--ring),inset 0 -2px 0 rgba(251,191,36,.35)}
+  .era{padding:16px 14px 14px;position:relative;overflow:hidden}
+  .era::before{content:"";position:absolute;inset:-60% -10% auto;height:130%;background:radial-gradient(closest-side,rgba(251,191,36,.13),transparent);pointer-events:none}
+  .era>*{position:relative}
+  .era .era-title{font-family:var(--serif);font-size:1.45rem;font-weight:800}
+  .era .era-desc{font-size:.8rem}
+  .era .era-meta{text-transform:none;letter-spacing:0}
+  .track{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+  .track i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.1)}
+  .track i.past{background:rgba(251,191,36,.35)}.track i.on{background:var(--gold);box-shadow:0 0 10px rgba(251,191,36,.6)}
+  .relicbar span{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px 8px;font-size:1.1rem}
+  .contract{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:8px 10px}
+  .slot.filled{border-left:3px solid var(--gold)}
+  .slot-label{text-transform:none;letter-spacing:0}
+  .good{border-radius:14px}
+  .good-price{font-family:var(--serif);font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .good-trend{display:inline-block;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.05);margin-top:6px}
+  .good-trend.up{background:rgba(16,185,129,.12)}.good-trend.down{background:rgba(239,68,68,.12)}
+  button{border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 14px -8px rgba(0,0,0,.8)}
+  .btn-buy{background:linear-gradient(180deg,#14c493,var(--green))}
+  .btn-sell,.shop-btn{background:linear-gradient(180deg,#fcc94a,var(--gold))}
+  .actions .btn-travel{background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(139,92,246,.2));border:1px solid rgba(251,191,36,.35);color:var(--gold)}
+  .shop-btn{border-radius:99px}.shop-btn.owned{background:rgba(16,185,129,.15)}
+  .log{border-left:3px solid rgba(251,191,36,.25);font-size:.78rem}
+  .bottom-nav{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));height:64px;max-width:616px;margin:0 auto;border-radius:22px;border:1px solid var(--border);padding-bottom:0}
+  .overlay .panel{box-shadow:0 20px 60px rgba(0,0,0,.6),var(--ring)}
+  .overlay h2{font-family:var(--serif);font-size:1.5rem}
+  .main-menu{gap:18px;padding:24px;overflow-y:auto;justify-content:center;justify-content:safe center;background:radial-gradient(circle at 50% 26%,rgba(139,92,246,.18),transparent 55%),radial-gradient(circle at 50% 100%,rgba(251,191,36,.09),transparent 50%),var(--bg)}
+  .dial{--d:min(76vw,300px);position:relative;flex:none;width:var(--d);height:var(--d);border-radius:50%;display:grid;place-items:center;border:1px solid rgba(251,191,36,.28);background:radial-gradient(circle,rgba(21,26,36,.95) 55%,transparent 74%);box-shadow:0 0 60px rgba(139,92,246,.2),inset 0 0 40px rgba(251,191,36,.06);margin-top:18px}
+  .dial::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px dashed rgba(255,255,255,.16);animation:spin 80s linear infinite}
+  .dial .hand{position:absolute;left:50%;top:50%;width:2px;height:44%;margin-left:-1px;transform-origin:50% 0;background:linear-gradient(var(--gold),transparent);opacity:.6;animation:spin 14s linear infinite}
+  .dial i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;display:grid;place-items:center;font-style:normal;font-size:1.05rem;background:var(--surface);border:1px solid var(--border);border-radius:50%;transform:rotate(calc(var(--i)*51.43deg)) translateY(calc(var(--d)/-2)) rotate(calc(var(--i)*-51.43deg))}
+  .mm-title{position:relative;z-index:1;text-align:center}
+  .main-menu .mm-title h1{font-family:var(--serif);font-size:clamp(1.7rem,8.5vw,2.3rem);line-height:1.02;font-weight:800;letter-spacing:-.5px;background:none;color:var(--text-main);-webkit-text-fill-color:var(--text-main);margin:0;text-shadow:0 0 28px rgba(251,191,36,.4)}
+  .mm-tag{text-align:center;font-size:.8rem;line-height:1.5;color:var(--text-muted)}
+  .mm-stats{display:flex;gap:8px}
+  .mm-stats div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 12px;text-align:center;min-width:88px}
+  .mm-stats b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--gold)}
+  .mm-stats span{font-size:.68rem;color:var(--text-muted)}
+  #playBtn{width:240px;padding:18px;font-size:1.1rem;background:linear-gradient(180deg,#fcc94a,var(--gold));color:#422006;border:none;box-shadow:0 10px 30px -10px rgba(251,191,36,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.dial::before,.dial .hand{animation:none}}
 </style>
 </head>
 <body>
 
 <!-- Главное меню -->
 <div class="main-menu" id="mainMenu">
-  <h1>⏳<br>ТОРГОВЕЦ<br>ЭПОХ</h1>
-  <button class="btn-travel" onclick="startGame()">▶ Играть</button>
+  <div class="dial" aria-hidden="true">
+    <i style="--i:0">🦴</i><i style="--i:1">🔺</i><i style="--i:2">🏛️</i><i style="--i:3">🏰</i><i style="--i:4">⚙️</i><i style="--i:5">🚀</i><i style="--i:6">🌃</i>
+    <b class="hand"></b>
+    <div class="mm-title"><h1>Торговец<br>Эпох</h1></div>
+  </div>
+  <p class="mm-tag">Купи в одной эпохе — продай в другой.<br>Но время не любит жадных.</p>
+  <div class="mm-stats">
+    <div><b id="mmRecord">100</b><span>🏆 рекорд</span></div>
+    <div><b id="mmShards">0</b><span>🔷 осколки</span></div>
+    <div><b id="mmSlots">2</b><span>🎒 слота</span></div>
+  </div>
+  <button class="btn-travel" id="playBtn" onclick="startGame()">▶ Играть</button>
   <button class="btn-shop" onclick="openMenu('shop')">🎒 Магазин</button>
+  <button class="btn-shop" id="newBtn" style="display:none" onclick="newGame()">↻ Новая игра</button>
 </div>
 
 <canvas id="warpCanvas"></canvas>
@@ -207,6 +274,7 @@
     </div>
   </div>
 
+  <div class="relicbar" id="relicBar"></div><div class="contract" id="contractBar"></div>
   <div class="inventory" id="inventory"></div>
   <div class="goods" id="goods"></div>
 
@@ -253,6 +321,7 @@
   </div>
 </div>
 
+<div class="overlay hidden" id="choiceOverlay" style="z-index:60"><div class="panel"><h2 id="chTitle"></h2><p id="chText"></p><div id="chBtns"></div></div></div>
 <!-- Финал -->
 <div class="overlay hidden" id="overlay">
   <div class="panel">
@@ -426,10 +495,8 @@ function loadBag() { return Store.getStr(BAG_KEY, ""); }
 function saveBag(id) { try { localStorage.setItem(BAG_KEY, id); } catch {} }
 
 function getMaxSlots() {
-  const bagId = loadBag();
-  if (!bagId) return 2;
-  const bag = SHOP_ITEMS.find(b => b.id === bagId);
-  return bag ? bag.slots : 2;
+  const bag = SHOP_ITEMS.find(b => b.id === loadBag());
+  return (bag ? bag.slots : 2) + (has("trunk") ? 1 : 0);
 }
 
 /* ============================================================
@@ -438,12 +505,13 @@ function getMaxSlots() {
 let state;
 function resetState() {
   state = { 
-    gold: 100, stability: 100, 
+    gold: 100 + 50 * Store.get("eraTrader.m_gold", 0), stability: 100 + 10 * Store.get("eraTrader.m_stab", 0), 
     eraIndex: 0, inParallel: false, parallelIndex: 0,
     inventory: [], selected: null, 
     prices: {}, events: [], turn: 0, 
     over: false, warping: false, hasRare: false 
   };
+  state.maxStab = state.stability; state.relics = []; state.contract = null;
   rollPrices();
 }
 
@@ -457,13 +525,14 @@ function getWorldName() { return state.inParallel ? PARALLEL_WORLDS[state.parall
 function eraMult() { return getCurrentWorld().mult; }
 
 function rollPrices() {
-  state.prices = {};
+  state.prices = {}; state.selected = null; state.eraProfit = 0; state.eraAnach = 0; state.eraRisk = 0;
   for (const g of GOODS) {
-    let price = g.base * eraMult() * (0.6 + Math.random() * 0.9);
+    let price = g.base * eraMult() * (1.05 + (Math.random() - .5) * .9 * (rule() === "storm" ? 1.8 : 1));
     for (const ev of state.events) if (ev.good === g.id) price *= ev.mult;
     state.prices[g.id] = Math.max(1, Math.round(price));
   }
   
+  for (const a of ANACH) { const d = dist(a.origin); state.prices[a.id] = Math.round(a.base * (0.85 + Math.random() * 0.3) * (1 + 0.45 * d) * (d ? 1 : 0.7)); }
   // 1. Редкий товар: генерируем цену для покупки только в Каменном веке
   state.hasRare = false;
   if (!state.inParallel && state.eraIndex === 0 && Math.random() < 0.10) {
@@ -487,6 +556,118 @@ function rollEvent() {
   ];
   const ev = pool[Math.floor(Math.random() * pool.length)];
   state.events = [ev]; log(ev.text, "info");
+}
+
+/* ============================================================
+   НОВОЕ: анахронизмы, правила миров, реликвии, мета, контракты
+   ============================================================ */
+const ANACH = [
+  { id: "tusk", name: "Бивень", icon: "🦣", base: 60, origin: 0 },
+  { id: "papyrus", name: "Папирус", icon: "📜", base: 70, origin: 1 },
+  { id: "armor", name: "Доспех", icon: "🛡️", base: 90, origin: 3 },
+  { id: "gear", name: "Шестерёнка", icon: "⚙️", base: 100, origin: 4 },
+  { id: "chip", name: "Чип", icon: "💾", base: 120, origin: 6 },
+];
+const WORLD_RULES = [
+  { id: "storm", name: "Мана-шторм", text: "цены скачут сильнее" },
+  { id: "steam", name: "Паровой ход", text: "каждый 2-й перелёт бесплатный, парадоксы ×1.5" },
+  { id: "raid", name: "Рейдеры", text: "20% потерять 15% выручки" },
+  { id: "fuel", name: "Топливо", text: "перелёт стоит ~5% капитала (10–100)" },
+  { id: "pred", name: "Хищники", text: "20% потерять товар при перелёте" },
+  { id: "crash", name: "Кризис", text: "событие каждый ход" },
+];
+const RELICS = [
+  { id: "ledger", icon: "📒", name: "Гроссбух", desc: "виден множитель следующей эпохи" },
+  { id: "hourglass", icon: "⌛", name: "Песочные часы", desc: "каждый 3-й перелёт без потерь стабильности" },
+  { id: "coin", icon: "🪙", name: "Счастливая монета", desc: "+10% к выручке" },
+  { id: "anchor", icon: "⚓", name: "Хроноякорь", desc: "риск парадокса −50%" },
+  { id: "trunk", icon: "🧳", name: "Сундук", desc: "+1 слот" },
+];
+const META = [
+  { k: "m_gold", name: "Стартовый капитал", desc: "+50 💰 в начале забега", max: 5, cost: l => 8 * (l + 1) },
+  { k: "m_stab", name: "Крепкая линия", desc: "+10 макс. стабильности", max: 5, cost: l => 8 * (l + 1) },
+  { k: "m_opt", name: "Выбор судьбы", desc: "+1 реликвия на выбор", max: 2, cost: l => 15 * (l + 1) },
+  { k: "m_world", name: "Врата миров", desc: "открывает новый параллельный мир", max: 3, cost: l => 12 * (l + 1) },
+];
+const has = id => !!(state && state.relics && state.relics.includes(id));
+const rule = () => state.inParallel ? WORLD_RULES[state.parallelIndex].id : "";
+function dist(o) { const x = Math.abs(state.eraIndex - o); return Math.min(x, 7 - x); }
+
+function afterSale(profit, ids, rev) {
+  if (has("coin")) { const b = Math.round(rev * .1); state.gold += b; log(`🪙 Монета: +${b}`, "gain"); }
+  if (rule() === "raid" && Math.random() < .2) { const l = Math.round(rev * .15); state.gold -= l; log(`🏴 Рейдеры отняли ${l}`, "loss"); }
+  state.eraProfit += profit;
+  state.eraAnach += ids.reduce((t, id) => { const a = ANACH.find(x => x.id === id); return t + (a ? 4 * dist(a.origin) : 0); }, 0);
+  const raw = Math.min(25, Math.max(0, state.eraProfit) / 5) + state.eraAnach;
+  let risk = Math.max(0, raw - state.eraRisk); state.eraRisk += risk;
+  if (rule() === "steam") risk *= 1.5;
+  if (has("anchor")) risk *= .5;
+  if (Math.random() * 100 < risk) { const dmg = 5 + Math.floor(Math.random() * 11); state.stability -= dmg; log(`⚡ Парадокс! Временная линия пострадала (-${dmg}%)`, "loss"); }
+}
+function travelHazards() {
+  if (rule() === "fuel") { const c = Math.min(100, Math.max(10, Math.round(state.gold * .05))); state.gold = Math.max(0, state.gold - c); log(`🚀 Топливо: -${c}`, "loss"); }
+  if (rule() === "pred" && state.inventory.length && Math.random() < .2) { const [it] = state.inventory.splice(Math.floor(Math.random() * state.inventory.length), 1); log(`🦖 Хищник утащил: ${goodName(it.goodId)}`, "loss"); }
+}
+function endRun(win) {
+  const n = Math.floor(Math.max(0, state.gold - 100) / 150) + Math.floor(state.turn / 10) + (win ? 25 : 0);
+  Store.set("eraTrader.shards", Store.get("eraTrader.shards", 0) + n);
+  return `+${n} 🔷 хроно-осколков`;
+}
+
+const chQ = [];
+function choice(title, text, opts) {
+  const ov = document.getElementById("choiceOverlay");
+  if (!ov.classList.contains("hidden")) { chQ.push([title, text, opts]); return; }
+  document.getElementById("chTitle").textContent = title; document.getElementById("chText").textContent = text;
+  const box = document.getElementById("chBtns"); box.innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button"); b.className = "btn-travel choice-btn"; b.textContent = o.label;
+    b.onclick = () => { ov.classList.add("hidden"); if (o.fn) o.fn(); checkEnd(); render(); if (chQ.length && !state.over) choice(...chQ.shift()); };
+    box.appendChild(b);
+  });
+  ov.classList.remove("hidden");
+}
+function offerRelic() {
+  const left = RELICS.filter(r => !has(r.id)); if (!left.length) return;
+  const picks = left.sort(() => Math.random() - .5).slice(0, 3 + Store.get("eraTrader.m_opt", 0));
+  choice("🔮 Выбери реликвию", "Она останется до конца забега.", picks.map(r => ({ label: `${r.icon} ${r.name} — ${r.desc}`, fn: () => { state.relics.push(r.id); log(`Реликвия: ${r.name} (${r.desc})`, "info"); } })));
+}
+function offerContract() {
+  const g = GOODS[Math.floor(Math.random() * 5)], list = getCurrentEraList(), steps = 2 + Math.floor(Math.random() * 3), ti = (state.eraIndex + steps) % list.length;
+  const reward = Math.round(g.base * list[ti].mult * 2.2);
+  choice("📜 Контракт", `Доставь «${g.name}» в эпоху «${list[ti].name}» за ${steps} перелёта. Награда: ${reward} 💰. Прыжок в другой мир сорвёт контракт.`, [
+    { label: "Принять", fn: () => { state.contract = { good: g.id, era: ti, left: steps, reward }; log("Контракт принят.", "info"); } },
+    { label: "Отказаться" }]);
+}
+function checkContract() {
+  const c = state.contract; if (!c) return;
+  c.left--;
+  if (state.eraIndex === c.era) {
+    const i = state.inventory.findIndex(it => it.goodId === c.good);
+    if (i >= 0) { state.inventory.splice(i, 1); state.gold += c.reward; state.contract = null; log(`📜 Контракт выполнен: +${c.reward}`, "gain"); checkEnd(); return; }
+  }
+  if (c.left <= 0) { state.contract = null; log("📜 Контракт сорван.", "loss"); }
+}
+function randomChoiceEvent() {
+  const L = [], inv = state.inventory;
+  L.push(() => choice("👮 Стража", "Стражник требует пошлину за провоз товаров.", [
+    { label: "Заплатить 10% капитала", fn: () => { const c = Math.round(state.gold * .1); state.gold -= c; log(`Пошлина: -${c}`, "loss"); } },
+    { label: "Рискнуть и проскочить", fn: () => { if (Math.random() < .5 && inv.length) { const [it] = inv.splice(0, 1); log(`Конфискован: ${goodName(it.goodId)}`, "loss"); } else log("Проскочил!", "gain"); } }]));
+  if (inv.length) L.push(() => choice("🕶 Чёрный рынок", "Контрабандист скупит весь твой товар вдвое дороже… если не подставит.", [
+    { label: "Согласиться (70%)", fn: () => { const t = inv.reduce((a, it) => a + 2 * (state.prices[it.goodId] || 0), 0); state.inventory = []; if (Math.random() < .7) { state.gold += t; log(`Чёрный рынок: +${t}`, "gain"); } else { state.stability -= 8; log("Подстава! Товар утерян, -8%", "loss"); } } },
+    { label: "Отказаться" }]));
+  if (inv.length < getMaxSlots()) L.push(() => choice("⛏ Находка", "В земле что-то блестит.", [
+    { label: "Раскопать (60%)", fn: () => { if (Math.random() < .6) { const g = GOODS[Math.floor(Math.random() * 5)]; inv.push({ goodId: g.id, buyPrice: 0 }); log(`Найдено: ${g.name}`, "gain"); } else { state.stability -= 8; log("Раскопки нарушили линию (-8%)", "loss"); } } },
+    { label: "Пройти мимо" }]));
+  L[Math.floor(Math.random() * L.length)]();
+}
+function arrive() {
+  if (state.over) return;
+  checkContract(); if (state.over) return;
+  const r = Math.random();
+  if (state.turn % 10 === 0) offerRelic();
+  else if (r < .18 && !state.contract) offerContract();
+  else if (r < .36) randomChoiceEvent();
 }
 
 /* ============================================================
@@ -520,9 +701,18 @@ function renderShop() {
     }
     container.appendChild(div);
   });
+  const head = document.createElement("p"); head.style.margin = "16px 0 10px"; head.textContent = `🔷 Хроно-осколки: ${Store.get("eraTrader.shards", 0)}`; container.appendChild(head);
+  META.forEach(m => {
+    const lv = Store.get("eraTrader." + m.k, 0), maxed = lv >= m.max, cost = m.cost(lv);
+    const d = document.createElement("div"); d.className = "shop-item";
+    d.innerHTML = `<div class="shop-info"><div class="shop-name">${m.name} ${lv}/${m.max}</div><div class="shop-desc">${m.desc}</div></div><button class="shop-btn ${maxed ? "owned" : ""}" ${maxed ? "disabled" : ""}>${maxed ? "MAX" : cost + " 🔷"}</button>`;
+    if (!maxed) d.querySelector("button").onclick = () => { const have = Store.get("eraTrader.shards", 0); if (have < cost) { Sound.error(); return; } Store.set("eraTrader.shards", have - cost); Store.set("eraTrader." + m.k, lv + 1); Sound.buy(); renderShop(); };
+    container.appendChild(d);
+  });
 }
 
 function buyBag(item) {
+  if (!state || state.over) { Sound.error(); return; }
   if (state.gold < item.price) { Sound.error(); log("Недостаточно капитала!", "loss"); return; }
   state.gold -= item.price;
   saveBag(item.id);
@@ -546,6 +736,7 @@ function buy() {
   if (state.over || state.warping || !state.selected) return;
   if (state.inventory.length >= getMaxSlots()) return;
   if (state.selected === RARE_GOOD.id && (state.inParallel || state.eraIndex !== 0)) return;
+  if (ANACH.some(a => a.id === state.selected && dist(a.origin) !== 0)) return;
 
   const price = state.prices[state.selected];
   if (!price) return;
@@ -574,11 +765,7 @@ function sell() {
     else log(`Продано: ${goodName(s.goodId)} за ${s.sellPrice} (${s.profit})`, "loss");
   }
   Sound.sell();
-  const risk = Math.min(25, Math.abs(totalProfit) / 5);
-  if (Math.random() * 100 < risk) {
-    const dmg = 5 + Math.floor(Math.random() * 11); state.stability -= dmg;
-    log(`⚡ Парадокс! Временная линия пострадала (-${dmg}%)`, "loss");
-  }
+  afterSale(totalProfit, sold.map(x => x.goodId), totalRevenue);
   checkEnd(); render();
 }
 
@@ -596,44 +783,41 @@ function sellSlot(index) {
   else log(`Продано: ${goodName(item.goodId)} за ${sellPrice} (${profit})`, "loss");
   
   Sound.sell();
-  const risk = Math.min(25, Math.abs(profit) / 5);
-  if (Math.random() * 100 < risk) {
-    const dmg = 5 + Math.floor(Math.random() * 11); 
-    state.stability -= dmg;
-    log(`⚡ Парадокс! Временная линия пострадала (-${dmg}%)`, "loss");
-  }
+  afterSale(profit, [item.goodId], sellPrice);
   checkEnd(); render();
 }
 
 function travel() {
   if (state.over || state.warping) return;
-  state.warping = true; state.turn++; state.stability -= 1;
+  state.warping = true; state.turn++;
+  if (!((rule() === "steam" && state.turn % 2) || (has("hourglass") && state.turn % 3 === 0))) state.stability -= 1;
+  travelHazards();
   const eraList = getCurrentEraList();
   state.eraIndex = (state.eraIndex + 1) % eraList.length;
-  state.events = []; if (Math.random() < 0.55) rollEvent(); 
+  state.events = []; if (Math.random() < (rule() === "crash" ? 1 : 0.55)) rollEvent(); 
   rollPrices();
   Sound.warp();
-  runWarpAnimation(() => { state.warping = false; checkEnd(); render(); });
+  runWarpAnimation(() => { state.warping = false; checkEnd(); render(); arrive(); });
 }
 
 function jumpParallel() {
   if (state.over || state.warping) return;
-  state.warping = true; state.turn++; state.stability -= 3;
+  state.warping = true; state.turn++; state.stability -= 3; state.contract = null;
   
   if (state.inParallel) {
     state.inParallel = false; state.eraIndex = 0;
     log("Возвращение в основной мир.", "info");
   } else {
     state.inParallel = true;
-    state.parallelIndex = Math.floor(Math.random() * PARALLEL_WORLDS.length);
+    state.parallelIndex = Math.floor(Math.random() * Math.min(PARALLEL_WORLDS.length, 3 + Store.get("eraTrader.m_world", 0)));
     state.eraIndex = 0;
-    log(`Прыжок: ${PARALLEL_WORLDS[state.parallelIndex].name}!`, "info");
+    log(`Прыжок: ${PARALLEL_WORLDS[state.parallelIndex].name}! ${WORLD_RULES[state.parallelIndex].name}: ${WORLD_RULES[state.parallelIndex].text}`, "info");
   }
   
-  state.events = []; if (Math.random() < 0.55) rollEvent(); 
+  state.events = []; if (Math.random() < (rule() === "crash" ? 1 : 0.55)) rollEvent(); 
   rollPrices();
   Sound.warp();
-  runWarpAnimation(() => { state.warping = false; checkEnd(); render(); });
+  runWarpAnimation(() => { state.warping = false; checkEnd(); render(); arrive(); });
 }
 
 function checkEnd() {
@@ -642,10 +826,10 @@ function checkEnd() {
   if (state.gold > loadRecord()) saveRecord(state.gold);
   if (state.stability <= 0) {
     state.stability = 0; state.over = true; Sound.lose();
-    showOverlay("⏳ Время не прощает", `Итоговый капитал: ${state.gold}.`, `Рекорд: ${rec}`);
+    showOverlay("⏳ Время не прощает", `Итоговый капитал: ${state.gold}. ${endRun(false)}`, `Рекорд: ${rec}`);
   } else if (state.gold >= WIN_GOLD) {
     state.over = true; Sound.win();
-    showOverlay("🏆 Торговец Эпох!", `Ты сколотил ${state.gold} монет!`, `Рекорд: ${rec}`);
+    showOverlay("🏆 Торговец Эпох!", `Ты сколотил ${state.gold} монет! ${endRun(true)}`, `Рекорд: ${rec}`);
   }
 }
 
@@ -690,9 +874,10 @@ function runWarpAnimation(onDone) {
 /* ============================================================
    РЕНДЕР
    ============================================================ */
+const GI = { herbs: "🌿", cloth: "🧵", spice: "🌶️", weapon: "⚔️", gems: "💎", relic: "🏺" };
 function goodName(id) { 
-  if (id === RARE_GOOD.id) return RARE_GOOD.name;
-  const g = GOODS.find(x => x.id === id); return g ? g.name : id; 
+  if (id === RARE_GOOD.id) return "🪶 " + RARE_GOOD.name;
+  const g = GOODS.concat(ANACH).find(x => x.id === id); return g ? (GI[id] || g.icon || "") + " " + g.name : id; 
 }
 
 function log(text, cls = "") {
@@ -704,22 +889,27 @@ function log(text, cls = "") {
 
 function render() {
   document.getElementById("gold").textContent = state.gold;
+  document.getElementById("relicBar").innerHTML = state.relics.map(id => { const r = RELICS.find(x => x.id === id); return `<span title="${r.name}: ${r.desc}">${r.icon}</span>`; }).join("");
+  const ct = state.contract;
+  document.getElementById("contractBar").textContent = ct ? `📜 ${goodName(ct.good)} → ${getCurrentEraList()[ct.era].name} · ходов: ${ct.left} · +${ct.reward}` : "";
   const rec = Math.max(loadRecord(), state.gold);
   document.getElementById("record").textContent = rec;
   
   const st = document.getElementById("stability");
   st.textContent = state.stability + "%";
   const statSt = document.getElementById("statStability");
-  statSt.className = "stat-box stability " + (state.stability <= 25 ? "danger" : state.stability <= 50 ? "warn" : "");
-  document.getElementById("stabilityBar").style.width = Math.max(0, state.stability) + "%";
+  statSt.className = "stat-box stability " + (state.stability <= state.maxStab * .25 ? "danger" : state.stability <= state.maxStab * .5 ? "warn" : "");
+  document.getElementById("stabilityBar").style.width = Math.max(0, state.stability / state.maxStab * 100) + "%";
   
   const world = getCurrentWorld();
   const worldName = getWorldName();
   const eraList = getCurrentEraList();
   document.getElementById("era").innerHTML = `
+    <div class="track">${eraList.map((_, i) => `<i class="${i === state.eraIndex ? "on" : i < state.eraIndex ? "past" : ""}"></i>`).join("")}</div>
     <div class="era-title">${world.name}</div>
     <div class="era-desc">${world.desc}</div>
-    <div class="era-meta">${worldName} • Эпоха ${state.eraIndex + 1}/${eraList.length}</div>
+    <div class="era-meta">${worldName} • Эпоха ${state.eraIndex + 1}/${eraList.length}${has("ledger") ? ` • дальше ×${eraList[(state.eraIndex + 1) % eraList.length].mult}` : ""}</div>
+    ${state.inParallel ? `<div class="era-rule">⚠ ${WORLD_RULES[state.parallelIndex].name}: ${WORLD_RULES[state.parallelIndex].text}</div>` : ""}
   `;
   
   const maxSlots = getMaxSlots();
@@ -753,7 +943,7 @@ function render() {
     const div = document.createElement("div");
     div.className = "good" + (isSelected ? " selected" : "") + (invFull ? " dimmed" : "");
     div.innerHTML = `
-      <div class="good-name">${g.name}${inInvCount ? `<span class="good-count">×${inInvCount}</span>` : ""}</div>
+      <div class="good-name">${goodName(g.id)}${inInvCount ? `<span class="good-count">×${inInvCount}</span>` : ""}</div>
       <div class="good-price">${price} 💰</div>
       <div class="good-trend ${trendCls}">${trendTxt} ${ratio}%</div>
     `;
@@ -761,6 +951,13 @@ function render() {
     goodsEl.appendChild(div);
   }
 
+  for (const a of ANACH) if (dist(a.origin) === 0) {
+    const n = state.inventory.filter(it => it.goodId === a.id).length, div = document.createElement("div");
+    div.className = "good rare" + (state.selected === a.id ? " selected" : "") + (invFull ? " dimmed" : "");
+    div.innerHTML = `<div class="good-name">${a.icon} ${a.name}${n ? `<span class="good-count">×${n}</span>` : ""}</div><div class="good-price">${state.prices[a.id]} 💰</div><div class="native">⏳ родной товар</div>`;
+    if (!state.over) div.onclick = () => selectGood(a.id);
+    goodsEl.appendChild(div);
+  }
   if (state.hasRare) {
     const price = state.prices[RARE_GOOD.id];
     const isSelected = state.selected === RARE_GOOD.id;
@@ -806,19 +1003,29 @@ function showOverlay(title, text, record) {
 /* ============================================================
    ЗАПУСК
    ============================================================ */
-function startGame() {
+let started = false;
+function newGame() { startGame(true); }
+function startGame(fresh) {
+  const resume = started && !state.over && !fresh;
   document.getElementById("mainMenu").style.display = "none";
+  if (resume) { document.getElementById("game").style.display = "flex"; document.getElementById("bottomNav").classList.remove("hidden"); return; }
+  started = true; document.getElementById("log").innerHTML = "";
   document.getElementById("game").style.display = "flex";
   document.getElementById("bottomNav").classList.remove("hidden");
   resetState();
   log("Нажми на товар 1 раз, затем 2-й раз чтобы купить.", "info");
   render();
+  chQ.length = 0; document.getElementById("choiceOverlay").classList.add("hidden"); offerRelic();
 }
 
 function openMenu(menu) {
   closeOverlays();
   if (menu === 'main') {
     document.getElementById("mainMenu").style.display = "flex";
+    refreshMenu();
+    const live = started && !state.over;
+    document.getElementById("playBtn").textContent = live ? "▶ Продолжить" : "▶ Играть";
+    document.getElementById("newBtn").style.display = live ? "" : "none";
     document.getElementById("bottomNav").classList.add("hidden");
   } else if (menu === 'shop') {
     document.getElementById("shopOverlay").classList.remove("hidden");
@@ -833,6 +1040,13 @@ function closeOverlays() {
   document.getElementById("shopOverlay").classList.add("hidden");
 }
 
+function refreshMenu() {
+  const bag = SHOP_ITEMS.find(b => b.id === loadBag());
+  document.getElementById("mmRecord").textContent = loadRecord();
+  document.getElementById("mmShards").textContent = Store.get("eraTrader.shards", 0);
+  document.getElementById("mmSlots").textContent = bag ? bag.slots : 2;
+}
+refreshMenu();
 document.getElementById("buyBtn").onclick = buy;
 document.getElementById("sellBtn").onclick = sell;
 document.getElementById("travelBtn").onclick = travel;

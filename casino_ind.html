@@ -53,6 +53,55 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 @media (max-width:420px){.icon-box{width:80px;height:80px}}
 
 h1{text-shadow:0 0 18px rgba(255,215,0,.55)}.hero{position:relative;padding-bottom:24px}.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:radial-gradient(circle,#ffd700 2.5px,transparent 3.5px) 0 0/18px 8px repeat-x;filter:drop-shadow(0 0 4px #ffd700)}.play{border:2px solid #ffd700}
+
+/* soul layer */
+.aur{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aur>i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.26;background:radial-gradient(circle,var(--accent),transparent 62%);animation:drift 22s ease-in-out infinite alternate}
+.aur>i:nth-child(1){left:-20vmax;top:-18vmax}
+.aur>i:nth-child(2){right:-25vmax;top:30vh;animation-duration:28s;animation-delay:-9s;opacity:.17}
+.aur>i:nth-child(3){left:10vw;bottom:-30vmax;animation-duration:34s;animation-delay:-15s;opacity:.14}
+@keyframes drift{to{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+.fl{position:absolute;bottom:-40px;font-size:var(--s,22px);opacity:0;animation:rise var(--d,16s) linear var(--w,0s) infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%,90%{opacity:.5}100%{transform:translate3d(var(--x,30px),-112vh,0) rotate(var(--r,40deg));opacity:0}}
+.icon-box{animation:bob 4.5s ease-in-out infinite,glow 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes glow{50%{box-shadow:0 10px 34px color-mix(in srgb,var(--accent) 50%,transparent)}}
+.icon-box:active{animation:none}
+@media (hover:hover){.icon-box:hover{animation:none}}
+h1{background:linear-gradient(100deg,var(--title) 25%,var(--accent) 48%,var(--title) 72%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+h1.nogr{background:none;-webkit-text-fill-color:currentColor;animation:hglow 3.4s ease-in-out infinite}
+@keyframes shine{to{background-position:-230% 0}}
+@keyframes hglow{50%{filter:drop-shadow(0 0 10px var(--accent))}}
+.play{position:relative;overflow:hidden;animation:pulse 2.8s ease-in-out infinite}
+.play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes pulse{50%{transform:scale(1.025)}}
+.play:active{animation:none}
+.tipbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:calc(var(--r)*.65);background:var(--tile);color:var(--mut);font-size:.93rem;min-height:48px}
+.tb-t{transition:opacity .25s}
+.fact b{font-variant-numeric:tabular-nums}
+h2::before{content:"";display:inline-block;width:6px;height:1em;margin-right:8px;vertical-align:-.14em;border-radius:3px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.js .rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (hover:hover){.card.rv.in{transition:transform .25s,box-shadow .25s;transition-delay:0s}.card.rv.in:hover{transform:translateY(-3px);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.live{margin:0 0 10px;padding:8px 12px;border-radius:calc(var(--r)*.5);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--line);font-size:.93rem}
+.live b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--tile);font-size:.9rem}
+.promo{padding:0;overflow:hidden}
+.promo>summary{padding:14px 18px}
+.promo>.body{padding:0 18px 18px}
+.promo>summary span{color:var(--accent)}
+.pnote{color:var(--mut);font-size:.92rem}
+.pr-g{margin:16px 0 2px;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.pr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:8px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:calc(var(--r)*.6);background:var(--tile)}
+.pr-c{font:700 .98rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;word-break:break-all}
+.pr-r{color:var(--mut);font-size:.88rem;margin-top:2px}
+.pr-cp{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--tile);color:var(--tx);font-size:1.05rem;cursor:pointer}
+.pr-cp:active,.pr-c:active{transform:scale(.92)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:60;padding:10px 16px;border-radius:999px;background:var(--accent);color:var(--acc-tx);font-weight:800;font-size:.92rem;transition:.25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bs{position:fixed;z-index:50;pointer-events:none;font-size:22px}
 </style>
 </head>
 <body>
@@ -63,12 +112,38 @@ h1{text-shadow:0 0 18px rgba(255,215,0,.55)}.hero{position:relative;padding-bott
 <div><h1>Lucky Casino</h1><p class="tag">Ваш путь к удаче начинается здесь</p></div>
 </header>
 <a class="play" href="casino.html">Играть</a>
-<div class="facts"><div class="fact"><small>Игр</small><b>14</b></div><div class="fact"><small>Стартовый баланс</small><b>1000 💰</b></div><div class="fact"><small>Языки</small><b>RU / EN</b></div></div>
+<div class="facts"><div class="fact"><small>Игр</small><b>16</b></div><div class="fact"><small>Стартовый баланс</small><b>1000 💰</b></div><div class="fact"><small>Ставки</small><b>10–100</b></div><div class="fact"><small>Языки</small><b>RU / EN</b></div></div>
+<details class="card promo"><summary><span>🎁 Промокоды</span><em>12 кодов</em></summary><div class="body"><p class="pnote">Вводятся в игре через кнопку промокода. Регистр важен, на аккаунте каждый код работает один раз.</p><div class="pr-g">Праздничные</div><div class="pr"><div><button class="pr-c" data-code="halloween31">halloween31</button><div class="pr-r">Хэллоуинский скин (на все игры)</div></div><button class="pr-cp" data-code="halloween31" aria-label="Скопировать код halloween31">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="halloween666">halloween666</button><div class="pr-r">+666 монет</div></div><button class="pr-cp" data-code="halloween666" aria-label="Скопировать код halloween666">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="santa1sh">santa1sh</button><div class="pr-r">Шапка Санты</div></div><button class="pr-cp" data-code="santa1sh" aria-label="Скопировать код santa1sh">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="newyear31dec">newyear31dec</button><div class="pr-r">Новогодний скин (на все игры)</div></div><button class="pr-cp" data-code="newyear31dec" aria-label="Скопировать код newyear31dec">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="newyear1jan">newyear1jan</button><div class="pr-r">+1111 монет</div></div><button class="pr-cp" data-code="newyear1jan" aria-label="Скопировать код newyear1jan">⧉</button></div><div class="pr-g">Особые</div><div class="pr"><div><button class="pr-c" data-code="smilecrip2004">smilecrip2004</button><div class="pr-r">Титул «Джокер»</div></div><button class="pr-cp" data-code="smilecrip2004" aria-label="Скопировать код smilecrip2004">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="Goosegames">Goosegames</button><div class="pr-r">Шапка-гусь с моноклем + 500 монет</div></div><button class="pr-cp" data-code="Goosegames" aria-label="Скопировать код Goosegames">⧉</button></div><div class="pr-g">Шуточные титулы · 18+</div><div class="pr"><div><button class="pr-c" data-code="StupidJulia67">StupidJulia67</button><div class="pr-r">Титул «Тупенький»</div></div><button class="pr-cp" data-code="StupidJulia67" aria-label="Скопировать код StupidJulia67">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="pizda11">pizda11</button><div class="pr-r">Титул «Женщина»</div></div><button class="pr-cp" data-code="pizda11" aria-label="Скопировать код pizda11">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="zalupa22">zalupa22</button><div class="pr-r">Титул «Мужчина»</div></div><button class="pr-cp" data-code="zalupa22" aria-label="Скопировать код zalupa22">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="minet33">minet33</button><div class="pr-r">Титул «Хороший ротик»</div></div><button class="pr-cp" data-code="minet33" aria-label="Скопировать код minet33">⧉</button></div><div class="pr"><div><button class="pr-c" data-code="kuni44">kuni44</button><div class="pr-r">Титул «Быстрый язык»</div></div><button class="pr-cp" data-code="kuni44" aria-label="Скопировать код kuni44">⧉</button></div></div></details>
+
 <section class="card"><h2>Об игре</h2><p>Мобильное казино на виртуальные монеты: четырнадцать игр в одном приложении, свой аккаунт с логином и паролем, магазин косметики, титулов и скинов для игр.</p><p>Настоящих денег здесь нет — только монеты. Если баланс опустел, игра предложит пополнить его, а на главной тикает таймер бонуса.</p></section>
 
 <details class="card"><summary>Как играть</summary><div class="body"><ol class="steps"><li><span>Войди или создай аккаунт. На одном устройстве можно держать несколько аккаунтов и переключаться между ними.</span></li><li><span>Открой вкладку «Игры» и выбери игру из списка.</span></li><li><span>Задай ставку кнопками − и + (в начале она равна 10).</span></li><li><span>Запусти раунд. В играх с растущим множителем, вроде Ракеты и Мин, успей нажать «Забрать» до проигрыша.</span></li><li><span>Трать выигрыш в магазине: косметика, титулы и скины игр попадут в инвентарь.</span></li></ol><p class="tip">В настройках можно выключить звук, сменить язык, ввести промокод и сохранить прогресс через экспорт и импорт.</p></div></details>
-<section class="card"><h2>14 игр</h2><ul class="grid"><li><b>🎰 Слоты</b><span>Крути барабаны и собирай одинаковые символы.</span></li><li><b>🎡 Рулетка</b><span>Красное и чёрное ×2, зеро ×14.</span></li><li><b>🃏 Блэкджек</b><span>Против дилера: DEAL, HIT, STAND.</span></li><li><b>🎲 Кости</b><span>Меньше 7 ×2, больше 7 ×2, ровно 7 ×5.</span></li><li><b>🪙 Монета</b><span>Орёл или решка, выигрыш ×2.</span></li><li><b>🎯 Колесо</b><span>Выбери цвет и крути.</span></li><li><b>🚀 Ракета</b><span>Множитель растёт до ×10, забери вовремя.</span></li><li><b>🎟️ Кено</b><span>Отметь до 10 чисел или нажми «Случайно».</span></li><li><b>💣 Мины</b><span>Открывай клетки, число мин выбираешь сам.</span></li><li><b>🎯 Плинко</b><span>Шарики падают, риск от низкого до высокого.</span></li><li><b>🔫 Русская рулетка</b><span>Шесть камор, шанс 1/6, выигрыш ×5.</span></li><li><b>🐹 Кроты</b><span>30 секунд, чтобы успеть набрать очки.</span></li><li><b>⬆️ Апгрейдер</b><span>Выбери множитель, шанс победы виден сразу.</span></li><li><b>🔺 Хай-Лоу</b><span>Угадай, что выпадет дальше.</span></li></ul></section>
+<section class="card"><h2>16 игр</h2><ul class="grid"><li><b>🎰 Слоты</b><span>Крути барабаны и собирай одинаковые символы.</span></li><li><b>🎡 Рулетка</b><span>Красное и чёрное ×2, зеро ×14.</span></li><li><b>🃏 Блэкджек</b><span>Против дилера: DEAL, HIT, STAND.</span></li><li><b>🎲 Кости</b><span>Меньше 7 ×2, больше 7 ×2, ровно 7 ×5.</span></li><li><b>🪙 Монета</b><span>Орёл или решка, выигрыш ×2.</span></li><li><b>🎯 Колесо</b><span>Выбери цвет и крути.</span></li><li><b>🚀 Ракета</b><span>Множитель растёт до ×10, забери вовремя.</span></li><li><b>🎟️ Кено</b><span>Отметь до 10 чисел или нажми «Случайно».</span></li><li><b>💣 Мины</b><span>Открывай клетки, число мин выбираешь сам.</span></li><li><b>🎯 Плинко</b><span>Шарики падают, риск от низкого до высокого.</span></li><li><b>🔫 Русская рулетка</b><span>Шесть камор, шанс 1/6, выигрыш ×5.</span></li><li><b>🐹 Кроты</b><span>30 секунд, чтобы успеть набрать очки.</span></li><li><b>⬆️ Апгрейдер</b><span>Выбери множитель, шанс победы виден сразу.</span></li><li><b>🔺 Хай-Лоу</b><span>Угадай, что выпадет дальше.</span></li><li style="--c:#ffd34d"><b>🎫 Скретч-карты</b><span>Сотри слой с шести ячеек: три одинаковых символа дают выигрыш от ×2 до ×50.</span></li><li style="--c:#5ee6a0"><b>🥤 Напёрстки</b><span>Запомни стакан с шариком и следи за перестановками. Лёгкий уровень ×1.5, средний ×2, сложный ×3.</span></li></ul></section>
 
+<section class="card"><h2>Аватар и магазин</h2><p>В профиле собирается свой аватар из 64 предметов: лицо, причёска, глаза, рот, одежда, шляпы, очки, аксессуары, рамки и фоны. Предметы покупаются за 💰, а часть титулов и шапок даёт только промокод.</p></section>
+<section class="card"><h2>Ставки и бонусы</h2><ul class="grid"><li style="--c:#ffd700"><b>🪙 Ставка</b><span>От 10 до 100 с шагом 10.</span></li><li style="--c:#5ee6a0"><b>⏱ Бонус</b><span>+100 💰 каждые 10 минут.</span></li><li style="--c:#ff7a3d"><b>🎨 Скины игр</b><span>Праздничные скины по промокоду меняют оформление всех игр сразу.</span></li></ul></section>
 </main>
+<script>
+(()=>{
+const CFG={"e": ["🎰", "🍒", "💎", "🃏", "🪙", "7️⃣"], "t": ["Ставки от 10 до 100 с шагом 10.", "Каждые 10 минут можно забрать бонус +100 💰.", "Скин по промокоду сразу ложится на все игры.", "В Напёрстках сложный уровень платит ×3."]};
+const D=document,B=D.body,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+B.classList.add('js');D.querySelector('h1').classList.add('nogr');
+const au=D.createElement('div');au.className='aur';au.innerHTML='<i></i><i></i><i></i>';B.prepend(au);
+if(!RM)for(let i=0;i<12;i++){const f=D.createElement('span');f.className='fl';f.textContent=CFG.e[i%CFG.e.length];f.style.cssText=`left:${Math.random()*96}vw;--s:${16+Math.random()*20}px;--d:${14+Math.random()*14}s;--w:${-Math.random()*20}s;--x:${(Math.random()-.5)*120}px;--r:${(Math.random()-.5)*160}deg`;au.appendChild(f)}
+const pl=D.querySelector('.play');
+if(pl&&CFG.t.length){const tb=D.createElement('div');tb.className='tipbar';tb.innerHTML='<span>💡</span><span class="tb-t"></span>';pl.after(tb);const tt=tb.lastChild;let k=Math.random()*CFG.t.length|0;const show=()=>{tt.style.opacity=0;setTimeout(()=>{tt.textContent=CFG.t[k++%CFG.t.length];tt.style.opacity=1},RM?0:250)};show();setInterval(show,6500)}
+const T=s=>new Date(s+'T00:00:00').getTime();
+D.querySelectorAll('[data-seasons]').forEach(el=>{try{const S=JSON.parse(el.dataset.seasons),n=Date.now(),dl=t=>Math.max(1,Math.ceil((t-n)/864e5)),c=S.find(s=>n<T(s.end));el.innerHTML=!c?'Сезон завершён. Скоро будет новый.':c.st&&n<T(c.st)?`Скоро: <b>${c.n}</b> · старт через ${dl(T(c.st))} дн.`:`Сейчас идёт: <b>${c.n}</b> · осталось ${dl(T(c.end))} дн.`}catch(_){}});
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+[...D.querySelectorAll('main>.facts,main>.card,main>.tipbar')].forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--dl',Math.min(i,5)*.07+'s');io?io.observe(el):el.classList.add('in')});
+if(!RM&&io){const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fio.unobserve(e.target);e.target.querySelectorAll('b').forEach(b=>{const m=b.textContent.match(/^(\d[\d ]*?)(\D.*)?$/);if(!m||/^[–-]/.test(m[2]||''))return;const sp=m[1].includes(' '),end=+m[1].replace(/ /g,''),suf=m[2]||'';if(end<3)return;const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-p,3)));b.textContent=(sp?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):v)+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}),{threshold:.6});const f=D.querySelector('.facts');f&&fio.observe(f)}
+const tst=D.createElement('div');tst.className='toast';B.appendChild(tst);let tm;
+const note=t=>{tst.textContent=t;tst.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tst.classList.remove('on'),1800)};
+const copy=t=>{const fb=()=>{const a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';B.appendChild(a);a.select();try{D.execCommand('copy')}catch(_){}a.remove();note('Скопировано: '+t)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(()=>note('Скопировано: '+t),fb):fb()};
+D.addEventListener('click',e=>{const c=e.target.closest('[data-code]');if(c)copy(c.dataset.code)});
+const burst=(x,y)=>{for(let i=0;i<7;i++){const s=D.createElement('span');s.className='bs';s.textContent=CFG.e[Math.random()*CFG.e.length|0];s.style.left=x+'px';s.style.top=y+'px';B.appendChild(s);const a=Math.random()*6.28,d=40+Math.random()*60;s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-30}px)) scale(1.2) rotate(${(Math.random()-.5)*120}deg)`,opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}};
+if(!RM)D.addEventListener('pointerdown',e=>{if(!e.target.closest('a,summary,button,input'))burst(e.clientX,e.clientY)});
+})();
+</script>
 </body>
 </html>
