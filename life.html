@@ -761,7 +761,17 @@ const ACHIEVEMENTS = [
   { id:"fatherland",name:"🏡 Вернулся на родину отца", test:()=> S.usedFlags && S.usedFlags.movedToFatherland },
   { id:"old90",     name:"🎂 90 лет!",            test:()=> num(S.age)>=90 },
   { id:"gooseFriend", name:"🪿 Гусиный друг",     test:()=> !!(S.usedFlags && S.usedFlags.gooseFriend) },
-  { id:"newYear",     name:"🎄 Новый год",         test:()=> !!(S.usedFlags && S.usedFlags.newYearLived) }
+,
+  { id:"countryEvent", name:"🌐 Особое событие страны", test:()=> !!(S.usedFlags && S.usedFlags.countryEventDone) },
+  { id:"sheikh",     name:"🛢️ Арабский шейх",       test:()=> S._ended === true && S.country==="ОАЭ" && num(S.money)>=100 },
+  { id:"dracula",    name:"🧛 Дракула",             test:()=> S._ended === true && S.country==="Румыния" && num(S.age)>=90 },
+  { id:"czechBeer",  name:"🍺 Лучшее пиво",         test:()=> !!(S.usedFlags && S.usedFlags.drankIn && S.usedFlags.drankIn["Чехия"]) },
+  { id:"potatoKing", name:"🥔 Король картошки",     test:()=> S._ended === true && S.deathCause==="oldAge" && S.birthCountry==="Беларусь" && S.country==="Беларусь" && !S.emigrated },
+  { id:"badSpy",     name:"🕵️ Плохой разведчик",    test:()=> S.servedArmy === true && !!(S.usedFlags && S.usedFlags.armyCountry==="Эстония") },
+  { id:"tiliBom",    name:"🏝️ Тили Бом Бом",       test:()=> S.country==="Ямайка" && num(S.addiction)>30 },
+  { id:"rimTam",     name:"🎤 Рим там тигидам",     test:()=> !!(S.usedFlags && S.usedFlags.concertCroatia) },
+  { id:"whiteWine",  name:"🥂 Белое вино",          test:()=> !!(S.usedFlags && S.usedFlags.drankIn && S.usedFlags.drankIn["Франция"]) },
+  { id:"redWine",    name:"🍷 Красное вино",        test:()=> !!(S.usedFlags && S.usedFlags.drankIn && S.usedFlags.drankIn["Италия"]) }
 ];
 
 /* ============================================================
@@ -816,7 +826,67 @@ const COUNTRIES = {
   "Мадагаскар": { flag:"🇲🇬", startMoney:[2,15], health:[38,60], happiness:[40,62], education:[20,45], siblings:[2,6], acceptance:0.25, socialDifficulty:0.7, genderBias:0.6, religions:["Христианство","Традиционные верования","Ислам (суннизм)"], therapyQuality:0.08, beautyStandard:0.5, conservative:true, progressiveness:1, educationDifficulty:0.85, armyService:[1,1], armyChance:0.2, desc:"Остров лемуров и ванили: бедность, джунгли и уникальная природа." },
   "Швеция": { flag:"🇸🇪", startMoney:[38,88], health:[70,90], happiness:[65,85], education:[62,88], siblings:[0,3], acceptance:0.93, socialDifficulty:0.12, genderBias:0.07, religions:["Лютеранство","Без религии","Ислам (суннизм)"], therapyQuality:0.95, beautyStandard:0.6, conservative:false, progressiveness:2, educationDifficulty:0.15, armyService:[1,1], armyChance:0.4, desc:"Социальное государство, равенство и высокий уровень жизни." },
   "Норвегия": { flag:"🇳🇴", startMoney:[45,95], health:[70,90], happiness:[66,86], education:[62,88], siblings:[0,3], acceptance:0.92, socialDifficulty:0.1, genderBias:0.07, religions:["Лютеранство","Без религии","Ислам (суннизм)","Католицизм"], therapyQuality:0.97, beautyStandard:0.6, conservative:false, progressiveness:2, educationDifficulty:0.15, armyService:[1,1], armyChance:0.35, desc:"Фьорды, нефтяное богатство и один из лучших уровней жизни." },
-  "Дания": { flag:"🇩🇰", startMoney:[40,90], health:[68,88], happiness:[68,88], education:[60,86], siblings:[0,3], acceptance:0.92, socialDifficulty:0.1, genderBias:0.07, religions:["Лютеранство","Без религии","Ислам (суннизм)"], therapyQuality:0.95, beautyStandard:0.6, conservative:false, progressiveness:2, educationDifficulty:0.15, armyService:[1,1], armyChance:0.3, desc:"Уют, велосипеды, высокие налоги и счастливое общество." }
+  "Дания": { flag:"🇩🇰", startMoney:[40,90], health:[68,88], happiness:[68,88], education:[60,86], siblings:[0,3], acceptance:0.92, socialDifficulty:0.1, genderBias:0.07, religions:["Лютеранство","Без религии","Ислам (суннизм)"], therapyQuality:0.95, beautyStandard:0.6, conservative:false, progressiveness:2, educationDifficulty:0.15, armyService:[1,1], armyChance:0.3, desc:"Уют, велосипеды, высокие налоги и счастливое общество." },
+  "Молдова": { flag:"🇲🇩", startMoney:[8,35], health:[52,72], happiness:[45,65], education:[40,65], siblings:[0,3], acceptance:0.15, socialDifficulty:0.7, genderBias:0.55, religions:["Православие","Без религии"], therapyQuality:0.3, beautyStandard:0.75, conservative:true, progressiveness:1, educationDifficulty:0.6, armyService:[1,1], armyChance:0.5, desc:"Виноградники, гостеприимство и тяга к лучшей жизни за границей." },
+  "Великобритания": { flag:"🇬🇧", startMoney:[30,80], health:[62,82], happiness:[52,72], education:[55,82], siblings:[0,3], acceptance:0.85, socialDifficulty:0.2, genderBias:0.15, religions:["Христианство (протестантизм)","Без религии","Ислам","Католицизм","Индуизм"], therapyQuality:0.8, beautyStandard:0.8, conservative:false, progressiveness:2, educationDifficulty:0.3, armyService:[1,1], armyChance:0.02, desc:"Дождь, чай, старые традиции и мультикультурные города." },
+  "Испания": { flag:"🇪🇸", startMoney:[20,60], health:[65,85], happiness:[55,75], education:[48,75], siblings:[0,3], acceptance:0.85, socialDifficulty:0.25, genderBias:0.25, religions:["Католицизм","Без религии","Ислам"], therapyQuality:0.7, beautyStandard:0.8, conservative:false, progressiveness:2, educationDifficulty:0.3, armyService:[1,1], armyChance:0.02, desc:"Сиеста, фиеста, море и непростой рынок труда." },
+  "Канада": { flag:"🇨🇦", startMoney:[35,85], health:[65,85], happiness:[58,78], education:[58,82], siblings:[0,3], acceptance:0.9, socialDifficulty:0.15, genderBias:0.1, religions:["Христианство (католицизм)","Христианство (протестантизм)","Без религии","Ислам","Сикхизм"], therapyQuality:0.85, beautyStandard:0.8, conservative:false, progressiveness:2, educationDifficulty:0.25, armyService:[1,1], armyChance:0.02, desc:"Вежливость, леса, хоккей и суровые зимы." },
+  "Таиланд": { flag:"🇹🇭", startMoney:[8,40], health:[55,75], happiness:[55,75], education:[38,65], siblings:[0,3], acceptance:0.6, socialDifficulty:0.5, genderBias:0.5, religions:["Буддизм","Ислам","Без религии","Христианство"], therapyQuality:0.35, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.6, armyService:[1,2], armyChance:0.5, desc:"Страна улыбок: храмы, острова, уличная еда и туристы." },
+  "Нигерия": { flag:"🇳🇬", startMoney:[3,30], health:[38,62], happiness:[42,65], education:[25,55], siblings:[2,6], acceptance:0.02, socialDifficulty:0.9, genderBias:0.8, religions:["Христианство","Ислам (суннизм)","Традиционные верования"], therapyQuality:0.08, beautyStandard:0.55, conservative:true, progressiveness:0, educationDifficulty:0.85, armyService:[1,1], armyChance:0.2, desc:"Самая многолюдная страна Африки: нефть, музыка, кино и нестабильность." },
+  "Чили": { flag:"🇨🇱", startMoney:[15,55], health:[60,80], happiness:[52,72], education:[45,72], siblings:[0,3], acceptance:0.65, socialDifficulty:0.4, genderBias:0.4, religions:["Католицизм","Протестантизм","Без религии"], therapyQuality:0.6, beautyStandard:0.8, conservative:false, progressiveness:1, educationDifficulty:0.45, armyService:[1,1], armyChance:0.4, desc:"Анды, пустыня Атакама, вино и землетрясения." },
+  "Саудовская Аравия": { flag:"🇸🇦", startMoney:[30,85], health:[55,75], happiness:[40,62], education:[40,68], siblings:[2,6], acceptance:0.01, socialDifficulty:0.95, genderBias:0.9, religions:["Ислам (суннизм)"], therapyQuality:0.25, beautyStandard:0.6, conservative:true, progressiveness:0, educationDifficulty:0.7, armyService:[1,2], armyChance:0.3, desc:"Нефтяное богатство, пустыня, строгие законы и ограничения." },
+  "Чехия": { flag:"🇨🇿", startMoney:[25,65], health:[62,82], happiness:[52,72], education:[55,82], siblings:[0,3], acceptance:0.6, socialDifficulty:0.35, genderBias:0.3, religions:["Без религии","Католицизм"], therapyQuality:0.65, beautyStandard:0.75, conservative:false, progressiveness:1, educationDifficulty:0.3, armyService:[1,1], armyChance:0.05, desc:"Пиво, старинная Прага, замки и скептицизм к религии." },
+  "Новая Зеландия": { flag:"🇳🇿", startMoney:[30,80], health:[66,86], happiness:[60,80], education:[55,80], siblings:[0,3], acceptance:0.9, socialDifficulty:0.15, genderBias:0.12, religions:["Христианство (протестантизм)","Христианство (католицизм)","Без религии","Индуизм","Буддизм"], therapyQuality:0.85, beautyStandard:0.75, conservative:false, progressiveness:2, educationDifficulty:0.2, armyService:[1,1], armyChance:0.02, desc:"Фьорды, овцы, регби и самый дальний уголок мира." },
+  "Куба": { flag:"🇨🇺", startMoney:[3,20], health:[60,80], happiness:[45,68], education:[55,80], siblings:[0,3], acceptance:0.35, socialDifficulty:0.6, genderBias:0.5, religions:["Католицизм","Афрокубинские культы","Без религии"], therapyQuality:0.4, beautyStandard:0.75, conservative:true, progressiveness:1, educationDifficulty:0.5, armyService:[2,2], armyChance:0.85, desc:"Остров свободы: ром, сигары, дефицит и бесплатная медицина." },
+  "Колумбия": { flag:"🇨🇴", startMoney:[8,40], health:[52,74], happiness:[52,72], education:[40,66], siblings:[1,4], acceptance:0.5, socialDifficulty:0.6, genderBias:0.55, religions:["Католицизм","Протестантизм","Без религии"], therapyQuality:0.45, beautyStandard:0.85, conservative:true, progressiveness:1, educationDifficulty:0.6, armyService:[1,2], armyChance:0.6, desc:"Кофе, цветы, горы и наследие картелей." },
+  "Перу": { flag:"🇵🇪", startMoney:[8,40], health:[50,72], happiness:[48,68], education:[38,64], siblings:[1,4], acceptance:0.35, socialDifficulty:0.6, genderBias:0.6, religions:["Католицизм","Протестантизм","Без религии"], therapyQuality:0.4, beautyStandard:0.75, conservative:true, progressiveness:1, educationDifficulty:0.6, armyService:[1,2], armyChance:0.3, desc:"Мачу-Пикчу, Анды, кухня и древняя история инков." },
+  "Индонезия": { flag:"🇮🇩", startMoney:[6,35], health:[50,72], happiness:[50,70], education:[38,64], siblings:[1,4], acceptance:0.05, socialDifficulty:0.85, genderBias:0.75, religions:["Ислам (суннизм)","Христианство","Индуизм","Буддизм"], therapyQuality:0.25, beautyStandard:0.7, conservative:true, progressiveness:0, educationDifficulty:0.7, armyService:[1,1], armyChance:0.05, desc:"Тысячи островов, вулканы и самая большая мусульманская страна." },
+  "Филиппины": { flag:"🇵🇭", startMoney:[5,32], health:[50,72], happiness:[55,75], education:[38,64], siblings:[2,6], acceptance:0.45, socialDifficulty:0.55, genderBias:0.4, religions:["Католицизм","Ислам (суннизм)","Протестантизм"], therapyQuality:0.3, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.6, armyService:[1,1], armyChance:0.05, desc:"Острова, большие семьи, караоке и тайфуны." },
+  "Малайзия": { flag:"🇲🇾", startMoney:[15,50], health:[58,78], happiness:[50,70], education:[48,72], siblings:[1,4], acceptance:0.05, socialDifficulty:0.8, genderBias:0.6, religions:["Ислам (суннизм)","Буддизм","Христианство","Индуизм"], therapyQuality:0.45, beautyStandard:0.7, conservative:true, progressiveness:0, educationDifficulty:0.5, armyService:[1,1], armyChance:0.1, desc:"Небоскрёбы Куала-Лумпура, джунгли и смесь культур." },
+  "Эфиопия": { flag:"🇪🇹", startMoney:[2,12], health:[38,60], happiness:[38,60], education:[15,42], siblings:[2,7], acceptance:0.03, socialDifficulty:0.9, genderBias:0.8, religions:["Православие","Ислам (суннизм)","Протестантизм","Традиционные верования"], therapyQuality:0.05, beautyStandard:0.5, conservative:true, progressiveness:0, educationDifficulty:0.9, armyService:[1,2], armyChance:0.3, desc:"Древнее христианство, кофе, засухи и бегуны." },
+  "Кения": { flag:"🇰🇪", startMoney:[3,25], health:[45,66], happiness:[48,68], education:[30,58], siblings:[1,5], acceptance:0.1, socialDifficulty:0.7, genderBias:0.6, religions:["Христианство","Ислам (суннизм)","Традиционные верования"], therapyQuality:0.2, beautyStandard:0.55, conservative:true, progressiveness:1, educationDifficulty:0.75, armyService:[1,1], armyChance:0.05, desc:"Саванна, сафари, марафонцы и быстрый рост городов." },
+  "Израиль": { flag:"🇮🇱", startMoney:[25,70], health:[65,85], happiness:[50,72], education:[60,85], siblings:[1,5], acceptance:0.6, socialDifficulty:0.45, genderBias:0.4, religions:["Иудаизм","Ислам (суннизм)","Без религии","Христианство"], therapyQuality:0.8, beautyStandard:0.8, conservative:false, progressiveness:1, educationDifficulty:0.3, armyService:[2,3], armyChance:0.9, desc:"Технологии, пустыня, всеобщая служба и постоянная напряжённость." },
+  "Ирландия": { flag:"🇮🇪", startMoney:[35,85], health:[65,85], happiness:[58,78], education:[55,82], siblings:[0,4], acceptance:0.85, socialDifficulty:0.2, genderBias:0.15, religions:["Католицизм","Без религии","Протестантизм"], therapyQuality:0.75, beautyStandard:0.8, conservative:false, progressiveness:2, educationDifficulty:0.25, armyService:[1,1], armyChance:0.01, desc:"Зелёные холмы, пабы, музыка и сильная диаспора." },
+  "Литва": { flag:"🇱🇹", startMoney:[20,60], health:[60,80], happiness:[45,66], education:[52,78], siblings:[0,2], acceptance:0.3, socialDifficulty:0.55, genderBias:0.4, religions:["Католицизм","Без религии","Православие"], therapyQuality:0.55, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.35, armyService:[1,1], armyChance:0.5, desc:"Балтика, баскетбол и страх перед восточным соседом." },
+  "Латвия": { flag:"🇱🇻", startMoney:[18,55], health:[58,78], happiness:[45,66], education:[52,78], siblings:[0,2], acceptance:0.35, socialDifficulty:0.5, genderBias:0.35, religions:["Лютеранство","Православие","Без религии","Католицизм"], therapyQuality:0.55, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.35, armyService:[1,1], armyChance:0.3, desc:"Рига, леса, дорогое отопление и вечная эмиграция." },
+  "Эстония": { flag:"🇪🇪", startMoney:[22,65], health:[62,82], happiness:[50,72], education:[58,82], siblings:[0,2], acceptance:0.6, socialDifficulty:0.3, genderBias:0.25, religions:["Без религии","Лютеранство","Православие"], therapyQuality:0.7, beautyStandard:0.75, conservative:false, progressiveness:2, educationDifficulty:0.25, armyService:[1,1], armyChance:0.85, desc:"Цифровое государство: электронные выборы, стартапы и лес." },
+  "Словакия": { flag:"🇸🇰", startMoney:[18,55], health:[60,80], happiness:[48,68], education:[48,75], siblings:[0,3], acceptance:0.25, socialDifficulty:0.5, genderBias:0.45, religions:["Католицизм","Без религии","Протестантизм"], therapyQuality:0.5, beautyStandard:0.75, conservative:true, progressiveness:1, educationDifficulty:0.4, armyService:[1,1], armyChance:0.02, desc:"Горы Татры, автозаводы и утечка мозгов." },
+  "Словения": { flag:"🇸🇮", startMoney:[25,65], health:[64,84], happiness:[55,75], education:[55,80], siblings:[0,2], acceptance:0.7, socialDifficulty:0.3, genderBias:0.25, religions:["Католицизм","Без религии"], therapyQuality:0.75, beautyStandard:0.75, conservative:false, progressiveness:2, educationDifficulty:0.3, armyService:[1,1], armyChance:0.02, desc:"Альпы, озеро Блед и тихая жизнь." },
+  "Албания": { flag:"🇦🇱", startMoney:[8,35], health:[55,75], happiness:[45,66], education:[38,65], siblings:[1,4], acceptance:0.3, socialDifficulty:0.7, genderBias:0.6, religions:["Ислам (суннизм)","Католицизм","Православие","Без религии"], therapyQuality:0.3, beautyStandard:0.75, conservative:true, progressiveness:1, educationDifficulty:0.6, armyService:[1,1], armyChance:0.05, desc:"Горы, море и миллионы албанцев за границей." },
+  "Кипр": { flag:"🇨🇾", startMoney:[20,60], health:[62,82], happiness:[52,74], education:[50,76], siblings:[0,3], acceptance:0.5, socialDifficulty:0.45, genderBias:0.4, religions:["Православие","Ислам (суннизм)","Без религии"], therapyQuality:0.6, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.4, armyService:[2,2], armyChance:0.9, desc:"Разделённый остров: пляжи, туризм и буферная зона." },
+  "Мальта": { flag:"🇲🇹", startMoney:[25,65], health:[63,83], happiness:[55,75], education:[48,75], siblings:[0,3], acceptance:0.8, socialDifficulty:0.3, genderBias:0.3, religions:["Католицизм","Без религии"], therapyQuality:0.7, beautyStandard:0.8, conservative:false, progressiveness:2, educationDifficulty:0.3, armyService:[1,1], armyChance:0.02, desc:"Крошечный остров: рыцари, туризм и онлайн-казино." },
+  "Иордания": { flag:"🇯🇴", startMoney:[10,45], health:[55,75], happiness:[40,62], education:[45,70], siblings:[2,5], acceptance:0.05, socialDifficulty:0.85, genderBias:0.8, religions:["Ислам (суннизм)","Христианство"], therapyQuality:0.3, beautyStandard:0.65, conservative:true, progressiveness:0, educationDifficulty:0.65, armyService:[1,2], armyChance:0.4, desc:"Петра, пустыня Вади-Рам и беженцы со всего региона." },
+  "Ливан": { flag:"🇱🇧", startMoney:[10,50], health:[55,78], happiness:[42,65], education:[50,78], siblings:[1,4], acceptance:0.2, socialDifficulty:0.7, genderBias:0.6, religions:["Христианство","Ислам (шиизм)","Ислам (суннизм)","Друзизм"], therapyQuality:0.4, beautyStandard:0.85, conservative:true, progressiveness:1, educationDifficulty:0.5, armyService:[1,1], armyChance:0.05, desc:"Бейрут, кризис, замороженные вклады и яркая культура." },
+  "Ирак": { flag:"🇮🇶", startMoney:[4,25], health:[42,65], happiness:[30,52], education:[30,55], siblings:[2,7], acceptance:0.02, socialDifficulty:0.9, genderBias:0.85, religions:["Ислам (шиизм)","Ислам (суннизм)","Христианство"], therapyQuality:0.08, beautyStandard:0.55, conservative:true, progressiveness:0, educationDifficulty:0.8, armyService:[1,2], armyChance:0.1, desc:"Нефть, древняя Месопотамия и наследие войн." },
+  "Оман": { flag:"🇴🇲", startMoney:[25,70], health:[58,78], happiness:[48,70], education:[40,68], siblings:[2,5], acceptance:0.03, socialDifficulty:0.8, genderBias:0.7, religions:["Ислам (ибадизм)","Ислам (суннизм)"], therapyQuality:0.35, beautyStandard:0.65, conservative:true, progressiveness:0, educationDifficulty:0.55, armyService:[1,2], armyChance:0.05, desc:"Спокойный султанат: горы, пустыня и море." },
+  "Кувейт": { flag:"🇰🇼", startMoney:[35,85], health:[55,75], happiness:[45,68], education:[45,72], siblings:[2,5], acceptance:0.03, socialDifficulty:0.8, genderBias:0.7, religions:["Ислам (суннизм)","Ислам (шиизм)"], therapyQuality:0.4, beautyStandard:0.7, conservative:true, progressiveness:0, educationDifficulty:0.5, armyService:[1,1], armyChance:0.4, desc:"Нефтяное богатство, жара за 50 градусов и госзабота." },
+  "Мьянма": { flag:"🇲🇲", startMoney:[3,20], health:[42,65], happiness:[35,58], education:[30,55], siblings:[1,5], acceptance:0.05, socialDifficulty:0.85, genderBias:0.55, religions:["Буддизм","Христианство","Ислам (суннизм)"], therapyQuality:0.08, beautyStandard:0.6, conservative:true, progressiveness:0, educationDifficulty:0.8, armyService:[2,3], armyChance:0.4, desc:"Пагоды, хунта и гражданская война." },
+  "Камбоджа": { flag:"🇰🇭", startMoney:[3,22], health:[45,68], happiness:[42,64], education:[28,55], siblings:[1,5], acceptance:0.4, socialDifficulty:0.65, genderBias:0.55, religions:["Буддизм","Без религии","Ислам (суннизм)"], therapyQuality:0.12, beautyStandard:0.6, conservative:true, progressiveness:1, educationDifficulty:0.75, armyService:[1,2], armyChance:0.1, desc:"Ангкор-Ват, швейные фабрики и следы красных кхмеров." },
+  "Лаос": { flag:"🇱🇦", startMoney:[3,20], health:[45,68], happiness:[45,66], education:[28,55], siblings:[2,6], acceptance:0.3, socialDifficulty:0.7, genderBias:0.55, religions:["Буддизм","Традиционные верования","Без религии"], therapyQuality:0.1, beautyStandard:0.6, conservative:true, progressiveness:1, educationDifficulty:0.8, armyService:[1,2], armyChance:0.3, desc:"Закрытая страна у Меконга: храмы, ГЭС и бедность." },
+  "Ямайка": { flag:"🇯🇲", startMoney:[5,30], health:[55,76], happiness:[55,78], education:[35,62], siblings:[1,5], acceptance:0.1, socialDifficulty:0.7, genderBias:0.4, religions:["Протестантизм","Растафари","Католицизм","Без религии"], therapyQuality:0.25, beautyStandard:0.75, conservative:true, progressiveness:1, educationDifficulty:0.55, armyService:[1,1], armyChance:0.02, desc:"Регги, ром и высокая преступность." },
+  "Коста-Рика": { flag:"🇨🇷", startMoney:[12,45], health:[62,82], happiness:[58,78], education:[42,70], siblings:[0,3], acceptance:0.6, socialDifficulty:0.4, genderBias:0.4, religions:["Католицизм","Протестантизм","Без религии"], therapyQuality:0.55, beautyStandard:0.8, conservative:false, progressiveness:1, educationDifficulty:0.35, armyService:[1,1], armyChance:0.01, desc:"Страна без армии: джунгли, экотуризм и «пура вида»." },
+  "Уругвай": { flag:"🇺🇾", startMoney:[18,55], health:[62,82], happiness:[55,75], education:[48,74], siblings:[0,3], acceptance:0.8, socialDifficulty:0.3, genderBias:0.3, religions:["Без религии","Католицизм"], therapyQuality:0.6, beautyStandard:0.75, conservative:false, progressiveness:2, educationDifficulty:0.3, armyService:[1,1], armyChance:0.01, desc:"Мате, футбол, стабильность и светское общество." },
+  "Танзания": { flag:"🇹🇿", startMoney:[2,15], health:[42,64], happiness:[42,64], education:[22,48], siblings:[2,7], acceptance:0.03, socialDifficulty:0.8, genderBias:0.7, religions:["Христианство","Ислам (суннизм)","Традиционные верования"], therapyQuality:0.1, beautyStandard:0.5, conservative:true, progressiveness:0, educationDifficulty:0.8, armyService:[1,2], armyChance:0.3, desc:"Килиманджаро, Занзибар, сафари и бедные деревни." },
+  "Австрия": { flag:"🇦🇹", startMoney:[30,75], health:[66,86], happiness:[55,75], education:[58,82], siblings:[0,2], acceptance:0.75, socialDifficulty:0.25, genderBias:0.25, religions:["Католицизм","Без религии","Ислам (суннизм)"], therapyQuality:0.8, beautyStandard:0.75, conservative:false, progressiveness:2, educationDifficulty:0.25, armyService:[1,1], armyChance:0.8, desc:"Альпы, классическая музыка и порядок." },
+  "Нидерланды": { flag:"🇳🇱", startMoney:[35,85], health:[66,86], happiness:[62,82], education:[60,85], siblings:[0,3], acceptance:0.92, socialDifficulty:0.12, genderBias:0.1, religions:["Без религии","Католицизм","Протестантизм","Ислам (суннизм)"], therapyQuality:0.9, beautyStandard:0.75, conservative:false, progressiveness:2, educationDifficulty:0.2, armyService:[1,1], armyChance:0.01, desc:"Велосипеды, каналы, свобода и жилищный кризис." },
+  "Бельгия": { flag:"🇧🇪", startMoney:[30,75], health:[64,84], happiness:[55,75], education:[58,82], siblings:[0,3], acceptance:0.85, socialDifficulty:0.2, genderBias:0.2, religions:["Католицизм","Без религии","Ислам (суннизм)"], therapyQuality:0.8, beautyStandard:0.75, conservative:false, progressiveness:2, educationDifficulty:0.25, armyService:[1,1], armyChance:0.01, desc:"Пиво, шоколад, бюрократия и три языка." },
+  "Венгрия": { flag:"🇭🇺", startMoney:[18,55], health:[58,78], happiness:[45,66], education:[50,76], siblings:[0,3], acceptance:0.25, socialDifficulty:0.55, genderBias:0.5, religions:["Католицизм","Протестантизм","Без религии"], therapyQuality:0.5, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.4, armyService:[1,1], armyChance:0.03, desc:"Будапешт, термальные бани и консервативная политика." },
+  "Румыния": { flag:"🇷🇴", startMoney:[15,50], health:[55,76], happiness:[48,68], education:[45,72], siblings:[0,3], acceptance:0.2, socialDifficulty:0.6, genderBias:0.5, religions:["Православие","Католицизм","Без религии"], therapyQuality:0.4, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.45, armyService:[1,1], armyChance:0.03, desc:"Карпаты, замки и миллионы работающих на Западе." },
+  "Болгария": { flag:"🇧🇬", startMoney:[12,45], health:[55,75], happiness:[42,64], education:[45,72], siblings:[0,3], acceptance:0.2, socialDifficulty:0.6, genderBias:0.5, religions:["Православие","Ислам (суннизм)","Без религии"], therapyQuality:0.4, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.45, armyService:[1,1], armyChance:0.03, desc:"Розы, Чёрное море и самые низкие зарплаты в ЕС." },
+  "Хорватия": { flag:"🇭🇷", startMoney:[18,55], health:[60,80], happiness:[50,72], education:[48,74], siblings:[0,3], acceptance:0.4, socialDifficulty:0.5, genderBias:0.4, religions:["Католицизм","Без религии","Православие"], therapyQuality:0.55, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.4, armyService:[1,1], armyChance:0.03, desc:"Адриатика, острова и туристический сезон." },
+  "Монголия": { flag:"🇲🇳", startMoney:[8,40], health:[52,72], happiness:[48,68], education:[40,66], siblings:[1,5], acceptance:0.25, socialDifficulty:0.6, genderBias:0.4, religions:["Буддизм","Без религии","Шаманизм"], therapyQuality:0.25, beautyStandard:0.6, conservative:true, progressiveness:1, educationDifficulty:0.55, armyService:[1,1], armyChance:0.7, desc:"Степи, кочевники и морозные зимы." },
+  "Непал": { flag:"🇳🇵", startMoney:[4,25], health:[48,68], happiness:[48,68], education:[30,56], siblings:[1,5], acceptance:0.4, socialDifficulty:0.7, genderBias:0.65, religions:["Индуизм","Буддизм","Без религии"], therapyQuality:0.15, beautyStandard:0.6, conservative:true, progressiveness:1, educationDifficulty:0.7, armyService:[1,1], armyChance:0.01, desc:"Гималаи, шерпы и труд за границей." },
+  "Бангладеш": { flag:"🇧🇩", startMoney:[4,25], health:[45,66], happiness:[40,62], education:[30,56], siblings:[1,5], acceptance:0.03, socialDifficulty:0.85, genderBias:0.75, religions:["Ислам (суннизм)","Индуизм"], therapyQuality:0.15, beautyStandard:0.55, conservative:true, progressiveness:0, educationDifficulty:0.75, armyService:[1,1], armyChance:0.02, desc:"Дельта рек, швейные фабрики и наводнения." },
+  "Шри-Ланка": { flag:"🇱🇰", startMoney:[6,32], health:[55,75], happiness:[48,68], education:[45,72], siblings:[1,4], acceptance:0.15, socialDifficulty:0.7, genderBias:0.55, religions:["Буддизм","Индуизм","Ислам (суннизм)","Христианство"], therapyQuality:0.3, beautyStandard:0.65, conservative:true, progressiveness:1, educationDifficulty:0.55, armyService:[1,1], armyChance:0.01, desc:"Чай, пляжи, храмы и тяжёлый экономический кризис." },
+  "Сингапур": { flag:"🇸🇬", startMoney:[35,90], health:[70,88], happiness:[50,72], education:[65,90], siblings:[0,2], acceptance:0.35, socialDifficulty:0.4, genderBias:0.3, religions:["Буддизм","Христианство","Ислам (суннизм)","Без религии","Индуизм"], therapyQuality:0.8, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.3, armyService:[2,2], armyChance:0.99, desc:"Город-государство: чистота, строгие законы и высокие цены." },
+  "ОАЭ": { flag:"🇦🇪", startMoney:[35,90], health:[62,82], happiness:[55,75], education:[48,76], siblings:[1,4], acceptance:0.03, socialDifficulty:0.7, genderBias:0.6, religions:["Ислам (суннизм)","Индуизм","Христианство","Буддизм"], therapyQuality:0.55, beautyStandard:0.8, conservative:true, progressiveness:0, educationDifficulty:0.4, armyService:[1,1], armyChance:0.6, desc:"Небоскрёбы, нефть и множество мигрантов." },
+  "Катар": { flag:"🇶🇦", startMoney:[45,95], health:[60,80], happiness:[52,74], education:[48,76], siblings:[1,4], acceptance:0.02, socialDifficulty:0.75, genderBias:0.65, religions:["Ислам (суннизм)","Индуизм","Христианство"], therapyQuality:0.5, beautyStandard:0.7, conservative:true, progressiveness:0, educationDifficulty:0.4, armyService:[1,1], armyChance:0.5, desc:"Газ, богатство и эхо чемпионата мира." },
+  "Марокко": { flag:"🇲🇦", startMoney:[8,35], health:[52,72], happiness:[45,66], education:[35,62], siblings:[1,4], acceptance:0.05, socialDifficulty:0.8, genderBias:0.7, religions:["Ислам (суннизм)"], therapyQuality:0.25, beautyStandard:0.7, conservative:true, progressiveness:0, educationDifficulty:0.65, armyService:[1,1], armyChance:0.15, desc:"Марракеш, Сахара и мечты о Европе." },
+  "Тунис": { flag:"🇹🇳", startMoney:[8,35], health:[55,75], happiness:[45,66], education:[40,68], siblings:[1,4], acceptance:0.1, socialDifficulty:0.7, genderBias:0.55, religions:["Ислам (суннизм)","Без религии"], therapyQuality:0.3, beautyStandard:0.7, conservative:true, progressiveness:1, educationDifficulty:0.55, armyService:[1,1], armyChance:0.6, desc:"Колыбель арабской весны, море и безработица." },
+  "Гана": { flag:"🇬🇭", startMoney:[4,25], health:[45,66], happiness:[48,70], education:[30,58], siblings:[2,6], acceptance:0.05, socialDifficulty:0.75, genderBias:0.6, religions:["Христианство","Ислам (суннизм)","Традиционные верования"], therapyQuality:0.15, beautyStandard:0.55, conservative:true, progressiveness:0, educationDifficulty:0.65, armyService:[1,1], armyChance:0.02, desc:"Золото, какао и яркая музыка." },
+  "Уганда": { flag:"🇺🇬", startMoney:[2,15], health:[42,63], happiness:[42,64], education:[25,50], siblings:[3,7], acceptance:0.02, socialDifficulty:0.85, genderBias:0.7, religions:["Христианство","Ислам (суннизм)","Традиционные верования"], therapyQuality:0.1, beautyStandard:0.5, conservative:true, progressiveness:0, educationDifficulty:0.8, armyService:[1,1], armyChance:0.1, desc:"Источник Нила, кофе и один из самых юных народов мира." },
+  "Венесуэла": { flag:"🇻🇪", startMoney:[3,25], health:[48,70], happiness:[40,62], education:[40,68], siblings:[1,4], acceptance:0.35, socialDifficulty:0.65, genderBias:0.5, religions:["Католицизм","Протестантизм","Без религии"], therapyQuality:0.25, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.6, armyService:[1,2], armyChance:0.5, desc:"Нефть, гиперинфляция и миллионы уехавших." },
+  "Эквадор": { flag:"🇪🇨", startMoney:[8,40], health:[52,74], happiness:[50,70], education:[38,66], siblings:[1,4], acceptance:0.4, socialDifficulty:0.55, genderBias:0.5, religions:["Католицизм","Протестантизм","Без религии"], therapyQuality:0.35, beautyStandard:0.8, conservative:true, progressiveness:1, educationDifficulty:0.55, armyService:[1,1], armyChance:0.15, desc:"Анды, Галапагосы, бананы и рост насилия." }
 };
 
 const HEREDITARY_DISEASES = [
@@ -923,7 +993,67 @@ const CELEBRITIES = {
   "Мадагаскар": ["певец Жаожоби","поэт Жан-Жозеф Рабеаривело"],
   "Швеция": ["футболист Златан Ибрагимович","группа ABBA","режиссёр Ингмар Бергман"],
   "Норвегия": ["футболист Эрлинг Холанд","шахматист Магнус Карлсен","художник Эдвард Мунк"],
-  "Дания": ["физик Нильс Бор","актёр Мадс Миккельсен","писатель Ханс Кристиан Андерсен"]
+  "Дания": ["физик Нильс Бор","актёр Мадс Миккельсен","писатель Ханс Кристиан Андерсен"],
+  "Молдова": ["певец Сергей Лазарев (молдавские корни)","группа O-Zone","певица Наталия Гордиенко"],
+  "Великобритания": ["группа The Beatles","актёр Дэниел Рэдклифф","футболист Дэвид Бекхэм"],
+  "Испания": ["художник Пабло Пикассо","теннисист Рафаэль Надаль","футболист Андрес Иньеста"],
+  "Канада": ["певец Джастин Бибер","хоккеист Уэйн Гретцки","актёр Райан Рейнольдс"],
+  "Таиланд": ["боксёр Буакав Банчамек","певица Лиза из BLACKPINK"],
+  "Нигерия": ["певец Бёрна Бой","писатель Чинуа Ачебе","футболист Джей-Джей Окоча"],
+  "Чили": ["поэт Пабло Неруда","теннисист Фернандо Гонсалес","футболист Алексис Санчес"],
+  "Саудовская Аравия": ["футболист Салем Аль-Давсари","принц Мухаммед бин Салман"],
+  "Чехия": ["писатель Милан Кундера","теннисистка Петра Квитова","хоккеист Яромир Ягр"],
+  "Новая Зеландия": ["режиссёр Питер Джексон","певица Лорд","регбист Джонни Лому"],
+  "Куба": ["лидер Фидель Кастро","революционер Че Гевара","певица Селия Круз"],
+  "Колумбия": ["певица Шакира","писатель Габриэль Гарсиа Маркес","певец Дж Бальвин"],
+  "Перу": ["писатель Марио Варгас Льоса","футболист Паоло Герреро"],
+  "Индонезия": ["бадминтонист Таунси Ханандо","писатель Прамудья Ананта Тур"],
+  "Филиппины": ["боксёр Мэнни Пакьяо","актриса Лиза Собрано"],
+  "Малайзия": ["бадминтонист Ли Чонг Вей","актриса Мишель Йео"],
+  "Эфиопия": ["бегун Хайле Гебреселассие","бегун Кенениса Бекеле"],
+  "Кения": ["марафонец Элиуд Кипчоге","нобелевская лауреатка Вангари Маатаи"],
+  "Израиль": ["актриса Гал Гадот","писатель Амос Оз","певица Нета Барзилай"],
+  "Ирландия": ["группа U2","писатель Джеймс Джойс","актёр Киллиан Мёрфи"],
+  "Литва": ["баскетболист Домантас Сабонис","композитор Микалоюс Чюрлёнис"],
+  "Латвия": ["баскетболист Кристапс Порзингис","композитор Раймонд Паулс"],
+  "Эстония": ["композитор Арво Пярт","шахматист Пауль Керес"],
+  "Словакия": ["теннисистка Доминика Цибулкова","хоккеист Павол Демитра"],
+  "Словения": ["баскетболист Лука Дончич","велогонщик Тадей Погачар"],
+  "Албания": ["футболист Лорик Цана","певица Дуа Липа"],
+  "Кипр": ["теннисист Маркос Багдатис","футболист Пьерос Сотириу"],
+  "Мальта": ["оперный тенор Джозеф Каллея","певица Дестини Шетсу"],
+  "Иордания": ["королева Рания","принц Али"],
+  "Ливан": ["певица Фейруз","поэт Халиль Джебран","певица Нэнси Аджрам"],
+  "Ирак": ["певец Касем ас-Сахир","футболист Юнис Махмуд"],
+  "Оман": ["султан Кабус","(известных людей мало)"],
+  "Кувейт": ["певец Набиль Шоаиль","писатель Исмаил Фахд Исмаил"],
+  "Мьянма": ["оппозиционерка Аун Сан Су Чжи"],
+  "Камбоджа": ["король Нородом Сианук","режиссёр Ритхи Пань"],
+  "Лаос": ["(известных людей мало)"],
+  "Ямайка": ["бегун Усэйн Болт","певец Боб Марли","певец Шон Пол"],
+  "Коста-Рика": ["футболист Кейлор Навас","писательница Кармен Лира"],
+  "Уругвай": ["футболист Луис Суарес","футболист Диего Форлан","писатель Эдуардо Галеано"],
+  "Танзания": ["певец Даймонд Платнумз","писатель Абдулразак Гурна"],
+  "Австрия": ["композитор Вольфганг Амадей Моцарт","режиссёр Михаэль Ханеке","актёр Арнольд Шварценеггер"],
+  "Нидерланды": ["футболист Йохан Кройф","художник Винсент Ван Гог"],
+  "Бельгия": ["футболист Кевин Де Брюйне","писатель Жорж Сименон","певец Стромае"],
+  "Венгрия": ["футболист Ференц Пушкаш","композитор Ференц Лист","шахматистка Юдит Полгар"],
+  "Румыния": ["гимнастка Надя Команечи","теннисист Илие Настасе"],
+  "Болгария": ["футболист Димитар Бербатов","теннисист Григор Димитров","певица Лили Иванова"],
+  "Хорватия": ["футболист Лука Модрич","теннисист Горан Иванишевич"],
+  "Монголия": ["группа The Hu","боксёр Отгондалай Доржнямбуу"],
+  "Непал": ["альпинист Тенцинг Норгей","шерпа Нирмал Пурджа"],
+  "Бангладеш": ["лауреат Нобелевской премии Мухаммад Юнус","крикетист Шакиб Аль Хасан"],
+  "Шри-Ланка": ["крикетист Муттиах Муралитаран","крикетист Кумар Сангаккара"],
+  "Сингапур": ["премьер Ли Куан Ю","пловец Джозеф Скулинг"],
+  "ОАЭ": ["шейх Мухаммед бин Рашид аль-Мактум","футболист Омар Абдулрахман"],
+  "Катар": ["эмир Тамим бин Хамад Аль Тани","футболист Акрам Афиф"],
+  "Марокко": ["футболист Ашраф Хакими","футболист Ясин Буну","певец Саад Ламджарред"],
+  "Тунис": ["теннисистка Онс Жабер","поэт Абу аль-Касим аш-Шабби"],
+  "Гана": ["футболист Абеди Пеле","футболист Асамоа Джян","дипломат Кофи Аннан"],
+  "Уганда": ["бегун Джошуа Чептегей","бывший президент Иди Амин"],
+  "Венесуэла": ["дирижёр Густаво Дудамель","бейсболист Мигель Кабрера"],
+  "Эквадор": ["футболист Мойсес Кайседо","велогонщик Ричард Карапас","художник Освальдо Гуаясамин"]
 };
 
 const NAME_SUGGESTIONS = {
@@ -966,7 +1096,67 @@ const NAME_SUGGESTIONS = {
   "Мадагаскар": { male:["Ракото","Андри","Эри","Тоави","Тожо"], female:["Воанги","Фара","Лалао","Норо","Хасина"] },
   "Швеция": { male:["Эрик","Густав","Оскар","Лукас","Юхан"], female:["Эльза","Астрид","Майя","Ингрид","Фрея"] },
   "Норвегия": { male:["Улав","Эмиль","Магнус","Кристиан","Андерс"], female:["Нора","Ингрид","Эмма","Сигрид","Мария"] },
-  "Дания": { male:["Расмус","Каспер","Миккель","Йеппе","Нильс"], female:["Фрейя","Эмма","Сара","Метте","Ингер"] }
+  "Дания": { male:["Расмус","Каспер","Миккель","Йеппе","Нильс"], female:["Фрейя","Эмма","Сара","Метте","Ингер"] },
+  "Молдова": { male:["Ион","Влад","Андрей","Николае","Дорин"], female:["Мария","Елена","Виорика","Алина","Мариана"] },
+  "Великобритания": { male:["Оливер","Джордж","Гарри","Артур","Томас"], female:["Оливия","Амелия","Изабелла","Эмили","Люси"] },
+  "Испания": { male:["Пабло","Хавьер","Алехандро","Серхио","Адриан"], female:["Лусия","Паула","Карме","Мартина","Ирене"] },
+  "Канада": { male:["Лиам","Итан","Ноа","Логан","Джейкоб"], female:["Эмма","Оливия","Хлоя","Софи","Ава"] },
+  "Таиланд": { male:["Сомчай","Анучит","Прасерт","Тхана","Накорн"], female:["Нонг","Мали","Пим","Ампорн","Ким"] },
+  "Нигерия": { male:["Чидиебере","Эмека","Олувасеун","Ибрагим","Чиджиоке"], female:["Ада","Фунмилайо","Чинуэ","Айшат","Нкеми"] },
+  "Чили": { male:["Матиас","Бенхамин","Висенте","Агустин","Мартин"], female:["Эмилия","Антония","Исидора","Консуэло","Хавьера"] },
+  "Саудовская Аравия": { male:["Мухаммад","Абдулла","Фахд","Халид","Салман"], female:["Нура","Рима","Лина","Хайфа","Сара"] },
+  "Чехия": { male:["Ян","Томаш","Ондржей","Якуб","Вацлав"], female:["Тереза","Эва","Каролина","Кристина","Зузана"] },
+  "Новая Зеландия": { male:["Джек","Ноа","Хеми","Лиам","Мэтью"], female:["Шарлотта","Айла","Мия","Хана","Эмили"] },
+  "Куба": { male:["Алехандро","Карлос","Рауль","Хавьер","Освальдо"], female:["Йоания","Лидия","Мария","Ясмин","Исабель"] },
+  "Колумбия": { male:["Сантьяго","Хуан","Камило","Андрес","Николас"], female:["Валентина","Саманта","Даниэла","Лаура","Мариана"] },
+  "Перу": { male:["Луис","Хорхе","Диего","Рикардо","Эдуардо"], female:["Роза","Камила","Люсия","Мильагрос","Ана"] },
+  "Индонезия": { male:["Ахмад","Буди","Дэви","Риски","Йоги"], female:["Сити","Дьюи","Рини","Нур","Аю"] },
+  "Филиппины": { male:["Хосе","Хуан","Марк","Джейк","Рейнальдо"], female:["Мария","Джой","Аннабель","Кристина","Лиза"] },
+  "Малайзия": { male:["Ахмад","Мухаммад","Фарис","Раззак","Хафиз"], female:["Нур","Сити","Айша","Надия","Фатима"] },
+  "Эфиопия": { male:["Абебе","Тесфайе","Хайле","Мулату","Дагмави"], female:["Тигист","Алем","Бируктавит","Селам","Мартха"] },
+  "Кения": { male:["Джеймс","Кипчоге","Омар","Дэвид","Мванги"], female:["Грейс","Вангари","Ньокаби","Амина","Фейт"] },
+  "Израиль": { male:["Дан","Ноам","Йонатан","Итай","Омер"], female:["Тамар","Яэль","Шира","Майя","Нета"] },
+  "Ирландия": { male:["Шон","Киаран","Донал","Конор","Падрейг"], female:["Сиобхан","Ниам","Орла","Роизин","Эйфа"] },
+  "Литва": { male:["Йонас","Томас","Дариус","Андрюс","Арунас"], female:["Ругиле","Эгле","Гедре","Лаура","Рута"] },
+  "Латвия": { male:["Янис","Андрис","Эдгарс","Кришьянис","Марис"], female:["Лиене","Инга","Анете","Байба","Дзинтра"] },
+  "Эстония": { male:["Март","Тоомас","Каарел","Сандер","Райво"], female:["Мария","Лийзи","Кристина","Мари","Аннели"] },
+  "Словакия": { male:["Мартин","Петер","Ян","Томаш","Лукаш"], female:["Мария","Анна","Зузана","Катарина","Эва"] },
+  "Словения": { male:["Лука","Жан","Нейц","Матей","Ян"], female:["Нина","Ана","Мартина","Ева","Тина"] },
+  "Албания": { male:["Эрион","Арбен","Дрити","Лирим","Бледи"], female:["Элона","Арта","Эрмира","Шпреса","Блерина"] },
+  "Кипр": { male:["Андреас","Христос","Георгиос","Константинос","Мариос"], female:["Элени","Мария","Андри","Христина","София"] },
+  "Мальта": { male:["Джозеф","Марк","Карл","Матиас","Лука"], female:["Мария","Клэр","Чарлин","Рита","Дженис"] },
+  "Иордания": { male:["Мухаммад","Ахмад","Омар","Халед","Юсеф"], female:["Рания","Лейла","Нур","Дана","Мариам"] },
+  "Ливан": { male:["Джад","Хади","Ромео","Элиас","Тарек"], female:["Нада","Лара","Майя","Ясмин","Рим"] },
+  "Ирак": { male:["Али","Хусейн","Мухаммад","Ахмед","Хайдер"], female:["Зейнаб","Фатима","Нур","Шахад","Рана"] },
+  "Оман": { male:["Салим","Халид","Султан","Хамад","Саид"], female:["Мариям","Аиша","Шамса","Фатма","Захра"] },
+  "Кувейт": { male:["Фахад","Абдулла","Мубарак","Юсеф","Бадр"], female:["Нура","Дана","Хесса","Мариам","Лулва"] },
+  "Мьянма": { male:["Мин","Зо","Аунг","Тхан","Кьяв"], female:["Су","Мя","Кхин","Нандар","Тейн"] },
+  "Камбоджа": { male:["Сокха","Вичет","Ратана","Пич","Сопхеа"], female:["Сопхеа","Чанта","Вутхи","Сокха","Рина"] },
+  "Лаос": { male:["Сомчай","Буннао","Кхамла","Тхонг","Сисавад"], female:["Кэо","Буа","Дара","Малай","Ноннапа"] },
+  "Ямайка": { male:["Андре","Деррик","Маркус","Тайрон","Шон"], female:["Шанти","Кейша","Джаде","Эшли","Мишель"] },
+  "Коста-Рика": { male:["Хосе","Андрес","Даниэль","Эстебан","Рикардо"], female:["Камила","Валерия","Мариана","Сара","Дайана"] },
+  "Уругвай": { male:["Матео","Тьяго","Хуан","Диего","Федерико"], female:["Валентина","Мартина","Хулиана","Лусия","Камила"] },
+  "Танзания": { male:["Джума","Хамиси","Ибрагим","Мусса","Эммануэль"], female:["Нейма","Амина","Фатума","Глори","Мвайя"] },
+  "Австрия": { male:["Максимилиан","Лукас","Йонас","Феликс","Давид"], female:["Анна","Лена","Мария","Софи","Эмили"] },
+  "Нидерланды": { male:["Ноа","Сем","Люк","Йорис","Тейс"], female:["Эмма","Юлия","Санне","Лотта","Фем"] },
+  "Бельгия": { male:["Нико","Матис","Жерар","Тибо","Арно"], female:["Лоре","Эмили","Мари","Элиза","Ноэми"] },
+  "Венгрия": { male:["Ласло","Золтан","Андраш","Габор","Балаж"], female:["Каталин","Эржебет","Жужанна","Анна","Нора"] },
+  "Румыния": { male:["Андрей","Влад","Мирча","Раду","Богдан"], female:["Мария","Ана","Ионела","Алина","Елена"] },
+  "Болгария": { male:["Георги","Иван","Димитър","Николай","Петър"], female:["Мария","Десислава","Йорданка","Ивана","Елица"] },
+  "Хорватия": { male:["Ивица","Марко","Лука","Матея","Домагой"], female:["Ана","Ивана","Мария","Петра","Нина"] },
+  "Монголия": { male:["Батбаяр","Ганзориг","Эрдэнэ","Тэмүүлэн","Болд"], female:["Оюун","Энхтуяа","Нарантуяа","Сарнай","Цэцэг"] },
+  "Непал": { male:["Рам","Сурадж","Бикрам","Прабхат","Аниш"], female:["Сита","Прия","Мина","Сарита","Дипика"] },
+  "Бангладеш": { male:["Рахим","Каримул","Фарук","Хасан","Тарик"], female:["Рина","Ашима","Лайла","Нусрат","Самира"] },
+  "Шри-Ланка": { male:["Нуван","Сандун","Чамара","Прабхат","Дилшан"], female:["Нилуши","Шехани","Мадху","Каваня","Хашини"] },
+  "Сингапур": { male:["Вэй","Джеймс","Рави","Хафиз","Кай"], female:["Мэй","Шу Мэй","Приянка","Нурул","Эстер"] },
+  "ОАЭ": { male:["Ахмед","Рашид","Халифа","Сайф","Мансур"], female:["Мариам","Фатима","Алия","Сара","Хесса"] },
+  "Катар": { male:["Хамад","Тамим","Джассим","Абдулла","Фахад"], female:["Моза","Нура","Аиша","Ханан","Дана"] },
+  "Марокко": { male:["Юсеф","Мехди","Ахмед","Хамза","Рашид"], female:["Фатима","Салма","Лейла","Ясмин","Хадижа"] },
+  "Тунис": { male:["Ахмед","Мехди","Хеди","Слим","Нур"], female:["Аиша","Ясмин","Сонья","Рим","Лейла"] },
+  "Гана": { male:["Кофи","Квабена","Квеку","Эммануэль","Дэниэл"], female:["Ама","Эфуа","Аба","Аквасии","Гифти"] },
+  "Уганда": { male:["Мусиси","Ннабуфу","Овор","Дэвид","Ибрагим"], female:["Нанси","Джудит","Рэйчел","Харриет","Присцилла"] },
+  "Венесуэла": { male:["Карлос","Луис","Хесус","Алехандро","Хосе"], female:["Андреина","Мариана","Дайана","Валентина","Кристина"] },
+  "Эквадор": { male:["Диего","Хуан","Луис","Андрес","Карлос"], female:["Андреа","Мария","Карина","Валентина","Кристина"] }
 };
 
 /* ============================================================
@@ -1580,6 +1770,11 @@ function checkHealthState() {
 /* ============================================================
    ПРОВЕРКА ПРЕДЕЛА ЖИЗНИ (СМЕРТЬ ОТ СТАРОСТИ)
    ============================================================ */
+function finishLifeAtEnd() {
+  // Все этапы пройдены, а герой жив и здоров: дожил до предела жизни (90 лет)
+  if (S.alive && S.age >= 50 && S.health >= 50) S.age = Math.max(S.age, 90);
+}
+
 function checkLifeLimit() {
   if (!S.alive) return false;
   if (S.age < 50) return false;
@@ -1634,7 +1829,7 @@ function getArmyStages() {
         { text:`🪖 Пойти в армию (${minYears}–${maxYears} лет)`, effects:{health:+5, education:-3, happiness:-5, socialOpinion:+8, mental:-8}, log:"Ты пошёл в армию.",
           flags:()=>{
             S.usedFlags.armyDecision = true;
-            S.servedArmy = true;
+            S.servedArmy = true; S.usedFlags.armyCountry = S.country;
             S.armyYears = rand(minYears, maxYears);
             S.armyStartAge = 18;
             S.armyEndAge = 18 + S.armyYears;
@@ -1649,7 +1844,7 @@ function getArmyStages() {
             const risk = c.armyChance;
             if (chance(risk * 0.5)) {
               addLog("Тебя поймали и отправили служить принудительно!", "down");
-              S.servedArmy = true;
+              S.servedArmy = true; S.usedFlags.armyCountry = S.country;
               S.armyYears = rand(minYears, maxYears);
               S.armyStartAge = 18;
               S.armyEndAge = 18 + S.armyYears;
@@ -1829,7 +2024,7 @@ function getStages() {
   const isGirl = S.gender === "female";
   const isBoy = S.gender === "male";
   const isLGBT = ORIENTATIONS[S.orientation].lgbt;
-  const iranLike = ["Иран","Индия","Азербайджан","Египет","Северная Корея","Афганистан","Пакистан","Алжир","Сомали","Нигер"].includes(S.country);
+  const iranLike = ["Иран","Индия","Азербайджан","Египет","Северная Корея","Афганистан","Пакистан","Алжир","Сомали","Нигер","Саудовская Аравия","Ирак"].includes(S.country);
 
   const stages = [];
 
@@ -1981,9 +2176,9 @@ function getStages() {
       text:()=> "Тебе 16. Друзья предлагают попробовать сигареты и алкоголь.",
       choices:()=>[
         { text:"Попробовать всё", effects:{happiness:+10,health:-8,mental:+3}, log:"Ты попробовал(а) сигареты и алкоголь. Понравилось...",
-          flags:()=>{ S.addiction = clamp(S.addiction + 20); } },
+          flags:()=>{ S.addiction = clamp(S.addiction + 20); noteDrink(); } },
         { text:"Только алкоголь по праздникам", effects:{happiness:+5,health:-3}, log:"Ты иногда выпиваешь.",
-          flags:()=>{ S.addiction = clamp(S.addiction + 8); } },
+          flags:()=>{ S.addiction = clamp(S.addiction + 8); noteDrink(); } },
         { text:"Отказаться", effects:{happiness:-2,socialOpinion:-2}, log:"Ты отказался(ась). Друзья посмеялись.",
           flags:()=>{ S.usedFlags.stayedClean = true; } }
       ] },
@@ -2467,6 +2662,7 @@ function getStages() {
       ] }
   );
 
+  stages.push(makeCountryStage());
   stages.push(makeDebtStage(18, "workedDebt18"));
   stages.push(makeDebtStage(25, "workedDebt25"));
   stages.push(makeDebtStage(30, "workedDebt30"));
@@ -2619,6 +2815,30 @@ function makeDebtStage(age, flagKey) {
 }
 
 const RANDOM_EVENTS = [
+  { id:"cz_beer", minAge:18, maxAge:80, text:()=>"🍺 Коллеги зовут в пивную: чешское пиво славится на весь мир.",
+    skip:()=> S.country !== "Чехия",
+    choices:()=>[
+      { text:"Выпить пива", effects:{happiness:+6,socialOpinion:+2,health:-2}, log:"Ты попробовал(а) лучшее пиво.", flags:noteDrink },
+      { text:"Отказаться", effects:{happiness:-1}, log:"Ты отказался(ась)." }
+    ] },
+  { id:"fr_wine", minAge:18, maxAge:80, text:()=>"🥂 Друзья зовут в кафе на бокал белого вина.",
+    skip:()=> S.country !== "Франция",
+    choices:()=>[
+      { text:"Выпить белого вина", effects:{happiness:+6,socialOpinion:+2,health:-1}, log:"Ты пил(а) белое вино.", flags:noteDrink },
+      { text:"Отказаться", effects:{happiness:-1}, log:"Ты отказался(ась)." }
+    ] },
+  { id:"it_wine", minAge:18, maxAge:80, text:()=>"🍷 Воскресный обед у родни: на столе паста и бутылка красного вина.",
+    skip:()=> S.country !== "Италия",
+    choices:()=>[
+      { text:"Выпить красного вина", effects:{happiness:+6,socialOpinion:+2,health:-1}, log:"Ты пил(а) красное вино с роднёй.", flags:noteDrink },
+      { text:"Отказаться", effects:{happiness:-1}, log:"Ты отказался(ась)." }
+    ] },
+  { id:"hr_concert", minAge:14, maxAge:60, text:()=>"🎤 В городе большой концерт знаменитой хорватской группы. Билеты ещё есть.",
+    skip:()=> S.country !== "Хорватия",
+    choices:()=>[
+      { text:"Пойти на концерт", effects:{happiness:+10,money:-4,socialOpinion:+3}, log:"Ты пел(а) вместе со всеми.", flags:()=>{ S.usedFlags.concertCroatia = true; } },
+      { text:"Остаться дома", effects:{happiness:-1}, log:"Ты пропустил(а) концерт." }
+    ] },
   { id:"lottery", minAge:18, maxAge:90, text:()=>"🎰 Лотерея.",
     choices:()=>[
       { text:"Проверить", effects:{money:rand(-3,40),socialOpinion:-1}, log:"Лотерея." },
@@ -2674,6 +2894,509 @@ const RANDOM_EVENTS = [
     ] }
 ];
 
+/* ============================================================
+   ОСОБЫЕ СОБЫТИЯ СТРАН (по одному на каждую страну, в 27 лет)
+   Выборы привязаны к реальным условиям страны: риски, цены, ограничения.
+   ============================================================ */
+const ch = (text, effects, log, flags, note) => { const o = { text, effects, log }; if (flags) o.flags = flags; if (note) o.note = note; return o; };
+const needMoney = n => () => S.money < n ? `Нужно минимум ${n} монет` : "";
+const needEdu = n => () => S.education < n ? `Нужно образование от ${n}%` : "";
+const hurt = (h, m) => { S.health = clamp(S.health - (h||0)); S.mental = clamp(S.mental - (m||0)); };
+const loseMoney = n => { S.money = Math.max(0, S.money - n); };
+const arrested = (p, msg, h=15, m=12, mon=8) => { if (chance(p)) { addLog(msg, "down"); hurt(h, m); loseMoney(mon); S.socialOpinion = clamp(S.socialOpinion - 5); S.traumas.push("arrest"); } };
+const toCountry = (name, msg) => { S.emigrated = true; S.country = name; S.flag = COUNTRIES[name].flag; S.languages = (S.languages||1) + 1; addLog(msg, "up"); };
+const dieNow = reason => { S.alive = false; S.deathCause = "health"; S.deathReason = reason; };
+const addDebt = n => { S.debt = (S.debt||0) + n; };
+const startBiz = () => { if (S.businessLevel === 0) S.businessLevel = 1; };
+const joinCrime = () => { S.isCriminal = true; S.gangLevel = Math.max(S.gangLevel, 1); };
+const isF = () => S.gender === "female";
+function noteDrink() { if (!S.usedFlags.drankIn) S.usedFlags.drankIn = {}; S.usedFlags.drankIn[S.country] = true; }
+const isLgbt = () => ORIENTATIONS[S.orientation].lgbt;
+
+const COUNTRY_EVENTS = {
+  "Иран": { text:()=> isF()
+      ? "В городе протесты, интернет замедлили, а на улицах дежурит полиция нравов. Подруги зовут тебя выйти без хиджаба."
+      : "В городе протесты, силовики на улицах, интернет замедлили. Друзья зовут на акцию.",
+    choices:()=>{
+      const o = [
+        ch("Выйти на акцию протеста", {socialOpinion:-6,mental:+4,happiness:+2}, "Ты вышел(ла) на улицу.", ()=>arrested(0.4, "Тебя задержали, несколько дней держали в участке.", 15, 14, 10)),
+        ch("Писать в сети через VPN", {mental:+2,socialOpinion:-1}, "Ты поддерживал(а) протест анонимно.", ()=>arrested(0.12, "Тебя вычислили и оштрафовали.", 4, 6, 8)),
+        ch("Не вмешиваться", {socialOpinion:+3,mental:-4,happiness:-2}, "Ты решил(а) переждать.")
+      ];
+      if (isF()) o.unshift(ch("Выйти без хиджаба", {socialOpinion:-10,mental:+6,happiness:+3}, "Ты вышла без хиджаба.", ()=>arrested(0.5, "Патруль задержал тебя, потом был штраф и «беседа».", 8, 12, 8)));
+      return o;
+    } },
+  "Америка": { text:"Аренда и медицинская страховка резко подорожали. Тебе предлагают работу с хорошей страховкой в другом штате.", choices:[
+    ch("Переехать за работой", {money:+12,socialOpinion:-2,happiness:-3,health:+3}, "Ты переехал(а) и получил(а) страховку."),
+    ch("Остаться и брать подработки", {money:+6,health:-4,mental:-3}, "Ты крутился(ась) на двух работах без страховки."),
+    ch("Взять студенческий кредит и переучиться", {education:+10,money:-6,mental:-2}, "Ты вернулся(ась) учиться, но с долгом.", ()=>{ addDebt(20); addLog("Теперь на тебе студенческий долг.", "down"); }) ] },
+  "Россия": { text:"В Москве зарплаты вдвое выше, но жильё дорогое. На Севере предлагают вахту с хорошей оплатой.", choices:[
+    ch("Переехать в Москву", {money:+10,happiness:-3,socialOpinion:+2,mental:-3}, "Ты переехал(а) в столицу."),
+    ch("Уехать на вахту на Север", {money:+16,health:-6,happiness:-5}, "Ты работал(а) вахтой в мороз."),
+    ch("Остаться дома", {happiness:+4,money:+2,socialOpinion:+1}, "Ты остался(ась) рядом с семьёй.") ] },
+  "Беларусь": { text:"На госпредприятии предлагают контракт на 3 года: ставка стабильная, но уволиться по своей воле будет трудно.", choices:[
+    ch("Подписать контракт", {money:+8,socialOpinion:+3,happiness:-3,mental:+2}, "Ты получил(а) стабильность и ограничения."),
+    ch("Искать работу в частном секторе", {money:+3,happiness:+2,socialOpinion:-2}, "Ты нашёл(ла) работу, но с меньшей гарантией."),
+    ch("Пойти в IT (Парк высоких технологий)", {money:+16,education:+3,happiness:+4}, "Ты попал(а) в IT.", null, needEdu(60)) ] },
+  "Китай": { text:"Начальник требует работать по графику 996, но обещает премию. Конкуренция огромная: на твоё место сотни желающих.", choices:[
+    ch("Работать 996", {money:+14,health:-8,mental:-8,happiness:-6}, "Ты выложился(ась) полностью."),
+    ch("«Лечь плашмя»: работать по минимуму", {money:-3,mental:+5,happiness:+4,socialOpinion:-5}, "Ты выбрал(а) тихую жизнь."),
+    ch("Запустить свою торговлю онлайн", {money:-10,education:+3,happiness:+2}, "Ты открыл(а) интернет-магазин.", ()=>{ if (chance(0.3)) { S.money += 35; startBiz(); addLog("Магазин взлетел!", "up"); } else addLog("Магазин почти не приносит дохода.", "down"); }) ] },
+  "Франция": { text:"Забастовка против реформы парализовала транспорт, на улицах манифестации и баррикады.", choices:[
+    ch("Присоединиться к манифестации", {socialOpinion:+3,money:-6,mental:+3}, "Ты потерял(а) день зарплаты, но был(а) со всеми.", ()=>{ if (chance(0.1)) { hurt(8, 3); addLog("Тебя задело при разгоне.", "down"); } }),
+    ch("Работать из дома", {money:+3,happiness:-2}, "Ты работал(а) удалённо."),
+    ch("Взять отпуск на юге", {money:-10,happiness:+10,health:+3}, "Ты уехал(а) к морю, пока все бастовали."),
+    ch("Посидеть в кафе с бокалом белого вина", {happiness:+6,money:-4,health:-1,mental:+2}, "Ты пил(а) белое вино на террасе.", noteDrink) ] },
+  "Индия": { text:"Семья ищет тебе пару через сваху: ждут, что ты женишься(выйдешь замуж) в этом году. Касты и гороскопы важны.", choices:[
+    ch("Согласиться на брак по договорённости", {socialOpinion:+8,happiness:+1,mental:-2}, "Ты согласился(ась) на выбор семьи.", ()=>{ if (isLgbt()) { S.mental = clamp(S.mental - 10); addLog("Ты вынужден(а) подавлять себя ради семьи.", "down"); } if (!S.hasPartner && chance(0.75)) { S.hasPartner = true; S.partnerTrait = generatePartner().trait; applyPartnerTrait(); addLog("Тебе нашли пару.", "up"); } }),
+    ch("Настоять на собственном выборе", {socialOpinion:-8,mental:+3,happiness:+4}, "Ты поссорился(ась) с роднёй, но остался(ась) верен(на) себе."),
+    ch("Отложить, заняться карьерой", {money:+6,socialOpinion:-3,mental:-2}, "Ты отложил(а) разговоры о браке.") ] },
+  "Япония": { text:"В компании принято работать сверхурочно, часто без оплаты. Начальник засиделся, и все ждут: уйдёшь ли ты первым?", choices:[
+    ch("Остаться допоздна", {money:+4,health:-6,mental:-6,socialOpinion:+5}, "Ты соблюл(а) корпоративную этику."),
+    ch("Уйти вовремя", {happiness:+5,socialOpinion:-6,mental:+2}, "Коллеги посмотрели косо."),
+    ch("Сменить компанию", {money:-4,happiness:+4,socialOpinion:-4}, "Ты ушёл(ла), что считается странным.") ] },
+  "Азербайджан": { text:"Родня женит двоюродного брата: принято скидываться на свадьбу, и отказ считается оскорблением.", choices:[
+    ch("Дать крупную сумму", {money:-12,socialOpinion:+8,happiness:+3}, "Тебя уважают в роду."),
+    ch("Дать скромно", {money:-5,socialOpinion:+2}, "Родня приняла без восторга."),
+    ch("Отказаться", {socialOpinion:-10,mental:-3}, "Родня обиделась надолго.") ] },
+  "Казахстан": { text:"В Мангистау нужны вахтовики на нефтяных промыслах, платят хорошо, но условия тяжёлые.", choices:[
+    ch("Поехать на вахту", {money:+14,health:-6,happiness:-4}, "Ты вахтовал(а) в степи."),
+    ch("Остаться на скромной работе в городе", {money:+4,happiness:+2}, "Ты остался(ась) дома."),
+    ch("Открыть ремонтную мастерскую", {money:-8,happiness:+2}, "Ты решил(а) рискнуть.", ()=>{ if (chance(0.6)) { startBiz(); S.money += 10; addLog("Мастерская пошла в гору.", "up"); } else addLog("Дело не заладилось.", "down"); }) ] },
+  "Северная Корея": { text:"Объявили «день трудовой мобилизации»: всех отправляют на сельхозработы, а ночью проверяют портреты вождей и слушание зарубежного радио.", choices:[
+    ch("Работать усердно", {health:-6,mental:-4,socialOpinion:+6}, "Ты работал(а) до изнеможения."),
+    ch("Торговать на чанмадане (чёрном рынке)", {money:+8,socialOpinion:-4}, "Ты рискнул(а) торговать.", ()=>arrested(0.3, "Тебя поймали, ты попал(а) в исправительный лагерь.", 18, 15, 10)),
+    ch("Откупиться продуктами", {money:-3,happiness:+1}, "Ты дал(а) взятку бригадиру."),
+    ch("Бежать через границу (брокер, ~3% успеха)", {health:-10,mental:-10}, "Ты решил(а) бежать.", ()=>{
+      if (chance(0.03)) { toCountry("Южная Корея", "Невероятно: ты добрался(ась) до Южной Кореи."); S.happiness = clamp(S.happiness + 20); }
+      else if (chance(0.5)) dieNow("💔 Тебя застрелили на границе при попытке бежать.");
+      else { addLog("Тебя поймали и отправили в лагерь.", "down"); hurt(25, 20); S.traumas.push("camp"); S.socialOpinion = clamp(S.socialOpinion - 20); }
+    }, needMoney(20)) ] },
+  "Южная Корея": { text:"Начальство ждёт, что ты останешься на корпоративный ужин, а карьера зависит от внешности и дополнительных курсов.", choices:[
+    ch("Остаться на корпоративный ужин", {socialOpinion:+5,health:-3,money:-3}, "Ты выпил(а) с начальством."),
+    ch("Записаться на вечерние курсы", {education:+8,mental:-5,money:-5}, "Ты учился(ась) допоздна."),
+    ch("Сделать пластическую операцию", {beauty:+8,money:-12,mental:+2,health:-3}, "Ты изменил(а) внешность."),
+    ch("Отказаться и уйти домой", {socialOpinion:-6,happiness:+4}, "На тебя посмотрели косо.") ] },
+  "Мексика": { text:"Твоя семья держит небольшую лавку. Местная банда требует платить за «защиту» каждый месяц.", choices:[
+    ch("Заплатить", {money:-8,mental:-3}, "Ты платишь и молчишь."),
+    ch("Отказаться", {health:-6,mental:-6}, "Ты не стал(а) платить.", ()=>{ if (chance(0.4)) { addLog("Лавку подожгли.", "down"); loseMoney(15); hurt(8, 8); } }),
+    ch("Пожаловаться властям", {socialOpinion:+2,mental:-3}, "Ты заявил(а) в полицию.", ()=>{ if (chance(0.5)) { addLog("Полиция отмахнулась, банда узнала о жалобе.", "down"); hurt(8, 6); } }) ] },
+  "Италия": { text:"На юге работы почти нет, молодёжь уезжает. На севере и за границей платят больше.", choices:[
+    ch("Уехать в Милан", {money:+10,happiness:-3,socialOpinion:-2}, "Ты уехал(а) на север."),
+    ch("Остаться и помогать в семейном деле", {money:+4,happiness:+5,socialOpinion:+3}, "Ты остался(ась) с семьёй."),
+    ch("Уехать в Германию", {money:+12,happiness:-4,languages:+1}, "Ты уехал(а) в Германию."),
+    ch("Поужинать с семьёй и красным вином", {happiness:+8,money:-4,health:-1,mental:+3}, "Ты пил(а) красное вино за семейным столом.", noteDrink) ] },
+  "Египет": { text:"Фунт обесценился, цены на еду растут. Туристов то много, то нет.", choices:[
+    ch("Работать гидом", {money:+8,education:+2}, "Ты водил(а) туристов.", ()=>{ if (chance(0.3)) { addLog("Туристов почти не было.", "down"); loseMoney(6); } }),
+    ch("Уехать на заработки в Персидский залив", {money:+14,happiness:-6,socialOpinion:-2}, "Ты вкалывал(а) вдали от семьи."),
+    ch("Остаться и тянуть", {money:-3,mental:-3}, "Ты экономил(а) на всём.") ] },
+  "Финляндия": { text:"Тёмная зима и полярная ночь: настроение падает, друзья заметили, что ты стал(а) замкнутым(ой).", choices:[
+    ch("Обратиться к психологу", {money:-3,mental:+8}, "Помощь доступна и качественна."),
+    ch("Больше сауны и прогулок", {health:+3,mental:+4}, "Ты справился(ась) сам(а)."),
+    ch("Уехать на юг на две недели", {money:-8,happiness:+8,mental:+3}, "Ты вернулся(ась) загорелым(ой).") ] },
+  "Афганистан": { text:()=> isF()
+      ? "Власти ограничили женское образование и работу. Девушкам почти нигде нельзя учиться."
+      : "Нехватка еды и работы, а вокруг неспокойно. Тебе предлагают вступить в вооружённые отряды.",
+    choices:()=> isF() ? [
+      ch("Учиться в подпольной школе", {education:+8,mental:+3,happiness:+2}, "Ты тайно училась.", ()=>{ if (chance(0.25)) { addLog("Школу раскрыли. Тебя наказали.", "down"); hurt(12, 12); S.traumas.push("punishment"); } }),
+      ch("Сидеть дома", {happiness:-8,mental:-8}, "Ты смирилась."),
+      ch("Помогать родственникам по хозяйству", {happiness:-3,socialOpinion:+3}, "Ты помогала семье.")
+    ] : [
+      ch("Вступить в отряд", {money:+8,socialOpinion:+4,mental:-6,health:-6}, "Ты взял(а) оружие.", ()=>{ if (chance(0.25)) { hurt(15, 6); addLog("Тебя ранили.", "down"); } }),
+      ch("Уйти на заработки в Иран нелегально", {money:+6,happiness:-4,health:-4}, "Ты пересёк(ла) границу.", ()=>{ if (chance(0.3)) { addLog("Тебя поймали и депортировали.", "down"); hurt(8, 8); S.money = Math.max(0, S.money - 6); } }),
+      ch("Заниматься землёй", {money:+2,health:-3}, "Ты остался(ась) в поле.")
+    ] },
+  "Турция": { text:"Лира падает, цены растут быстрее зарплат. Все вокруг считают, что делать с деньгами.", choices:[
+    ch("Перевести сбережения в золото и валюту", {money:+2,mental:+2}, "Ты сохранил(а) часть денег."),
+    ch("Взять вторую работу", {money:+8,health:-5,mental:-3}, "Ты работал(а) на двух местах."),
+    ch("Уехать в Европу", {money:-8,happiness:-2,languages:+1}, "Ты попробовал(а) уехать.", ()=>{ if (chance(0.45)) { addLog("Ты нашёл(ла) работу в Германии.", "up"); S.money += 18; } else { addLog("Ты вернулся(ась), потеряв деньги.", "down"); } }) ] },
+  "Пакистан": { text:()=> isF()
+      ? "Семья давит: от тебя ждут, что ты останешься дома и займёшься хозяйством. Но у тебя есть возможность работать учительницей."
+      : "Перебои с электричеством и водой, цены растут. Тебе предлагают работу на заводе или в Эмиратах.",
+    choices:()=> isF() ? [
+      ch("Подчиниться семье", {happiness:-5,socialOpinion:+4,mental:-3}, "Ты осталась дома."),
+      ch("Работать учительницей в женской школе", {money:+5,education:+3,socialOpinion:-2}, "Семья смирилась после споров."),
+      ch("Настоять на учёбе", {education:+6,socialOpinion:-6,mental:+2}, "Ты поссорилась с роднёй.")
+    ] : [
+      ch("Работать на заводе", {money:+8,health:-4}, "Ты работал(а) в тяжёлых условиях."),
+      ch("Торговать на рынке", {money:+4,happiness:+1}, "Ты открыл(а) лоток.", ()=>{ if (chance(0.3)) { addLog("Лавка почти не принесла дохода.", "down"); loseMoney(5); } }),
+      ch("Уехать работать в Эмираты", {money:+12,happiness:-5,socialOpinion:-2}, "Ты уехал(а) на стройку в Дубай.")
+    ] },
+  "Португалия": { text:"Жильё дорожает, зарплаты остаются низкими. Многие уезжают в Европу.", choices:[
+    ch("Остаться и подрабатывать", {money:+6,health:-2}, "Ты тянул(а) на подработках."),
+    ch("Уехать во Францию или Германию", {money:+12,happiness:-4,languages:+1}, "Ты уехал(а) на заработки."),
+    ch("Работать удалённо на иностранную компанию", {money:+10,happiness:+3}, "Ты получил(а) доллары, а живёшь в Португалии.", null, needEdu(50)) ] },
+  "Алжир": { text:"Безработица среди молодых высока, хорошие места достаются по связям. В нефтегазовой отрасли нужны специалисты.", choices:[
+    ch("Пойти в нефтегазовую отрасль", {money:+14,health:-3,socialOpinion:+3}, "Ты нашёл(ла) нормальную работу.", null, needEdu(50)),
+    ch("Попытаться уехать во Францию", {money:-8,mental:-3}, "Ты подал(а) документы и ждал(а).", ()=>{ if (chance(0.2)) toCountry("Франция", "Ты получил(а) визу и уехал(а) во Францию."); else { addLog("Тебе отказали.", "down"); S.mental = clamp(S.mental - 5); } }),
+    ch("Торговать на рынке", {money:+5,happiness:+1}, "Ты торговал(а) с лотка.") ] },
+  "Сомали": { text:"Засуха убила скот, люди уходят из деревни. Поблизости ходят вооружённые группы.", choices:[
+    ch("Уйти в лагерь беженцев", {health:-5,happiness:-5,mental:-4}, "Ты получаешь паёк, но потерял(а) дом."),
+    ch("Остаться и копать колодцы", {health:-8,money:+2}, "Ты остался(ась) на земле."),
+    ch("Работать охранником у гуманитарной организации", {money:+8,health:-4}, "Ты охранял(а) склады с помощью.", ()=>{ if (chance(0.15)) { addLog("Был налёт, тебя ранили.", "down"); hurt(15, 8); } }) ] },
+  "Вьетнам": { text:"В округе открылись заводы крупных брендов. Можно устроиться на завод, открыть лавку фо или выехать на контракт.", choices:[
+    ch("Работать на заводе", {money:+8,health:-4,happiness:-2}, "Ты работал(а) на сборке."),
+    ch("Открыть лавку фо", {money:-8,happiness:+4}, "Ты открыл(а) своё кафе.", ()=>{ if (chance(0.65)) { startBiz(); S.money += 10; addLog("Лавка пошла.", "up"); } else addLog("Лавка не окупилась.", "down"); }),
+    ch("Поехать по контракту в Корею или Японию", {money:+12,happiness:-5,languages:+1}, "Ты уехал(а) работать по контракту.") ] },
+  "Аргентина": { text:"Инфляция съедает зарплату, а песо падает. Все пытаются спасти деньги.", choices:[
+    ch("Менять песо на доллары на чёрном рынке", {money:+3}, "Ты пытался(ась) сохранить сбережения.", ()=>{ if (chance(0.2)) { addLog("Тебя обманули при обмене.", "down"); loseMoney(8); } }),
+    ch("Взять вторую работу", {money:+8,health:-5,mental:-3}, "Ты вкалывал(а) на двух работах."),
+    ch("Уехать в Испанию", {money:+6,happiness:-4,socialOpinion:-2}, "Ты уехал(а) в Европу.") ] },
+  "Бразилия": { text:"Ты живёшь в районе, где банды контролируют улицы. Тебе предлагают «работу» в банде.", choices:[
+    ch("Не высовываться", {happiness:-3,mental:-3}, "Ты держал(ась) подальше от проблем."),
+    ch("Найти работу в центре города", {money:+8,health:-3}, "Ты каждый день ездил(а) через весь город."),
+    ch("Пойти в банду", {money:+14,socialOpinion:-10,mental:-10}, "Ты вошёл(ла) в криминал.", ()=>{ joinCrime(); if (chance(0.2)) { addLog("Тебя ранили при разборках.", "down"); hurt(18, 8); } }) ] },
+  "Грузия": { text:"Сезон винограда, в стране растёт туризм, а безработица остаётся высокой.", choices:[
+    ch("Работать на уборке винограда", {money:+6,health:-3}, "Ты собирал(а) урожай."),
+    ch("Открыть гостевой дом", {money:-10,happiness:+3}, "Ты вложился(ась) в гостеприимство.", ()=>{ if (chance(0.6)) { startBiz(); S.money += 14; addLog("Гости пошли потоком.", "up"); } else addLog("Гостей было мало.", "down"); }),
+    ch("Уехать на заработки в Европу", {money:+10,happiness:-4,socialOpinion:-1}, "Ты уехал(а) на заработки.") ] },
+  "Австралия": { text:"Лесные пожары приближаются к району, дым над головой. Соседи собирают вещи.", choices:[
+    ch("Помогать тушить с добровольцами", {socialOpinion:+8,health:-6,mental:+3}, "Ты вступил(а) в добровольную бригаду."),
+    ch("Эвакуироваться", {money:-5,health:+2}, "Ты уехал(а) в безопасное место."),
+    ch("Остаться защищать дом", {health:-8,mental:-3}, "Ты остался(ась).", ()=>{ if (chance(0.3)) { addLog("Часть дома сгорела.", "down"); loseMoney(12); } }) ] },
+  "Швейцария": { text:"Тебе предлагают работу в банке в Цюрихе. Конкуренция сильная, а жизнь дорогая.", choices:[
+    ch("Стать банковским клерком", {money:+16,mental:-3,education:+2}, "Ты начал(а) карьеру в банке.", null, needEdu(60)),
+    ch("Освоить ремесло (часы, механика)", {money:+8,education:+3,happiness:+2}, "Ты стал(а) мастером."),
+    ch("Продолжить учёбу", {education:+6,money:-6}, "Ты вернулся(ась) к учёбе.") ] },
+  "Сербия": { text:"Зарплаты скромные, многие уезжают на заработки в Германию. Тебе пришло приглашение по контракту.", choices:[
+    ch("Уехать в Германию", {money:+12,happiness:-4,languages:+1}, "Ты работал(а) вдали от дома."),
+    ch("Остаться рядом с семьёй", {happiness:+5,socialOpinion:+3,money:+2}, "Ты остался(ась) дома."),
+    ch("Открыть малый бизнес", {money:-8}, "Ты рискнул(а).", ()=>{ if (chance(0.5)) { startBiz(); S.money += 14; addLog("Дело пошло.", "up"); } else addLog("Дело не пошло.", "down"); }) ] },
+  "Германия": { text:"Цены на жильё выросли, а на работе предлагают курсы повышения квалификации.", choices:[
+    ch("Пройти Ausbildung", {education:+8,money:-3}, "Ты получил(а) профессию."),
+    ch("Работать по специальности", {money:+8,education:+2}, "Ты работал(а) на заводе."),
+    ch("Сменить город на дешёвый", {money:+3,happiness:-3,socialOpinion:-2}, "Ты переехал(а) в провинцию.") ] },
+  "Туркменистан": { text:"Власти ввели ограничения на покупку хлеба и блокируют интернет. Все ходят на субботники и парады.", choices:[
+    ch("Использовать VPN", {education:+4,mental:+2}, "Ты читал(а) запрещённое.", ()=>arrested(0.25, "Тебя поймали, штраф и допрос.", 8, 10, 10)),
+    ch("Стоять в очередях за хлебом", {happiness:-4,health:-1}, "Ты терпел(а)."),
+    ch("Прийти на парад", {socialOpinion:+4,happiness:-4,mental:-3}, "Ты отстоял(а) на жаре.") ] },
+  "Исландия": { text:"Рядом проснулся вулкан, ближайший посёлок эвакуируют. Туристы приезжают смотреть на лаву.", choices:[
+    ch("Эвакуироваться", {money:-4,mental:-2}, "Ты уехал(а) заранее."),
+    ch("Помогать как волонтёр", {socialOpinion:+6,health:-3,mental:+3}, "Ты помогал(а) вывозить людей."),
+    ch("Водить туристов на склон", {money:+8,health:-4}, "Ты рисковал(а) ради заработка.", ()=>{ if (chance(0.2)) { addLog("Ты надышался(ась) газом, лечился(ась).", "down"); hurt(10, 3); } }) ] },
+  "Польша": { text:"Цены на жильё выросли, а программа льготных кредитов манит. Ты думаешь о своей квартире.", choices:[
+    ch("Взять ипотеку", {money:-8,happiness:+8,mental:-2}, "Ты купил(а) квартиру.", ()=>{ addDebt(25); addLog("Теперь на тебе ипотека.", "down"); }),
+    ch("Снимать жильё", {money:-5,happiness:+1}, "Ты продолжил(а) снимать."),
+    ch("Вернуться к родителям", {money:+3,happiness:-4,socialOpinion:-2}, "Ты вернулся(ась) в родительский дом.") ] },
+  "ЮАР": { text:"Свет отключают по графику, а в районе растёт число краж. Люди защищаются как могут.", choices:[
+    ch("Купить генератор и охрану", {money:-12,mental:+4}, "Ты вложился(ась) в безопасность."),
+    ch("Положиться на соседский патруль", {money:-3,socialOpinion:+3}, "Вы стали дежурить по очереди.", ()=>{ if (chance(0.25)) { addLog("В дом залезли воры.", "down"); loseMoney(10); hurt(0, 8); } }),
+    ch("Переехать в более безопасный район", {money:-8,happiness:+2,mental:+3}, "Ты переехал(а).") ] },
+  "Нигер": { text:"Засуха, колодцы пересохли. Тебе предлагают сезонные заработки: работа на урановых шахтах или миграция в соседние страны.", choices:[
+    ch("Работать на шахтах", {money:+10,health:-10}, "Ты работал(а) в тяжёлых условиях."),
+    ch("Уйти на сезонные заработки в Нигерию", {money:+8,health:-6}, "Ты ушёл(ла) с караваном.", ()=>{ if (chance(0.15)) { addLog("В пути было опасно, ты заболел(а).", "down"); hurt(12, 4); } }),
+    ch("Остаться и копать колодец", {health:-5,socialOpinion:+4}, "Ты помогал(а) деревне.") ] },
+  "Греция": { text:"Молодёжная безработица высока, отели ищут сезонных работников.", choices:[
+    ch("Работать сезон в отеле", {money:+8,health:-2}, "Ты работал(а) на острове."),
+    ch("Уехать в Германию", {money:+12,happiness:-4,languages:+1}, "Ты уехал(а) на заработки."),
+    ch("Работать удалённо", {money:+6,happiness:+2}, "Ты нашёл(ла) онлайн-работу.", null, needEdu(55)) ] },
+  "Мадагаскар": { text:"Циклон разрушил дома. Вокруг не хватает еды, а на плантациях ванили не хватает рабочих.", choices:[
+    ch("Восстанавливать деревню", {health:-5,socialOpinion:+8}, "Вы вместе отстроили дома."),
+    ch("Работать на ванильной плантации", {money:+6,health:-3}, "Ты зарабатывал(а) на ванили."),
+    ch("Переехать в столицу", {money:-4,happiness:-2}, "Ты поехал(а) искать работу.", ()=>{ if (chance(0.5)) { S.money += 12; addLog("Ты нашёл(ла) работу.", "up"); } else addLog("Работы не нашлось.", "down"); }) ] },
+  "Швеция": { text:"На работе обсуждают сокращённый рабочий день, а очередь на аренду квартир тянется годами.", choices:[
+    ch("Принять шестичасовой день", {happiness:+6,money:-4}, "У тебя стало больше свободного времени."),
+    ch("Брать сверхурочные", {money:+8,health:-3}, "Ты зарабатывал(а) больше."),
+    ch("Вступить в профсоюз и бороться", {socialOpinion:+4,mental:+3}, "Ты занялся(ась) правами работников.") ] },
+  "Норвегия": { text:"Цены очень высокие, но в нефтяной отрасли платят много. Образование бесплатное.", choices:[
+    ch("Работать на нефтяной платформе", {money:+16,health:-6,happiness:-2}, "Ты работал(а) вахтой в море."),
+    ch("Остаться на обычной работе", {money:+8,happiness:+3}, "Ты жил(а) спокойно."),
+    ch("Пойти учиться", {education:+8,money:-2,mental:+2}, "Ты вернулся(ась) в университет.") ] },
+  "Дания": { text:"Налоги высокие, но образование бесплатное, а студентам платят стипендию.", choices:[
+    ch("Переучиться", {education:+8,money:+2,mental:-2}, "Ты получил(а) новую профессию."),
+    ch("Работать", {money:+8,happiness:+2}, "Ты работал(а) на постоянной работе."),
+    ch("Открыть своё дело", {money:-8}, "Ты начал(а) бизнес.", ()=>{ if (chance(0.5)) { startBiz(); S.money += 14; addLog("Дело пошло.", "up"); } else addLog("Дело прогорело.", "down"); }) ] },
+  "Молдова": { text:"Многие знакомые уехали работать в Европу. У тебя есть возможность получить румынский паспорт.", choices:[
+    ch("Уехать в Италию или Румынию", {money:+12,happiness:-5,languages:+1}, "Ты уехал(а) на заработки."),
+    ch("Работать в Кишинёве", {money:+4,happiness:+2}, "Ты остался(ась) дома."),
+    ch("Заняться виноградником", {money:-6,happiness:+2}, "Ты вложился(ась) в землю.", ()=>{ if (chance(0.55)) { S.money += 14; addLog("Урожай удался.", "up"); } else addLog("Урожай плохой.", "down"); }) ] },
+  "Великобритания": { text:"Ты записан(а) к врачу по NHS, но очередь растянулась на месяцы, а здоровье требует внимания.", choices:[
+    ch("Заплатить за частного врача", {money:-10,health:+6}, "Ты получил(а) помощь быстро."),
+    ch("Ждать своей очереди", {health:-4,mental:-3}, "Ты ждал(а) и страдал(а)."),
+    ch("Идти в отделение неотложной помощи", {health:+2,mental:-2}, "Ты просидел(а) там много часов.") ] },
+  "Испания": { text:"Безработица среди молодых высокая. У семьи есть небольшой бар, а в Мадриде платят больше.", choices:[
+    ch("Работать в семейном баре", {money:+5,happiness:+3,socialOpinion:+3}, "Ты остался(ась) с семьёй."),
+    ch("Уехать в Мадрид или Барселону", {money:+8,happiness:-2}, "Ты уехал(а) в большой город."),
+    ch("Уехать в Германию", {money:+10,happiness:-4,languages:+1}, "Ты искал(а) счастья за границей.") ] },
+  "Канада": { text:"Зима до минус сорока, а жильё в Торонто стоит огромных денег.", choices:[
+    ch("Остаться в Торонто", {money:-8,mental:-2}, "Ты платил(а) за аренду почти всё."),
+    ch("Переехать в Калгари на нефть", {money:+6,happiness:-2}, "Ты нашёл(ла) работу в Альберте."),
+    ch("Переехать в маленький городок", {money:+2,happiness:+4,mental:+3}, "Ты выбрал(а) тишину.") ] },
+  "Таиланд": { text:"Идёт сезон туристов. Можно работать в отеле, открыть тук-тук или временно уйти в монастырь, как принято у мужчин.", choices:[
+    ch("Работать в отеле", {money:+8,happiness:-1}, "Ты обслуживал(а) туристов."),
+    ch("Купить тук-тук и возить", {money:-5,happiness:+2}, "Ты стал(а) водителем.", ()=>{ if (chance(0.6)) S.money += 12; else addLog("Конкуренция съела выручку.", "down"); }),
+    ch("Уйти в монастырь на три месяца", {faith:+8,mental:+8,money:-3,socialOpinion:+3}, "Ты провёл(а) время в тишине.") ] },
+  "Нигерия": { text:"Бензин подорожал, перебои с электричеством, а молодёжь мечтает уехать («japa»).", choices:[
+    ch("Купить генератор", {money:-8,mental:+2}, "Ты обзавёлся(ась) своим светом."),
+    ch("Работать в Лагосе", {money:+8,health:-3}, "Ты нашёл(ла) работу в мегаполисе."),
+    ch("Попытаться уехать в Великобританию или Канаду", {money:-10,mental:-3}, "Ты подал(а) документы.", ()=>{ if (chance(0.2)) toCountry(pick(["Великобритания","Канада"]), "Ты получил(а) визу и уехал(а)."); else { addLog("Визу не дали.", "down"); S.mental = clamp(S.mental - 5); } }) ] },
+  "Чили": { text:"Недовольство пенсионной системой выплеснулось на улицы. Протесты идут по всей стране.", choices:[
+    ch("Выйти на протест", {socialOpinion:+2,mental:+3}, "Ты вышел(ла) на улицу.", ()=>{ if (chance(0.25)) { addLog("Тебя ранили при разгоне.", "down"); hurt(12, 4); } }),
+    ch("Не вмешиваться", {happiness:-1}, "Ты остался(ась) в стороне."),
+    ch("Откладывать на пенсию самостоятельно", {money:-4,mental:+3}, "Ты занялся(ась) личными сбережениями.") ] },
+  "Саудовская Аравия": { text:()=> isF()
+      ? "Правила стали мягче: женщинам разрешили водить и работать, но для многого всё равно нужно согласие опекуна."
+      : "Идёт программа Vision 2030: растут новые отрасли, а нефтянка остаётся главным работодателем.",
+    choices:()=> isF() ? [
+      ch("Устроиться на работу в частный сектор", {money:+8,socialOpinion:-4,happiness:+3}, "Ты начала работать.", ()=>{ if (chance(0.4)) { addLog("Опекун запретил работать.", "down"); S.money = Math.max(0, S.money - 8); S.mental = clamp(S.mental - 6); } }),
+      ch("Получить права и водить", {happiness:+5,socialOpinion:-2}, "Ты села за руль."),
+      ch("Остаться дома", {happiness:-4,mental:-3,socialOpinion:+4}, "Ты осталась в семье.")
+    ] : [
+      ch("Пойти в нефтяную компанию", {money:+16,health:-5}, "Ты работал(а) в жаре."),
+      ch("Пойти на госслужбу", {money:+10,happiness:+2}, "Ты получил(а) тёплое место."),
+      ch("Открыть стартап", {money:-8}, "Ты рискнул(а).", ()=>{ if (chance(0.45)) { startBiz(); S.money += 16; addLog("Стартап стартовал.", "up"); } else addLog("Деньги потеряны.", "down"); }),
+      ch("Совершить хадж в Мекку", {faith:+12,happiness:+6,money:-8,mental:+6}, "Ты совершил(а) паломничество.", ()=>{ S.religiousLevel = Math.max(S.religiousLevel, 1); }, needMoney(10))
+    ] },
+  "Чехия": { text:"Счета за энергию выросли вдвое. Нужно что-то решать с бюджетом.", choices:[
+    ch("Утеплить дом", {money:-10,health:+2}, "Ты вложился(ась) в утепление."),
+    ch("Экономить на всём", {happiness:-3,health:-2}, "Ты экономил(а) как мог."),
+    ch("Взять подработку", {money:+6,health:-3}, "Ты нашёл(ла) вторую работу."),
+    ch("Зайти в пивную после работы", {happiness:+5,money:-3,health:-1,socialOpinion:+2}, "Ты выпил(а) настоящее чешское пиво.", noteDrink) ] },
+  "Новая Зеландия": { text:"Дорогие цены на жильё, а в Австралии платят больше и близко.", choices:[
+    ch("Остаться и работать на ферме", {money:+8,health:+3,happiness:+3}, "Ты занялся(ась) фермой."),
+    ch("Переехать в Австралию", {money:+10,happiness:-3,socialOpinion:-2}, "Ты уехал(а) за зарплатой."),
+    ch("Открыть туристический бизнес", {money:-8}, "Ты вложился(ась).", ()=>{ if (chance(0.55)) { startBiz(); S.money += 16; addLog("Туристы приехали.", "up"); } else addLog("Сезон прошёл вхолостую.", "down"); }) ] },
+  "Куба": { text:"Постоянные отключения света, очереди за продуктами, а государство держит цены под контролем.", choices:[
+    ch("Стоять в очередях", {happiness:-3,health:-2}, "Ты тратил(а) часы на очередь."),
+    ch("Покупать на чёрном рынке", {money:-8,health:+2}, "Ты платил(а) втридорога."),
+    ch("Сдавать комнату туристам", {money:+8,socialOpinion:+1}, "Ты сделал(а) casa particular."),
+    ch("Уплыть на самодельном плоту (~10% успеха)", {health:-10,mental:-8}, "Ты вышел(ла) в море.", ()=>{ const r = Math.random(); if (r < 0.10) { toCountry("Америка", "Тебя подобрали в море и ты оказался(ась) в США."); S.happiness = clamp(S.happiness + 15); } else if (r < 0.28) dieNow("💔 Ты погиб(ла) в море на самодельном плоту."); else { addLog("Береговая охрана вернула тебя на Кубу.", "down"); S.mental = clamp(S.mental - 8); } }) ] },
+  "Колумбия": { text:"Фермер в долине предлагает тебе выращивать коку: платят вдвое больше кофе, но это незаконно.", choices:[
+    ch("Выращивать кофе", {money:+6,happiness:+2}, "Ты выбрал(а) честный труд."),
+    ch("Выращивать коку", {money:+14,socialOpinion:-8,mental:-6}, "Ты согласился(ась).", ()=>{ joinCrime(); if (chance(0.3)) { addLog("Участок сожгли при операции.", "down"); loseMoney(12); } }),
+    ch("Стать продавцом на рынке", {money:+4}, "Ты торговал(а) на базаре.") ] },
+  "Перу": { text:"В горах нашли новую шахту. Платят хорошо, но условия тяжёлые. А на рынке в Куско можно торговать с туристами.", choices:[
+    ch("Работать в шахте", {money:+14,health:-8}, "Ты вкалывал(а) под землёй."),
+    ch("Торговать с туристами", {money:+6,happiness:+2}, "Ты торговал(а) сувенирами."),
+    ch("Стать гидом по тропе инков", {money:+8,health:+2,education:+2}, "Ты водил(а) группы в горы.") ] },
+  "Индонезия": { text:"Работа на фабрике или плантации пальм платит мало. Соседняя Малайзия манит заработками.", choices:[
+    ch("Работать на фабрике", {money:+7,health:-3}, "Ты работал(а) на сборке."),
+    ch("Уехать в Малайзию", {money:+10,happiness:-4,socialOpinion:-2}, "Ты уехал(а) на заработки.", ()=>{ if (chance(0.2)) { addLog("Работодатель задержал зарплату.", "down"); loseMoney(6); } }),
+    ch("Торговать", {money:+4,happiness:+2}, "Ты торговал(а) на рынке.") ] },
+  "Филиппины": { text:"Многие родственники работают за границей и присылают деньги. Тебе тоже предложили контракт, а над страной идёт тайфун.", choices:[
+    ch("Уехать работать за границу", {money:+14,happiness:-8,mental:-5,languages:+1}, "Ты стал(а) заграничным рабочим (OFW)."),
+    ch("Остаться с семьёй", {money:+2,happiness:+4}, "Ты остался(ась) рядом."),
+    ch("Помогать пострадавшим от тайфуна", {socialOpinion:+8,health:-4,mental:+3}, "Ты помогал(а) соседям.") ] },
+  "Малайзия": { text:"В стране действуют квоты для коренных малайцев при приёме на работу и в вузы. Тебе предлагают место в госсекторе, а в Сингапуре платят больше.", choices:[
+    ch("Пойти в госсектор", {money:+7,socialOpinion:+3}, "Ты нашёл(ла) стабильное место."),
+    ch("Работать в частном секторе", {money:+8,happiness:+1}, "Ты пробился(ась) сам(а)."),
+    ch("Уехать в Сингапур", {money:+12,happiness:-4,languages:+1}, "Ты каждый день пересекал(а) границу.") ] },
+  "Эфиопия": { text:"Земли мало, а на цветочных фермах нужны работники. Кто-то уезжает в Саудию, кто-то мечтает о беге.", choices:[
+    ch("Работать на цветочной ферме", {money:+4,health:-3}, "Ты работал(а) за малую плату."),
+    ch("Заняться бегом", {health:+6,happiness:+3}, "Ты бегал(а) по плато.", ()=>{ if (chance(0.08)) { S.money += 25; S.socialOpinion = clamp(S.socialOpinion + 10); addLog("Тебя заметили тренеры!", "up"); } }),
+    ch("Уехать в Саудию на заработки", {money:+8,happiness:-5}, "Ты уехал(а) как домработник.", ()=>{ if (chance(0.2)) { addLog("С тобой плохо обращались.", "down"); hurt(10, 10); } }) ] },
+  "Кения": { text:"В Масаи-Мара начался сезон миграции гну: туристов много, нужны гиды. А мобильные платежи M-Pesa приносят подработку.", choices:[
+    ch("Стать гидом", {money:+8,education:+2}, "Ты водил(а) туристов."),
+    ch("Стать агентом M-Pesa", {money:+6,education:+2}, "Ты зарабатывал(а) на комиссиях."),
+    ch("Тренироваться на марафон", {health:+8,happiness:+4}, "Ты бегал(а) на высоте.", ()=>{ if (chance(0.08)) { S.money += 25; S.socialOpinion = clamp(S.socialOpinion + 10); addLog("Ты выиграл(а) призовой забег!", "up"); } }) ] },
+  "Израиль": { text:"Тебя вызвали на резервистскую службу. Работа и семья просят остаться.", choices:[
+    ch("Явиться на службу", {health:-5,mental:-4,socialOpinion:+5}, "Ты отслужил(а) сборы."),
+    ch("Отложить по работе", {money:+4,socialOpinion:-4}, "Ты попросил(а) отсрочку."),
+    ch("Заняться хайтеком", {money:+12,education:+3}, "Ты работал(а) в стартапе.", null, needEdu(60)) ] },
+  "Ирландия": { text:"Жилищный кризис: аренда стоит огромных денег, а у многих знакомых нет своего жилья.", choices:[
+    ch("Снимать за огромные деньги", {money:-12,mental:-2}, "Ты платил(а) почти всю зарплату."),
+    ch("Жить с родителями", {money:+3,happiness:-4,socialOpinion:-2}, "Ты остался(ась) дома."),
+    ch("Уехать в Австралию", {money:+8,happiness:-4,socialOpinion:-2}, "Ты уехал(а) за границу, как многие ирландцы.") ] },
+  "Литва": { text:"Друзья один за другим уезжают в Норвегию и Британию. В стране вернули призыв, а в Вильнюсе растёт IT-сектор.", choices:[
+    ch("Уехать в Норвегию", {money:+12,happiness:-4,languages:+1}, "Ты уехал(а) на заработки."),
+    ch("Пойти в IT-сектор Вильнюса", {money:+12,education:+3}, "Ты нашёл(ла) работу в IT.", null, needEdu(55)),
+    ch("Остаться и работать", {money:+5,happiness:+2}, "Ты остался(ась) дома.") ] },
+  "Латвия": { text:"Отопление зимой стоит дорого, сёла пустеют, молодёжь уезжает в Ирландию и Британию.", choices:[
+    ch("Утеплить дом", {money:-8,health:+2}, "Ты вложился(ась) в тепло."),
+    ch("Переехать в Ригу", {money:+6,happiness:-2}, "Ты нашёл(ла) работу в столице."),
+    ch("Уехать в Ирландию", {money:+10,happiness:-4,languages:+1}, "Ты уехал(а) на заработки.") ] },
+  "Эстония": { text:"Страна живёт цифровой жизнью: документы и выборы онлайн, стартапов много. Тебе предлагают присоединиться.", choices:[
+    ch("Запустить стартап", {money:-6,education:+3}, "Ты запустил(а) стартап.", ()=>{ if (chance(0.4)) { startBiz(); S.money += 24; addLog("Стартап пошёл в гору!", "up"); } else addLog("Стартап закрылся.", "down"); }),
+    ch("Работать в IT", {money:+14,education:+2}, "Ты работал(а) программистом.", null, needEdu(55)),
+    ch("Остаться на текущей работе", {money:+4,socialOpinion:+2}, "Ты выбрал(а) спокойствие.") ] },
+  "Словакия": { text:"Врачи, инженеры и учителя уезжают в Чехию и Австрию, где платят больше.", choices:[
+    ch("Ездить на работу в Австрию", {money:+10,health:-3,languages:+1,happiness:-2}, "Ты каждый день пересекал(а) границу."),
+    ch("Остаться на местной работе", {money:+3,happiness:+2}, "Ты остался(ась) на месте."),
+    ch("Открыть своё дело", {money:-8}, "Ты рискнул(а).", ()=>{ if (chance(0.5)) { startBiz(); S.money += 14; addLog("Дело пошло.", "up"); } else addLog("Дело не пошло.", "down"); }) ] },
+  "Словения": { text:"На курорте в Альпах начался сезон, а в соседних странах зарплаты выше.", choices:[
+    ch("Работать инструктором на курорте", {money:+7,health:+3,happiness:+3}, "Ты проводил(а) зиму на склонах."),
+    ch("Работать на заводе", {money:+8,health:-2}, "Ты работал(а) на производстве."),
+    ch("Открыть небольшой пансион", {money:-8,happiness:+2}, "Ты вложился(ась) в гостеприимство.", ()=>{ if (chance(0.55)) { startBiz(); S.money += 14; addLog("Гости пошли.", "up"); } else addLog("Сезон был слабым.", "down"); }) ] },
+  "Албания": { text:"Многие родственники давно в Италии и Греции. В горах до сих пор бывают конфликты между семьями, а на побережье растёт туризм.", choices:[
+    ch("Уехать в Италию на сезонные работы", {money:+10,happiness:-4,health:-2}, "Ты работал(а) в Италии.", ()=>{ if (chance(0.2)) { addLog("Тебя выслали обратно.", "down"); loseMoney(8); hurt(0, 6); } }),
+    ch("Остаться и работать", {money:+3,socialOpinion:+2}, "Ты остался(ась) дома."),
+    ch("Работать в туризме на побережье", {money:+7,happiness:+2}, "Ты принимал(а) туристов.") ] },
+  "Кипр": { text:"Остров разделён, туристам нужны работники, а в офшорных компаниях платят больше.", choices:[
+    ch("Работать в отеле", {money:+8,health:-2}, "Ты работал(а) в сезон."),
+    ch("Работать в офшорной компании", {money:+12,education:+2}, "Ты нашёл(ла) офисную работу.", null, needEdu(55)),
+    ch("Пройти службу в Национальной гвардии", {health:-3,socialOpinion:+4,money:-2}, "Ты отслужил(а), как положено.") ] },
+  "Мальта": { text:"Остров переполнен туристами, аренда дорожает, а онлайн-казино ищут работников.", choices:[
+    ch("Работать в iGaming", {money:+12,mental:-3}, "Ты работал(а) в онлайн-казино."),
+    ch("Работать в туризме", {money:+7,health:-2}, "Ты обслуживал(а) гостей."),
+    ch("Уехать в Англию", {money:+10,happiness:-3,languages:+1}, "Ты уехал(а) за зарплатой.") ] },
+  "Иордания": { text:"В стране много беженцев, безработица высокая, зарплаты низкие. Родственники зовут в страны Залива.", choices:[
+    ch("Уехать работать в Эмираты", {money:+12,happiness:-4}, "Ты работал(а) вдали от дома."),
+    ch("Остаться и работать", {money:+3,happiness:+1}, "Ты остался(ась) дома."),
+    ch("Стать гидом в Петре", {money:+6,education:+2}, "Ты водил(а) туристов по Петре.") ] },
+  "Ливан": { text:"Банки заморозили вклады, лира обесценилась, свет отключают на часы.", choices:[
+    ch("Снять деньги с огромной потерей", {money:-8,mental:-3}, "Ты вернул(а) часть денег."),
+    ch("Попробовать эмигрировать", {money:-6,mental:-3}, "Ты подал(а) документы за границу.", ()=>{ if (chance(0.3)) toCountry(pick(["Франция","Канада","Австралия"]), "Ты уехал(а) и начал(а) новую жизнь."); else { addLog("Страны отказали тебе.", "down"); S.mental = clamp(S.mental - 5); } }),
+    ch("Работать за доллары", {money:+6,mental:-3,health:-2}, "Ты нашёл(ла) удалённую работу.") ] },
+  "Ирак": { text:()=> isF()
+      ? "Женщине трудно работать, а родные давят. Но в стране не хватает учителей и врачей."
+      : "Нефть не даёт работы всем. Тебе предлагают нефтяную вахту, службу в полиции или путь в Европу.",
+    choices:()=> isF() ? [
+      ch("Стать учительницей", {money:+5,socialOpinion:-2,education:+3}, "Ты начала преподавать."),
+      ch("Работать в медицине", {money:+8,socialOpinion:-2}, "Ты помогала больным.", null, needEdu(50)),
+      ch("Остаться дома", {happiness:-4,socialOpinion:+3}, "Ты осталась в семье.")
+    ] : [
+      ch("Работать на нефтяных месторождениях", {money:+12,health:-6}, "Ты вкалывал(а) в Басре."),
+      ch("Пойти в армию или полицию", {money:+8,health:-4,socialOpinion:+4}, "Ты надел(а) форму.", ()=>{ if (chance(0.2)) { hurt(15, 6); addLog("Тебя ранили.", "down"); } }),
+      ch("Попытаться добраться до Европы", {money:-10,health:-8,mental:-6}, "Ты вышел(ла) в путь.", ()=>{ const r = Math.random(); if (r < 0.08) toCountry(pick(["Германия","Швеция"]), "Ты добрался(ась) до Европы."); else if (r < 0.28) dieNow("💔 Ты погиб(ла) в пути к Европе."); else { addLog("Тебя вернули домой.", "down"); S.mental = clamp(S.mental - 8); } })
+    ] },
+  "Оман": { text:"Идёт политика омонизации: рабочие места резервируют для граждан, иностранцев сокращают.", choices:[
+    ch("Пойти на госслужбу", {money:+9,happiness:+2}, "Ты получил(а) стабильное место."),
+    ch("Заняться рыболовным бизнесом", {money:+5,health:-2}, "Ты вышел(а) в море."),
+    ch("Работать в нефтяной отрасли", {money:+12,health:-4}, "Ты работал(а) в жаре.") ] },
+  "Кувейт": { text:"Жара до 50 градусов, нефть кормит страну, а большинство рабочих — мигранты.", choices:[
+    ch("Работать в госсекторе", {money:+12,happiness:+2}, "Ты получил(а) тёплое место."),
+    ch("Открыть бизнес", {money:-8}, "Ты рискнул(а).", ()=>{ if (chance(0.5)) { startBiz(); S.money += 16; addLog("Дело пошло.", "up"); } else addLog("Дело не пошло.", "down"); }),
+    ch("Поехать учиться за границу", {education:+8,money:-8}, "Ты уехал(а) на учёбу.") ] },
+  "Мьянма": { text:"После переворота идут бои. Власти объявили призыв, интернет отключают.", choices:[
+    ch("Бежать в Таиланд", {money:-10,health:-5,mental:-4}, "Ты рискнул(а) уйти через границу.", ()=>{ if (chance(0.35)) toCountry("Таиланд", "Ты добрался(ась) до Таиланда."); else { addLog("Тебя перехватили на границе.", "down"); hurt(10, 8); } }),
+    ch("Скрываться в деревне", {health:-4,mental:-4}, "Ты ушёл(ла) в глушь."),
+    ch("Присоединиться к сопротивлению", {socialOpinion:+4,mental:-4}, "Ты вступил(а) в ряды сопротивления.", ()=>{ if (chance(0.4)) { addLog("Тебя ранили или задержали.", "down"); hurt(15, 10); S.traumas.push("war"); } }),
+    ch("Подчиниться", {health:-8,mental:-8,socialOpinion:-4}, "Ты подчинился(ась) и остался(ась) жить.") ] },
+  "Камбоджа": { text:"Тебе предлагают высокооплачиваемую работу «оператором» в Сиануквиле. Часто это кол-центры мошенников, откуда людей не отпускают.", choices:[
+    ch("Согласиться", {money:+10,mental:-3}, "Ты поехал(а) в Сиануквиль.", ()=>{ if (chance(0.6)) { addLog("Тебя заперли и заставляли обманывать людей.", "down"); hurt(15, 20); loseMoney(10); S.traumas.push("trafficking"); } }),
+    ch("Работать в туризме у Ангкора", {money:+6,happiness:+2}, "Ты работал(а) гидом."),
+    ch("Работать на швейной фабрике", {money:+6,health:-4}, "Ты шил(а) одежду на экспорт.") ] },
+  "Лаос": { text:"Китайские компании строят ГЭС и железную дорогу, деревни переселяют.", choices:[
+    ch("Работать на стройке", {money:+8,health:-5}, "Ты работал(а) на стройке."),
+    ch("Принять компенсацию и переехать", {money:+4,happiness:-3}, "Ты покинул(а) родную деревню."),
+    ch("Остаться на земле", {money:+2,socialOpinion:+2,health:-2}, "Ты остался(ась) с рисовым полем.") ] },
+  "Ямайка": { text:"В районе стрельба, а рядом отели для туристов. Тебе предлагают «подработку» от банды.", choices:[
+    ch("Работать в отеле", {money:+8,happiness:+2}, "Ты обслуживал(а) туристов."),
+    ch("Заняться музыкой", {money:+3,happiness:+5}, "Ты записывал(а) дансхолл.", ()=>{ if (chance(0.1)) { S.money += 25; S.socialOpinion = clamp(S.socialOpinion + 8); addLog("Твой трек стал хитом!", "up"); } }),
+    ch("Присоединиться к банде", {money:+12,socialOpinion:-8,mental:-8}, "Ты вошёл(ла) в банду.", ()=>{ joinCrime(); if (chance(0.2)) { hurt(15, 6); addLog("Тебя ранили в перестрелке.", "down"); } }),
+    ch("Уехать по фермерской программе в Канаду", {money:+10,happiness:-3}, "Ты уехал(а) на сезон."),
+    ch("Курить с друзьями у моря", {happiness:+7,health:-3,mental:+2}, "Ты расслаблялся(ась) с друзьями на пляже.", ()=>{ S.addiction = clamp(S.addiction + 15); }) ] },
+  "Коста-Рика": { text:"В стране нет армии, зато много туристов и IT-аутсорсинга.", choices:[
+    ch("Стать эко-гидом", {money:+7,health:+2}, "Ты водил(а) туристов по джунглям."),
+    ch("Работать в IT-аутсорсинге", {money:+12,education:+2}, "Ты нашёл(ла) работу в центре обработки данных.", null, needEdu(55)),
+    ch("Работать на кофейной ферме", {money:+5,health:-2}, "Ты собирал(а) кофе.") ] },
+  "Уругвай": { text:"Рынок маленький, жизнь размеренная, а Испания и Аргентина рядом.", choices:[
+    ch("Работать в Монтевидео", {money:+6,happiness:+2}, "Ты нашёл(ла) работу в столице."),
+    ch("Заняться фермерством", {money:+4,health:+2}, "Ты занялся(ась) скотоводством."),
+    ch("Уехать в Испанию", {money:+8,happiness:-3}, "Ты уехал(а) в Европу.") ] },
+  "Танзания": { text:"Килиманджаро и Занзибар привлекают туристов. Нужны носильщики, гиды и торговцы.", choices:[
+    ch("Стать носильщиком", {money:+6,health:-5}, "Ты таскал(а) рюкзаки на гору."),
+    ch("Стать гидом", {money:+9,health:-3}, "Ты водил(а) туристов.", null, needEdu(40)),
+    ch("Торговать на Занзибаре", {money:+4,happiness:+2}, "Ты торговал(а) специями.") ] },
+  "Австрия": { text:"Тебе предлагают Lehre (обучение с практикой) или работу на зимнем курорте.", choices:[
+    ch("Пройти Lehre", {education:+6,money:+2}, "Ты освоил(а) профессию."),
+    ch("Работать на курорте в Альпах", {money:+8,health:-2}, "Ты провёл(а) зиму на склонах."),
+    ch("Пройти службу или альтернативу", {health:-2,socialOpinion:+3}, "Ты отдал(а) долг стране.") ] },
+  "Нидерланды": { text:"Жилищный кризис: очередь на соцжильё годами, аренда стоит огромных денег.", choices:[
+    ch("Снять дорого", {money:-12,mental:-2}, "Ты платил(а) почти всю зарплату."),
+    ch("Жить с соседями", {money:-4,happiness:-3}, "Ты делил(а) жильё."),
+    ch("Переехать подальше от Рандстада", {money:-2,happiness:+2,socialOpinion:-1}, "Ты уехал(а) в провинцию.") ] },
+  "Бельгия": { text:"Общая забастовка, три региона и три языка. Бюрократия сложная.", choices:[
+    ch("Выучить второй государственный язык", {languages:+1,education:+3,money:-2}, "Ты стал(а) нужнее на рынке труда."),
+    ch("Работать в институтах ЕС в Брюсселе", {money:+14,education:+2}, "Ты попал(а) в еврочиновники.", null, needEdu(60)),
+    ch("Присоединиться к забастовке", {money:-6,socialOpinion:+2}, "Ты отстаивал(а) права.") ] },
+  "Венгрия": { text:"Зарплаты скромные, на заводах Audi и BMW платят лучше, а Австрия рядом.", choices:[
+    ch("Работать на заводе", {money:+8,health:-3}, "Ты работал(а) на сборке."),
+    ch("Ездить на работу в Австрию", {money:+12,health:-3,happiness:-2}, "Ты пересекал(а) границу каждый день."),
+    ch("Открыть своё дело", {money:-8}, "Ты рискнул(а).", ()=>{ if (chance(0.5)) { startBiz(); S.money += 14; addLog("Дело пошло.", "up"); } else addLog("Дело не пошло.", "down"); }) ] },
+  "Румыния": { text:"Миллионы румын работают на Западе, а в сёлах остаётся мало молодёжи. В Клуже растёт IT.", choices:[
+    ch("Уехать в Италию, Испанию или Германию", {money:+12,happiness:-5,languages:+1}, "Ты уехал(а) на заработки."),
+    ch("Пойти в IT в Клуже", {money:+14,education:+2}, "Ты нашёл(ла) работу в IT.", null, needEdu(55)),
+    ch("Остаться в селе", {money:+3,happiness:+3}, "Ты остался(ась) рядом с семьёй.") ] },
+  "Болгария": { text:"Цены в стране растут быстрее зарплат, а на Чёрном море нужны сезонные работники.", choices:[
+    ch("Работать в IT в Софии", {money:+12,education:+2}, "Ты нашёл(ла) работу в IT.", null, needEdu(55)),
+    ch("Уехать в Германию", {money:+12,happiness:-4,languages:+1}, "Ты уехал(а) на заработки."),
+    ch("Работать в туризме на побережье", {money:+7,health:-2}, "Ты работал(а) в курортный сезон.") ] },
+  "Хорватия": { text:"Туристический сезон на Адриатике: заработать можно только за три-четыре месяца.", choices:[
+    ch("Работать в отеле", {money:+8,health:-3}, "Ты вкалывал(а) в сезон."),
+    ch("Сдавать комнаты туристам", {money:+8,happiness:+1}, "Ты сдавал(а) комнаты."),
+    ch("Уехать в Ирландию или Германию", {money:+10,happiness:-3,languages:+1}, "Ты уехал(а) на заработки."),
+    ch("Сходить на большой концерт", {happiness:+10,money:-4,socialOpinion:+3,mental:+3}, "Ты пел(а) вместе с тысячами людей.", ()=>{ S.usedFlags.concertCroatia = true; }) ] },
+  "Монголия": { text:"Суровая зима (дзуд) убивает скот. Многие пастухи переезжают в Улан-Батор, где зимой смог.", choices:[
+    ch("Остаться кочевником", {money:-6,health:-3}, "Ты остался(ась) в степи.", ()=>{ if (chance(0.4)) { addLog("Ты потерял(а) часть стада.", "down"); loseMoney(8); } }),
+    ch("Переехать в Улан-Батор", {money:+3,health:-4,happiness:-2}, "Ты поселился(ась) в городе."),
+    ch("Работать на шахте", {money:+12,health:-6}, "Ты работал(а) в добыче.") ] },
+  "Непал": { text:"Сотни тысяч непальцев работают в странах Залива. В горах нужны проводники для альпинистов.", choices:[
+    ch("Уехать работать в Катар или ОАЭ", {money:+12,happiness:-6}, "Ты уехал(а) на стройку.", ()=>{ if (chance(0.15)) { addLog("Условия оказались тяжёлыми.", "down"); hurt(10, 8); } }),
+    ch("Стать проводником в Гималаях", {money:+9,health:-3}, "Ты водил(а) группы.", ()=>{ if (chance(0.05)) { addLog("Произошёл несчастный случай.", "down"); hurt(20, 10); } }),
+    ch("Заниматься фермерством", {money:+3,health:-2}, "Ты остался(ась) на земле.") ] },
+  "Бангладеш": { text:"Швейные фабрики Дакки дают работу, но условия опасные. Страну часто затапливает.", choices:[
+    ch("Работать на фабрике", {money:+7,health:-5}, "Ты шил(а) одежду на экспорт.", ()=>{ if (chance(0.1)) { addLog("Произошёл несчастный случай.", "down"); hurt(15, 8); } }),
+    ch("Остаться на земле", {money:+2,health:-2}, "Ты занялся(ась) хозяйством."),
+    ch("Уехать в Малайзию", {money:+10,happiness:-4}, "Ты уехал(а) по контракту.", ()=>{ if (chance(0.2)) { addLog("Агент обманул тебя.", "down"); loseMoney(10); } }) ] },
+  "Шри-Ланка": { text:"Экономический кризис: нехватка топлива и лекарств, цены выросли втрое.", choices:[
+    ch("Стоять в очередях за бензином", {happiness:-4,health:-2}, "Ты терял(а) дни в очередях."),
+    ch("Уехать на заработки в Залив", {money:+10,happiness:-4}, "Ты уехал(а) работать.") ,
+    ch("Заняться чаем или туризмом", {money:+5,happiness:+2}, "Ты нашёл(ла) подработку.") ] },
+  "Сингапур": { text:()=> isF() ? "Жильё дорогое, конкуренция огромная, а карьера требует диплома." : "Как каждый мужчина-гражданин, ты в запасе: ежегодные сборы NS. Жильё дорогое, конкуренция огромная.",
+    choices:[
+      ch("Купить квартиру HDB", {money:-8,happiness:+6}, "Ты вложился(ась) в жильё.", ()=>{ addDebt(25); addLog("Теперь на тебе долг по жилью.", "down"); }),
+      ch("Работать в финансах", {money:+16,mental:-3}, "Ты вкалывал(а) в банке.", null, needEdu(65)),
+      ch("Открыть лоток в хокер-центре", {money:-6,happiness:+2}, "Ты начал(а) готовить на улице.", ()=>{ if (chance(0.5)) { startBiz(); S.money += 12; addLog("Лоток полюбили.", "up"); } else addLog("Прибыли нет.", "down"); }) ] },
+  "ОАЭ": { text:"Дубай и Абу-Даби полны мигрантов. Чтобы пробиться, нужны связи и квалификация.", choices:[
+    ch("Работать в сфере услуг", {money:+10,happiness:-3}, "Ты работал(а) в гостинице."),
+    ch("Работать в финансах или IT", {money:+16,education:+2}, "Ты нашёл(ла) хорошую работу.", null, needEdu(55)),
+    ch("Открыть бизнес в свободной зоне", {money:-12}, "Ты рискнул(а).", ()=>{ if (chance(0.5)) { startBiz(); S.money += 22; addLog("Дело пошло.", "up"); } else addLog("Дело не пошло.", "down"); }) ] },
+  "Катар": { text:"После чемпионата мира стройки закончились, а страна ищет новые отрасли.", choices:[
+    ch("Пойти в госкомпанию", {money:+12,happiness:+2}, "Ты нашёл(ла) стабильную работу."),
+    ch("Работать в спортивной индустрии", {money:+8,happiness:+3}, "Ты работал(а) на стадионах."),
+    ch("Открыть бизнес", {money:-10}, "Ты рискнул(а).", ()=>{ if (chance(0.5)) { startBiz(); S.money += 18; addLog("Дело пошло.", "up"); } else addLog("Дело не пошло.", "down"); }) ] },
+  "Марокко": { text:"Испания в 14 километрах, и молодёжь мечтает о Европе. А в Марракеше нужны гиды.", choices:[
+    ch("Стать гидом в Марракеше", {money:+7,education:+2}, "Ты водил(а) туристов."),
+    ch("Попытаться нелегально пересечь пролив", {money:-8,health:-8,mental:-6}, "Ты вышел(ла) в море.", ()=>{ const r = Math.random(); if (r < 0.15) toCountry("Испания", "Ты добрался(ась) до Испании."); else if (r < 0.25) dieNow("💔 Ты погиб(ла) при переправе через пролив."); else { addLog("Тебя перехватила береговая охрана.", "down"); S.mental = clamp(S.mental - 6); } }),
+    ch("Поехать на сезонные работы в Испанию", {money:+10,happiness:-4,health:-2}, "Ты собирал(а) клубнику по контракту.") ] },
+  "Тунис": { text:"Безработица среди выпускников высока, цены растут. Многие мечтают о Европе.", choices:[
+    ch("Попробовать уехать во Францию или Италию", {money:-8,mental:-3}, "Ты искал(а) путь за границу.", ()=>{ if (chance(0.25)) toCountry(pick(["Франция","Италия"]), "Ты получил(а) шанс на новую жизнь."); else { addLog("Не получилось.", "down"); S.mental = clamp(S.mental - 5); } }),
+    ch("Работать в туризме", {money:+6,happiness:+1}, "Ты работал(а) в отеле."),
+    ch("Открыть кафе", {money:-6}, "Ты рискнул(а).", ()=>{ if (chance(0.5)) { startBiz(); S.money += 12; addLog("Кафе пошло.", "up"); } else addLog("Кафе не пошло.", "down"); }) ] },
+  "Гана": { text:"В Аккре есть свалка электроники, а на севере идёт золотая лихорадка с кустарной добычей.", choices:[
+    ch("Работать на свалке электроники", {money:+7,health:-8}, "Ты разбирал(а) технику."),
+    ch("Стать старателем", {money:+10,health:-8}, "Ты искал(а) золото.", ()=>{ if (chance(0.15)) { addLog("Произошёл обвал.", "down"); hurt(18, 8); } }),
+    ch("Искать работу в Аккре", {money:+6,education:+2}, "Ты нашёл(ла) работу в городе.", null, needEdu(40)) ] },
+  "Уганда": { text:()=> isLgbt()
+      ? "Закон страны суров к ЛГБТ: за огласку можно попасть в тюрьму, соседи следят."
+      : "Мобильные платежи, кофе и мотоциклы-такси «бода-бода» — основа заработка молодёжи.",
+    choices:()=> isLgbt() ? [
+      ch("Скрываться", {mental:-8,happiness:-6}, "Ты жил(а) в тени."),
+      ch("Бежать в Кению", {money:-8,mental:-4}, "Ты рискнул(а) бежать.", ()=>{ if (chance(0.35)) toCountry("Кения", "Ты добрался(ась) до Кении."); else { addLog("Тебя поймали на границе.", "down"); hurt(12, 10); } }),
+      ch("Открыться", {socialOpinion:-20,mental:-10}, "Ты не стал(а) молчать.", ()=>arrested(0.5, "Тебя арестовали и избили.", 20, 15, 10))
+    ] : [
+      ch("Выращивать кофе", {money:+5,health:-2}, "Ты работал(а) на плантации."),
+      ch("Стать водителем бода-бода", {money:+7,health:-3}, "Ты возил(а) пассажиров.", ()=>{ if (chance(0.1)) { addLog("Ты попал(а) в аварию.", "down"); hurt(12, 4); } }),
+      ch("Работать в Кампале", {money:+6,education:+2}, "Ты нашёл(ла) работу в городе.")
+    ] },
+  "Венесуэла": { text:"Гиперинфляция, дефицит продуктов, миллионы людей уехали из страны.", choices:[
+    ch("Идти пешком в Колумбию", {money:-6,health:-8,mental:-4}, "Ты отправился(ась) в путь.", ()=>{ if (chance(0.5)) toCountry("Колумбия", "Ты добрался(ась) до Колумбии."); else { addLog("Путь оказался тяжёлым, ты вернулся(ась).", "down"); hurt(8, 6); } }),
+    ch("Жить на переводы от родных", {money:+4,mental:-3}, "Ты зависел(а) от помощи."),
+    ch("Торговать на чёрном рынке", {money:+6,mental:-3}, "Ты менял(а) валюту.", ()=>arrested(0.2, "Тебя оштрафовали.", 2, 4, 8)) ] },
+  "Эквадор": { text:"Растёт насилие банд, вымогательство и блокады дорог. Лавочники платят «налог».", choices:[
+    ch("Платить вымогателям", {money:-8,mental:-3}, "Ты платил(а) за спокойствие."),
+    ch("Работать в Кито", {money:+7,happiness:-1}, "Ты нашёл(ла) работу в столице."),
+    ch("Попробовать уехать в США", {money:-12,health:-8,mental:-6}, "Ты вышел(а) на дорогу мигранта.", ()=>{ const r = Math.random(); if (r < 0.15) toCountry("Америка", "Ты добрался(ась) до США."); else if (r < 0.22) dieNow("💔 Ты погиб(ла) на пути мигрантов."); else { addLog("Тебя депортировали.", "down"); hurt(8, 8); } }) ] }
+
+};
+function makeCountryStage() {
+  const ev = () => COUNTRY_EVENTS[S.country];
+  return {
+    age: 27,
+    title: "Особое событие страны",
+    skip:()=> !ev() || !!S.usedFlags.countryEventDone,
+    text:()=> { const t = ev().text; return `${S.flag} ${S.country}. ${typeof t === "function" ? t() : t}`; },
+    choices:()=> {
+      const list = typeof ev().choices === "function" ? ev().choices() : ev().choices;
+      return list.map(c => ({
+        ...c,
+        flags:()=>{ S.usedFlags.countryEventDone = true; if (c.flags) c.flags(); }
+      }));
+    }
+  };
+}
+
 /* Редкое событие: только в 3 года, шанс 10%, один раз за жизнь */
 const GOOSE_EVENT = {
   id:"goose",
@@ -2725,6 +3448,7 @@ function nextStage() {
   if (!S.alive) return endGame(S.deathReason || "Ты не справился(ась).");
   if (!STAGES_CACHE.length) STAGES_CACHE = getStages();
   if (S.stageIndex >= STAGES_CACHE.length) {
+    finishLifeAtEnd();
     if (checkLifeLimit()) return;
     return endGame(S.deathReason || "Жизнь завершилась.");
   }
@@ -2744,6 +3468,7 @@ function nextStage() {
     break;
   }
   if (S.stageIndex >= STAGES_CACHE.length) {
+    finishLifeAtEnd();
     if (checkLifeLimit()) return;
     return endGame(S.deathReason || "Жизнь завершилась.");
   }
