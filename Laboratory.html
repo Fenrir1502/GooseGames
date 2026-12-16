@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ХимЛаб — лаборатория соединений</title>
+<script>try{var t=localStorage.getItem('himlab_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root,[data-theme=dark]{
+ --s:1;color-scheme:dark;
+ --bg:#0c0a1d;--bg2:#13102b;--panel:#1a1636;--panel2:#262050;--line:#3a3168;--txt:#f4f0ff;--muted:#a399cf;
+ --accent:#7cf2c4;--accent-ink:#04281d;--gold:#ffc857;--red:#ff7a90;
+ --field1:#1d1750;--field2:#0c0a1d;--dot:rgba(167,139,250,.24);
+ --card:#1d1840;--card-h:#2a2358;--atom-base:#120e2b;--atom-txt:#fff;--shadow:rgba(3,0,20,.6);--glass:rgba(20,16,44,.92);
+ --metal:#f7b731;--nonmetal:#34d399;--halogen:#38bdf8;--noble:#a78bfa;--simple:#818cf8;--comp:#2dd4a0;--org:#fb923c;--alloy:#94a3b8;--cat:#fbbf24;
+}
+[data-theme=light]{
+ color-scheme:light;
+ --bg:#f2ecdf;--bg2:#faf5ea;--panel:#fffaf0;--panel2:#efe5d1;--line:#d8c9ad;--txt:#2b2540;--muted:#7a7090;
+ --accent:#0f9f8a;--accent-ink:#fff;--gold:#a8680b;--red:#d64561;
+ --field1:#fffdf7;--field2:#ece2cd;--dot:rgba(120,98,64,.26);
+ --card:#fffdf7;--card-h:#fff;--atom-base:#fffdf7;--atom-txt:#2b2540;--shadow:rgba(90,66,30,.32);--glass:rgba(255,251,242,.95);
+ --metal:#e39a0b;--nonmetal:#10a374;--halogen:#0891d1;--noble:#7c5cd6;--simple:#5b63d3;--comp:#0e9f77;--org:#e8650f;--alloy:#64748b;--cat:#d99a06;
+}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:clamp(220px,24vw,380px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"top top" "side stage"}
+/* ===== верхняя панель ===== */
+.top{grid-area:top;overflow:hidden;display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:nowrap;
+ padding:calc(9px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 9px calc(14px + env(safe-area-inset-left));
+ background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:900;white-space:nowrap;margin-right:8px;display:flex;align-items:center;gap:6px}
+.logo .lt{background:linear-gradient(90deg,var(--txt),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--muted);white-space:nowrap}
+.stat b{color:var(--gold)}
+.pts-stat{color:var(--txt);font-weight:800;border-color:color-mix(in srgb,var(--gold) 55%,var(--line));flex:none}
+.pts-stat b{font-size:15px}
+.sp{flex:1;min-width:0}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:7px 12px;font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center;justify-content:center;transition:.14s;white-space:nowrap}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn:active{transform:scale(.96)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default;transform:none;border-color:var(--line)}
+.btn.icon{padding:7px 10px}
+/* ===== палитра ===== */
+.side{grid-area:side;display:flex;flex-direction:column;min-height:0;background:var(--bg2);border-right:1px solid var(--line)}
+.grab{display:none}
+.search{margin:12px 12px 8px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 38px 10px 36px;color:var(--txt);font:inherit;outline:none;-webkit-user-select:text;user-select:text;transition:.14s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.search input::placeholder{color:var(--muted)}
+.search:before{content:"🔍";position:absolute;left:12px;top:9px;font-size:14px;opacity:.7}
+.search kbd{position:absolute;right:10px;top:9px;font:11px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--muted);transition:.14s}
+.tab:hover{color:var(--txt);border-color:var(--accent)}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
+.list{flex:1;overflow:auto;padding:0 12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;align-content:start}
+.sec{grid-column:1/-1;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin:10px 0 0;display:flex;align-items:center;gap:8px;font-weight:700}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.card{position:relative;background:color-mix(in srgb,var(--c,var(--muted)) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c,var(--muted)) 32%,var(--line));border-left:4px solid var(--c,var(--muted));border-radius:12px;padding:8px 4px 6px;text-align:center;cursor:pointer;transition:.14s;touch-action:manipulation}
+.card:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c,var(--muted)) 17%,var(--card-h));box-shadow:0 6px 14px var(--shadow)}.card:active{transform:scale(.94)}
+.card b{display:block;font-size:19px;line-height:1.15;font-weight:800}
+.card.long b{font-size:13px}
+.card span{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.card i{position:absolute;right:6px;top:3px;font-style:normal;font-size:9px;color:var(--muted);opacity:.8}
+.metal{--c:var(--metal)}.nonmetal{--c:var(--nonmetal)}.halogen{--c:var(--halogen)}.noble{--c:var(--noble)}
+.simple{--c:var(--simple)}.comp{--c:var(--comp)}.org{--c:var(--org)}.alloy{--c:var(--alloy)}.cat{--c:var(--cat)}
+.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:20px 10px;font-size:13px;border:1px dashed var(--line);border-radius:14px}
+.tip{padding:9px 14px 11px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);line-height:1.5}
+.tip b{color:var(--txt)}
+/* ===== поле ===== */
+.stage{grid-area:stage;position:relative;min-width:0;min-height:0}
+#field{position:absolute;inset:0;overflow:hidden;touch-action:none;
+ background:radial-gradient(ellipse 80% 70% at 50% 35%,var(--field1),transparent 75%),
+ radial-gradient(circle,var(--dot) 1.4px,transparent 1.8px) 0 0/30px 30px,var(--field2)}
+#ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);pointer-events:none;padding:24px;font-size:15px;line-height:1.6}
+#ph div{max-width:340px}#ph big{display:block;font-size:54px;margin-bottom:8px;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#trash{position:absolute;right:12px;top:12px;width:clamp(44px,7vmin,62px);height:clamp(44px,7vmin,62px);border-radius:16px;border:2px dashed color-mix(in srgb,var(--red) 55%,transparent);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,3.4vmin,28px);background:color-mix(in srgb,var(--red) 8%,transparent);pointer-events:none;transition:.15s;z-index:5}
+#trash.hot{background:color-mix(in srgb,var(--red) 35%,transparent);transform:scale(1.16);border-style:solid}
+/* ===== карточки на поле ===== */
+.atom{position:absolute;translate:-50% -50%;max-width:none;font-size:calc(14px*var(--s));display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:grab;touch-action:none;text-align:center;
+ color:var(--atom-txt);border:2px solid var(--c,var(--muted));
+ background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--muted)) 52%,var(--atom-base)),color-mix(in srgb,var(--c,var(--muted)) 20%,var(--atom-base)));
+ box-shadow:0 8px 18px var(--shadow),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.12);animation:pop .24s cubic-bezier(.3,1.5,.5,1)}
+.atom b{font-size:1.5em;line-height:1;font-weight:800;pointer-events:none;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.atom.long b{font-size:1.05em}
+.atom span{font-size:.68em;opacity:.9;margin-top:.25em;max-width:7em;line-height:1.1;pointer-events:none}
+.atom i{position:absolute;left:0;right:0;top:.55em;text-align:center;font-size:.62em;font-style:normal;opacity:.7;pointer-events:none}
+.atom.el{width:5.4em;height:5.4em;border-radius:50%}
+.atom.sub{min-width:6.8em;height:5.1em;border-radius:1.5em;padding:0 .85em}
+.atom.cat{width:5.1em;height:5.1em;border-radius:1.3em;border-style:dashed}
+.atom.cat b{font-size:1.85em}
+.atom.drag{cursor:grabbing;scale:1.12;box-shadow:0 16px 30px var(--shadow);animation:none;z-index:99999!important}
+.atom.sel{outline:2px dashed var(--accent);outline-offset:4px}
+.atom.target{outline:3px solid var(--gold);outline-offset:4px;box-shadow:0 0 26px var(--gold)}
+.atom.shake{animation:shake .38s}
+.atom.ghost{position:fixed;pointer-events:none;opacity:.92;scale:1.1;z-index:100000;animation:none}
+.atom.flash{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.burst{position:absolute;translate:-50% -50%;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:9998;border:3px solid var(--accent);animation:burst .7s ease-out forwards}
+.burst.b2{border-color:var(--gold);animation-delay:.08s}
+@keyframes burst{from{scale:1;opacity:.95}to{scale:16;opacity:0}}
+@keyframes pop{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+@keyframes shake{0%,100%{rotate:0deg}25%{rotate:-9deg}75%{rotate:9deg}}
+/* ===== результат ===== */
+#toast{pointer-events:none;position:absolute;left:50%;top:12px;translate:-50% 0;width:min(430px,calc(100% - 104px));max-height:40%;overflow:hidden;
+ background:color-mix(in srgb,var(--glass) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ border:1px solid color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line));border-radius:14px;padding:9px 34px 9px 13px;z-index:6;
+ box-shadow:0 8px 24px var(--shadow);animation:drop .45s cubic-bezier(.2,.9,.3,1);
+ transition:opacity .55s ease,translate .55s ease}
+#toast[hidden]{display:none}
+#toast.out{opacity:0;translate:-50% -10px}
+#toast.ok{--c:var(--accent)}#toast.bad{--c:var(--red)}#toast.hint{--c:var(--gold)}
+#toast .x{pointer-events:auto;position:absolute;right:5px;top:3px;background:none;border:0;font-size:18px;color:var(--muted);line-height:1;padding:2px 6px;border-radius:8px;opacity:.7}
+#toast .x:hover{color:var(--txt);background:var(--panel2);opacity:1}
+#toast .badge{font-size:11px;font-weight:800;color:var(--gold);margin-bottom:1px}
+#toast .f{font-size:clamp(16px,3.4vmin,21px);font-weight:900;color:var(--c,var(--accent));line-height:1.15;word-break:break-word}
+#toast.bad .f{font-size:clamp(14px,3vmin,16px)}#toast.hint .f{font-size:clamp(15px,3.2vmin,18px)}
+#toast .nm{font-weight:700;font-size:13px}
+#toast .eq{color:var(--muted);margin-top:2px;font-size:12px;word-break:break-word}
+@keyframes drop{from{opacity:0;translate:-50% -14px;scale:.97}to{opacity:1;translate:-50% 0;scale:1}}
+/* ===== окно ===== */
+#modal{position:fixed;inset:0;background:rgba(5,3,18,.66);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:200000;padding:14px;animation:fade .18s}
+#modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.win{width:min(680px,100%);max-height:86vh;max-height:86dvh;background:var(--bg2);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px var(--shadow);animation:win .22s cubic-bezier(.3,1.3,.5,1)}
+@keyframes win{from{scale:.94;opacity:0}}
+.win header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.win header h2{margin:0;font-size:18px;flex:1;min-width:90px}
+.win .body{overflow:auto;padding:12px 14px 18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{--c:var(--comp);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 14%,var(--panel));border-radius:99px;padding:4px 11px;font-size:13px}
+.chip.org{--c:var(--org)}
+.q{border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:8px;background:var(--panel);transition:.14s}
+.q:hover{border-color:var(--accent)}
+.q.done{border-color:color-mix(in srgb,var(--comp) 60%,var(--line));background:color-mix(in srgb,var(--comp) 12%,var(--panel))}
+.q .qh{display:flex;align-items:center;gap:8px;font-weight:800;flex-wrap:wrap}
+.q .qh .btn{padding:5px 11px;font-size:12px}
+.q summary{cursor:pointer;font-weight:800;list-style:none;display:flex;gap:8px;align-items:center}
+.q summary::-webkit-details-marker{display:none}
+.q p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.h3{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:16px 0 8px;font-weight:700}
+.h3:first-child{margin-top:0}
+.bar{height:8px;border-radius:8px;background:var(--panel2);overflow:hidden;margin:6px 0 14px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:8px;transition:width .4s}
+.note{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted)}
+/* ===== оболочка, экраны, нижняя панель ===== */
+.shell{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.views{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow:auto}
+.view[hidden]{display:none}
+#vGame{overflow:hidden}
+.nav{display:flex;justify-content:center;gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--line);z-index:10}
+.nav button{flex:1;max-width:230px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:14px;background:none;border:0;color:var(--muted);font-weight:700;font-size:12px;transition:.14s}
+.nav button .i{font-size:20px;line-height:1;transition:.14s}
+.nav button:hover{color:var(--txt);background:var(--panel)}
+.nav button.on{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.nav button.on .i{transform:translateY(-1px) scale(1.12)}
+.cost{background:rgba(0,0,0,.2);border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800}
+.page{max-width:760px;margin:0 auto;padding:22px 16px 30px;display:flex;flex-direction:column;gap:14px}
+.ptitle{margin:0;font-size:24px}
+.hero{text-align:center;padding:28px 18px 24px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),var(--panel)}
+.hero h1{margin:4px 0 6px;font-size:clamp(30px,7vw,46px);font-weight:900}.hero h1 span{color:var(--accent)}
+.hero p{max-width:520px;margin:0 auto 16px;color:var(--muted);line-height:1.55}
+.hbig{font-size:60px;animation:float 3.2s ease-in-out infinite}
+.hero .btn{display:inline-flex}
+.btn.big{font-size:17px;padding:12px 30px;border-radius:14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.scard b{display:block;font-size:26px;font-weight:900;color:var(--gold);line-height:1.15}
+.scard span{font-size:12px;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.box h3{margin:0 0 10px;font-size:15px}
+.muted{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 10px}
+.fact{margin:0;line-height:1.6}
+.how{margin:0;padding-left:20px;line-height:1.75;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lbl{min-width:84px;font-weight:700}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:140px;height:30px;cursor:pointer}
+output{min-width:44px;text-align:right;font-weight:800;color:var(--gold)}
+label.sw{cursor:pointer;margin:0}
+label.sw input{position:absolute;opacity:0;pointer-events:none}
+label.sw .knob{width:46px;height:26px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);position:relative;transition:.15s;flex:none}
+label.sw .knob:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:.15s}
+label.sw input:checked+.knob{background:var(--accent);border-color:var(--accent)}
+label.sw input:checked+.knob:after{left:23px;background:var(--accent-ink)}
+label.sw input:focus-visible+.knob{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;padding:10px 14px;background:none;border:0;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:800}
+.ta{width:100%;min-height:96px;margin:6px 0 10px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px;font:12px ui-monospace,Consolas,monospace;resize:vertical;outline:none;-webkit-user-select:text;user-select:text}
+.ta:focus{border-color:var(--accent)}
+.msg{font-size:13px;min-height:18px;font-weight:700}.msg.ok{color:var(--accent)}.msg.err{color:var(--red)}
+.btn.danger{border-color:color-mix(in srgb,var(--red) 60%,var(--line));color:var(--red)}
+.btn.danger:hover{background:color-mix(in srgb,var(--red) 16%,var(--panel2));border-color:var(--red)}
+label.btn{cursor:pointer}
+.pts{position:absolute;translate:-50% 0;pointer-events:none;z-index:9999;font-weight:900;font-size:clamp(16px,3.2vmin,22px);color:var(--gold);text-shadow:0 2px 8px var(--shadow);animation:pts 1.1s ease-out forwards}
+@keyframes pts{from{opacity:0;transform:translateY(0)}15%{opacity:1}to{opacity:0;transform:translateY(-60px)}}
+.q p .btn{margin-right:8px}
+/* ===== адаптация ===== */
+@media (max-width:1024px) and (orientation:portrait){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top" "stage" "side"}
+ .side{border-right:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .grab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:0;padding:8px;color:var(--muted);font-size:12px;font-weight:700}
+ .grab:before{content:"";width:38px;height:4px;border-radius:4px;background:var(--line)}
+ .app.collapsed .search,.app.collapsed .tabs,.app.collapsed .list,.app.collapsed .tip{display:none}
+ .search{margin:0 12px 8px}.search kbd{display:none}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .list{flex:none;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80px;grid-template-rows:repeat(2,62px);overflow-x:auto;overflow-y:hidden;padding:0 12px 10px}
+ .list .sec{display:none}
+ .list .empty{grid-row:1/-1;width:min(280px,80vw);align-self:center}
+ .card{touch-action:pan-x;padding:5px 3px 4px}.card b{font-size:17px}
+ .tip{display:none}
+}
+@media (min-height:900px) and (max-width:1024px) and (orientation:portrait){.list{grid-template-rows:repeat(3,62px)}}
+@media (max-width:1100px){.btn .t{display:none}.btn{padding:7px 11px}}
+@media (max-width:700px){
+ #bTheme{display:none}
+ .top{gap:6px;padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+ .logo{font-size:17px;margin-right:2px}.stat{font-size:12px;padding:3px 9px}.stat.hide-m{display:none}
+ .btn{padding:7px 9px}
+}
+@media (max-width:420px){.btn.hide-s{display:none}}
+@media (max-width:480px){.logo .lt{display:none}.btn{padding:7px 9px}.cost{display:none}.nav button span:last-child{font-size:11px}}
+@media (max-width:360px){.btn{padding:7px 7px}.top{gap:4px}.hide-xs{display:none}}
+@media (orientation:landscape) and (max-height:560px){
+ .nav{padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom))}.nav button{flex-direction:row;justify-content:center;gap:8px;padding:4px 8px}.nav button .i{font-size:16px}
+ .page{padding:14px 12px 20px}
+ .app{grid-template-columns:clamp(190px,30vw,270px) minmax(0,1fr)}
+ .top{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}.btn{padding:5px 9px}.logo{font-size:17px}
+ .search{margin:6px 8px 4px}.search input{padding:6px 10px 6px 30px}.search:before{top:5px}.search kbd{display:none}
+ .tabs{padding:0 8px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.list{padding:0 8px 8px;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+ .card b{font-size:16px}.tip{display:none}
+ #toast{padding:6px 30px 6px 11px}
+ .win{max-height:94dvh}
+}
+@media (min-width:1600px){.list{grid-template-columns:repeat(auto-fill,minmax(94px,1fr))}.card b{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell"><main class="views">
+<section class="view" id="vHome" hidden>
+ <div class="page">
+  <div class="hero">
+   <div class="hbig">⚗️</div>
+   <h1>Хим<span>Лаб</span></h1>
+   <p>Соединяй элементы, открывай вещества, получай кислоты, щёлочи и даже спирт. За каждое открытие — очки, на которые можно купить подсказки.</p>
+   <button class="btn main big" id="hPlay">▶ Играть</button>
+  </div>
+  <div class="sgrid" id="hStats"></div>
+  <div class="box"><h3>🎯 Прогресс целей</h3><div class="bar"><div id="hBar" style="width:0"></div></div><div class="muted" id="hBarT"></div></div>
+  <div class="box"><h3>🧪 Последние открытия</h3><div class="chips" id="hRecent"></div></div>
+  <div class="box"><h3>💡 Факт дня</h3><p class="fact" id="hFact"></p></div>
+  <div class="box"><h3>Как играть</h3>
+   <ol class="how"><li>Нажми на элемент в палитре — он появится на поле.</li><li>Перетащи одну карточку на другую — если реакция есть, получишь вещество и очки.</li><li>Копи очки ⭐ и покупай подсказки: что с чем соединить или путь к цели.</li></ol></div>
+ </div>
+</section>
+<section class="view" id="vGame" hidden><div class="app">
+ <header class="top">
+  <div class="logo">⚗️<span class="lt">ХимЛаб</span></div>
+  <div class="stat hide-xs">Открыто: <b id="opened">0</b></div>
+  <div class="stat pts-stat" title="Очки">⭐ <b id="score">0</b></div>
+  <div class="stat hide-m">Цели: <b id="goals">0</b></div>
+  <div class="sp"></div>
+  <button class="btn main" id="bHint" title="Подсказка (20 очков)">💡<span class="t">Подсказка</span><span class="cost">20⭐</span></button>
+  <button class="btn" id="bUndo" title="Отменить реакцию (Ctrl+Z)" disabled>↩<span class="t">Отменить</span></button>
+  <button class="btn" id="bJournal" title="Журнал и цели">📖<span class="t">Журнал и цели</span></button>
+  <button class="btn hide-s" id="bArrange" title="Упорядочить карточки">⊞<span class="t">Упорядочить</span></button>
+  <button class="btn" id="bClear" title="Очистить поле">🧹<span class="t">Очистить</span></button>
+  <button class="btn icon" id="bTheme" title="Сменить тему">🌙</button>
+ </header>
+ <aside class="side">
+  <button class="grab" id="grab"><span id="grabT">Палитра ▾</span></button>
+  <div class="search"><input id="q" placeholder="Поиск: название или формула" autocomplete="off"><kbd>/</kbd></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="list" id="list"></div>
+  <div class="tip"><b>Нажми</b> на карточку или <b>перетащи</b> её на поле. Брось карточку на другую — пойдёт реакция. <b>Двойной клик</b> — копия, <b>правый клик</b> или корзина — удалить.</div>
+ </aside>
+ <section class="stage">
+  <div id="field">
+   <div id="ph"><div><big>🧪</big>Поле пустое.<br>Выбери элемент слева — и начни собирать молекулы.</div></div>
+   <div id="trash">🗑️</div>
+  </div>
+  <div id="toast" hidden><button class="x" id="tx" aria-label="Закрыть">×</button><div class="badge" id="tb"></div><div class="f" id="tf"></div><div class="nm" id="tn"></div><div class="eq" id="te"></div></div>
+ </section>
+</div></section>
+<section class="view" id="vSettings" hidden>
+ <div class="page">
+  <h2 class="ptitle">⚙️ Настройки</h2>
+  <div class="box"><h3>🔊 Звук</h3>
+   <label class="row sw"><input type="checkbox" id="sOn" checked><span class="knob"></span><span>Звуковые эффекты</span></label>
+   <div class="row" style="margin-top:12px"><span class="lbl">Громкость</span><input type="range" id="sVol" min="0" max="100" step="1" value="60"><output id="sVolV">60%</output></div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="sTest">▶ Проверить звук</button></div>
+  </div>
+  <div class="box"><h3>🎨 Внешний вид</h3>
+   <div class="seg"><button id="thDark">🌙 Тёмная</button><button id="thLight">☀️ Светлая</button></div>
+  </div>
+  <div class="box"><h3>💾 Прогресс</h3>
+   <p class="muted">Сохранение — это небольшой код с твоими открытиями, очками, купленными подсказками и настройками. Его можно перенести на другое устройство.</p>
+   <div class="row"><button class="btn main" id="eExport">⬇ Экспорт в файл</button><button class="btn" id="eCopy">📋 Скопировать код</button><label class="btn" for="eFile">📂 Импорт из файла</label><input type="file" id="eFile" accept=".json,.txt,application/json" hidden></div>
+   <textarea class="ta" id="eText" spellcheck="false" placeholder="Сюда можно вставить код сохранения для импорта…"></textarea>
+   <div class="row"><button class="btn" id="eApply">⬆ Импортировать код</button></div>
+   <div class="msg" id="ioMsg"></div>
+  </div>
+  <div class="box"><h3>💰 Цены</h3><p class="muted" id="sPrices"></p></div>
+  <div class="box"><h3>⚠️ Опасная зона</h3><button class="btn danger" id="sReset">Сбросить весь прогресс</button></div>
+ </div>
+</section>
+</main>
+<nav class="nav" id="nav">
+ <button data-v="home" class="on"><span class="i">🏠</span><span>Главный экран</span></button>
+ <button data-v="game"><span class="i">🧪</span><span>Игра</span></button>
+ <button data-v="settings"><span class="i">⚙️</span><span>Настройки</span></button>
+</nav>
+</div>
+<div id="modal" hidden>
+ <div class="win">
+  <header><h2>📖 Журнал</h2><button class="btn" id="mj">Открытия</button><button class="btn" id="mq">🎯 Цели</button><button class="btn icon" id="mx" aria-label="Закрыть">✕</button></header>
+  <div class="body" id="mbody"></div>
+ </div>
+</div>
+<script>
+const ROM=['','I','II','III','IV','V','VI','VII'];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const EL={},catalog={},SIMPLE_BASE={};
+// sym, Z, name, genitive, EN, +val, -val, kind(m/n/g), diatomic, roman
+[
+['H',1,'Водород','водорода',2.20,1,1,'n',1],['He',2,'Гелий','гелия',0,0,0,'g'],['Li',3,'Литий','лития',.98,1,0,'m'],
+['Be',4,'Бериллий','бериллия',1.57,2,0,'m'],['B',5,'Бор','бора',2.04,3,3,'n'],['C',6,'Углерод','углерода',2.55,4,4,'n'],
+['N',7,'Азот','азота',3.04,5,3,'n',1],['O',8,'Кислород','кислорода',3.44,2,2,'n',1],['F',9,'Фтор','фтора',3.98,0,1,'n',1],
+['Ne',10,'Неон','неона',0,0,0,'g'],['Na',11,'Натрий','натрия',.93,1,0,'m'],['Mg',12,'Магний','магния',1.31,2,0,'m'],
+['Al',13,'Алюминий','алюминия',1.61,3,0,'m'],['Si',14,'Кремний','кремния',1.90,4,4,'n'],['P',15,'Фосфор','фосфора',2.19,5,3,'n'],
+['S',16,'Сера','серы',2.58,4,2,'n'],['Cl',17,'Хлор','хлора',3.16,1,1,'n',1],['Ar',18,'Аргон','аргона',0,0,0,'g'],
+['K',19,'Калий','калия',.82,1,0,'m'],['Ca',20,'Кальций','кальция',1.00,2,0,'m'],['Ti',22,'Титан','титана',1.54,4,0,'m',0,1],
+['Cr',24,'Хром','хрома',1.66,3,0,'m',0,1],['Mn',25,'Марганец','марганца',1.55,2,0,'m',0,1],['Fe',26,'Железо','железа',1.83,3,0,'m',0,1],
+['Co',27,'Кобальт','кобальта',1.88,2,0,'m',0,1],['Ni',28,'Никель','никеля',1.91,2,0,'m'],['Cu',29,'Медь','меди',1.90,2,0,'m',0,1],
+['Zn',30,'Цинк','цинка',1.65,2,0,'m'],['As',33,'Мышьяк','мышьяка',2.18,5,3,'n'],['Se',34,'Селен','селена',2.55,4,2,'n'],
+['Br',35,'Бром','брома',2.96,1,1,'n',1],['Kr',36,'Криптон','криптона',0,0,0,'g'],['Sr',38,'Стронций','стронция',.95,2,0,'m'],
+['Ag',47,'Серебро','серебра',1.93,1,0,'m'],['Sn',50,'Олово','олова',1.96,4,0,'m',0,1],['I',53,'Иод','иода',2.66,1,1,'n',1],
+['Xe',54,'Ксенон','ксенона',0,0,0,'g'],['Ba',56,'Барий','бария',.89,2,0,'m'],['W',74,'Вольфрам','вольфрама',2.36,6,0,'m',0,1],
+['Pt',78,'Платина','платины',2.28,4,0,'m',0,1],['Au',79,'Золото','золота',2.54,3,0,'m',0,1],['Hg',80,'Ртуть','ртути',2.00,2,0,'m',0,1],
+['Pb',82,'Свинец','свинца',2.33,2,0,'m',0,1]
+].forEach(([s,z,n,g,en,pos,neg,k,d,rom])=>{
+ const grp=k==='g'?'noble':['F','Cl','Br','I'].includes(s)?'halogen':k==='n'?'nonmetal':'metal';
+ EL[s]={s,z,n,g,en,pos,neg,k,d:!!d,roman:k==='n'||!!rom};
+ catalog[s]={name:n,atomic:z,kind:'el',grp};
+ if(d){catalog[s+'2']={name:n,kind:'simple'};SIMPLE_BASE[s+'2']=s;}
+});
+const ORG=new Set();
+const reg=(id,name,kind='comp',org=false)=>{if(!catalog[id])catalog[id]={name,kind};if(org)ORG.add(id);};
+// условия (катализаторы)
+catalog.Heat={name:'Нагрев',kind:'cat',sym:'🔥'};catalog.Light={name:'Свет',kind:'cat',sym:'☀️'};
+catalog.Current={name:'Эл. ток',kind:'cat',sym:'⚡'};catalog.Yeast={name:'Дрожжи',kind:'cat',sym:'🧫'};
+[['H2O','Вода'],['HF','Фтороводород'],['HCl','Хлороводород'],['HBr','Бромоводород'],['HI','Иодоводород'],['H2S','Сероводород'],
+ ['NH3','Аммиак'],['PH3','Фосфин'],['SiH4','Силан'],['BH3','Боран'],['CO2','Углекислый газ'],['CO','Угарный газ'],
+ ['FeS','Сульфид железа(II)'],['Fe3C','Цементит'],['SO3','Оксид серы(VI)'],['H2O2','Пероксид водорода'],
+ ['NH4Cl','Хлорид аммония'],['NH4OH','Нашатырный спирт'],['MgO','Оксид магния'],['Al2O3','Оксид алюминия'],['CaO','Оксид кальция'],
+ ['FeCl2','Хлорид железа(II)'],['ZnCl2','Хлорид цинка'],['ZnS','Сульфид цинка'],['CaC2','Карбид кальция'],
+ ['NH4NO3','Аммиачная селитра'],['(NH4)2SO4','Сульфат аммония'],
+ ['HNO3','Азотная кислота'],['H2SO4','Серная кислота'],['H2CO3','Угольная кислота'],['H3PO4','Фосфорная кислота'],['H2SO3','Сернистая кислота'],
+ ['LiOH','Гидроксид лития'],['NaOH','Гидроксид натрия'],['KOH','Гидроксид калия'],['Ca(OH)2','Гидроксид кальция'],['Ba(OH)2','Гидроксид бария'],['Sr(OH)2','Гидроксид стронция']
+].forEach(([i,n])=>reg(i,n));
+[['CH4','Метан'],['C2H6','Этан'],['C2H4','Этилен'],['C2H2','Ацетилен'],['C3H8','Пропан'],['C6H6','Бензол'],
+ ['CH3OH','Метанол (спирт)'],['C2H5OH','Этанол (спирт)'],['C3H7OH','Пропанол (спирт)'],['C6H5OH','Фенол'],
+ ['CH3Cl','Хлорметан'],['C2H5Cl','Хлорэтан'],['C3H7Cl','Хлорпропан'],['C6H5Cl','Хлорбензол'],
+ ['CH3COOH','Уксусная кислота'],['CH3COONa','Ацетат натрия'],['CH3COOC2H5','Этилацетат'],['C2H5ONa','Этилат натрия'],
+ ['CH2O','Формальдегид'],['HCOOH','Муравьиная кислота'],['C2H5OC2H5','Диэтиловый эфир'],['CH3OCH3','Диметиловый эфир'],
+ ['C6H12O6','Глюкоза'],['CO(NH2)2','Мочевина']
+].forEach(([i,n])=>reg(i,n,'comp',true));
+
+const bases={LiOH:{m:'Li',v:1},NaOH:{m:'Na',v:1},KOH:{m:'K',v:1},'Ca(OH)2':{m:'Ca',v:2},'Ba(OH)2':{m:'Ba',v:2},'Sr(OH)2':{m:'Sr',v:2}};
+const baseId=m=>Object.keys(bases).find(k=>bases[k].m===m);
+const ACT_W=['Li','Na','K','Ca','Ba','Sr'];
+const ACT_ACID=['Li','Na','K','Ca','Ba','Sr','Mg','Al','Zn','Fe','Ni','Mn','Sn','Pb','Cr','Co','Be','Ti'];
+const RED=['Fe','Cu','Zn','Ni','Pb','Sn','Mn','Co'];
+const ORDER=['K','Ba','Sr','Ca','Na','Mg','Al','Zn','Fe','Ni','Sn','Pb','Cu','Hg','Ag','Au'];
+const acids={
+ HCl:{g:'Cl',v:1,n:'Хлорид'},HF:{g:'F',v:1,n:'Фторид'},HBr:{g:'Br',v:1,n:'Бромид'},HI:{g:'I',v:1,n:'Иодид'},H2S:{g:'S',v:2,n:'Сульфид'},
+ HNO3:{g:'NO3',v:1,n:'Нитрат',poly:1},H2SO4:{g:'SO4',v:2,n:'Сульфат',poly:1},H2CO3:{g:'CO3',v:2,n:'Карбонат',poly:1},
+ H3PO4:{g:'PO4',v:3,n:'Фосфат',poly:1},H2SO3:{g:'SO3',v:2,n:'Сульфит',poly:1}
+};
+const STRONG=['HCl','HBr','HI','HF','HNO3','H2SO4','H3PO4'];
+const METAL_ACID=['HCl','HBr','HI','HF','H2SO4','H3PO4'];
+const acidOx={CO2:'H2CO3',SO2:'H2SO3',SO3:'H2SO4',N2O5:'HNO3',P2O5:'H3PO4'};
+const oxMeta={CaO:{m:'Ca',v:2},MgO:{m:'Mg',v:2},Al2O3:{m:'Al',v:3}},saltMeta={},hydMeta={};
+const ANION={O:'Оксид',F:'Фторид',Cl:'Хлорид',Br:'Бромид',I:'Иодид',S:'Сульфид',N:'Нитрид',P:'Фосфид',C:'Карбид',Si:'Силицид',B:'Борид',H:'Гидрид',As:'Арсенид',Se:'Селенид'};
+
+const pretty=id=>id.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const lab=id=>catalog[id].sym||pretty(id);
+const key=(a,b)=>[a,b].sort().join('|');
+const elSym=id=>{const k=catalog[id].kind;return k==='el'?id:k==='simple'?SIMPLE_BASE[id]:null;};
+const norm=id=>elSym(id)||id;
+const std=id=>{const s=elSym(id);return s?(EL[s].d?s+'2':s):id;};
+
+function parse(f){
+ const st=[{}];let i=0;
+ while(i<f.length){
+  const c=f[i],top=()=>st[st.length-1];
+  if(c==='('){st.push({});i++;}
+  else if(c===')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop();for(const k in t)top()[k]=(top()[k]||0)+t[k]*n;}
+  else{const m=f.slice(i).match(/^([A-Z][a-z]?)(\d*)/);top()[m[1]]=(top()[m[1]]||0)+(+m[2]||1);i+=m[0].length;}
+ }
+ return st[0];
+}
+function balance(re,pr){
+ const sp=[...re,...pr],comps=sp.map(parse),els=[...new Set(comps.flatMap(c=>Object.keys(c)))],n=sp.length;
+ const M=els.map(e=>sp.map((_,j)=>(comps[j][e]||0)*(j<re.length?1:-1)));
+ let r=0;const piv=[];
+ for(let c=0;c<n&&r<M.length;c++){
+  let p=r;for(let i=r+1;i<M.length;i++)if(Math.abs(M[i][c])>Math.abs(M[p][c]))p=i;
+  if(Math.abs(M[p][c])<1e-9)continue;
+  [M[r],M[p]]=[M[p],M[r]];const d=M[r][c];M[r]=M[r].map(v=>v/d);
+  for(let i=0;i<M.length;i++)if(i!==r){const f=M[i][c];if(f)M[i]=M[i].map((v,k)=>v-f*M[r][k]);}
+  piv.push(c);r++;
+ }
+ const free=[...Array(n).keys()].filter(c=>!piv.includes(c));
+ if(free.length!==1)return null;
+ const f=free[0],x=Array(n).fill(0);x[f]=1;piv.forEach((c,i)=>x[c]=-M[i][f]);
+ for(let m=1;m<=60;m++){const y=x.map(v=>v*m);if(y.every(v=>v>.001&&Math.abs(v-Math.round(v))<1e-6))return y.map(Math.round);}
+ return null;
+}
+const fmt=(ids,co)=>ids.map((id,i)=>(co[i]>1?co[i]:'')+pretty(id)).join(' + ');
+
+function finish(outs,react){
+ outs.forEach(id=>reg(id,id));
+ const cats=react.filter(id=>catalog[id].kind==='cat');
+ const re=[...new Set(react.filter(id=>catalog[id].kind!=='cat').map(std))];
+ const co=balance(re,outs);
+ const arrow=cats.length?` —${cats.map(c=>catalog[c].sym).join('')}→ `:' → ';
+ const eq=co?fmt(re,co.slice(0,re.length))+arrow+fmt(outs,co.slice(re.length)):re.map(pretty).join(' + ')+arrow+outs.map(pretty).join(' + ');
+ return{out:outs,eq,keep:cats};
+}
+const none=msg=>({none:msg});
+
+const manual=new Map();
+const M=(a,b,outs)=>manual.set(key(SIMPLE_BASE[a]||a,SIMPLE_BASE[b]||b),outs);
+// неорганика
+M('H','O',['H2O']);M('H','F',['HF']);M('H','Cl',['HCl']);M('H','Br',['HBr']);M('H','I',['HI']);M('H','S',['H2S']);
+M('H','N',['NH3']);M('H','P',['PH3']);M('H','C',['CH4']);M('H','Si',['SiH4']);M('H','B',['BH3']);
+M('Fe','S',['FeS']);M('C','O',['CO2']);M('Fe','C',['Fe3C']);M('Ca','C',['CaC2']);
+M('SO2','O',['SO3']);M('H2O','O',['H2O2']);M('H2O2','H2O2',['H2O','O2']);
+M('NH3','HCl',['NH4Cl']);M('NH3','HNO3',['NH4NO3']);M('NH3','H2SO4',['(NH4)2SO4']);M('NH3','H2O',['NH4OH']);M('NH3','CO2',['CO(NH2)2','H2O']);
+M('CO2','C',['CO']);M('CO','O',['CO2']);M('C','H2O',['CO','H2']);
+M('H2S','O',['SO2','H2O']);M('NH3','O',['N2','H2O']);M('FeS','HCl',['FeCl2','H2S']);M('ZnS','HCl',['ZnCl2','H2S']);
+M('Mg','CO2',['MgO','C']);M('Al','Fe2O3',['Al2O3','Fe']);
+M('CaC2','H2O',['C2H2','Ca(OH)2']);
+// условия
+M('CaCO3','Heat',['CaO','CO2']);M('NH4Cl','Heat',['NH3','HCl']);M('H2O2','Heat',['H2O','O2']);
+M('H2O','Current',['H2','O2']);M('NaCl','Current',['Na','Cl2']);M('H2CO3','Light',['C6H12O6','O2']);
+// органика
+M('CH4','O',['CO2','H2O']);M('CH4','Cl',['CH3Cl','HCl']);M('CH4','CH4',['C2H6','H2']);M('CH4','C2H6',['C3H8','H2']);
+M('C2H6','Cl',['C2H5Cl','HCl']);M('C3H8','Cl',['C3H7Cl','HCl']);
+M('CH3Cl','NaOH',['CH3OH','NaCl']);M('C2H5Cl','NaOH',['C2H5OH','NaCl']);M('C3H7Cl','NaOH',['C3H7OH','NaCl']);
+M('C2H2','H2',['C2H4']);M('C2H4','H2',['C2H6']);M('C2H4','H2O',['C2H5OH']);M('CO','H2',['CH3OH']);
+M('C2H2','C2H2',['C6H6']);M('C6H6','Cl',['C6H5Cl','HCl']);M('C6H5Cl','NaOH',['C6H5OH','NaCl']);
+M('CH3OH','O',['CH2O','H2O']);M('CH2O','O',['HCOOH']);M('C2H5OH','O',['CH3COOH','H2O']);
+M('CH3OH','HCl',['CH3Cl','H2O']);M('C2H5OH','HCl',['C2H5Cl','H2O']);
+M('C2H5OH','Na',['C2H5ONa','H2']);M('CH3COOH','NaOH',['CH3COONa','H2O']);
+M('C2H5OH','CH3COOH',['CH3COOC2H5','H2O']);
+M('C2H5OH','C2H5OH',['C2H5OC2H5','H2O']);M('CH3OH','CH3OH',['CH3OCH3','H2O']);
+M('C6H12O6','Yeast',['C2H5OH','CO2']);
+
+const ALLOY={CuZn:'Латунь',CuSn:'Бронза',AgAu:'Электрум',SnPb:'Припой',MgAl:'Магналий',NaK:'Сплав натрий—калий',FeNi:'Инвар',AuPt:'Белое золото',CrNi:'Нихром',FeCr:'Нержавеющая сталь'};
+function alloy(a,b){
+ const [p,q]=EL[a].z<EL[b].z?[a,b]:[b,a],id=p+q;
+ const nm=ALLOY[id]||(p==='Hg'||q==='Hg'?'Амальгама '+EL[p==='Hg'?q:p].g:`Сплав ${p}—${q}`);
+ reg(id,nm,'alloy');
+ return{out:[id],eq:`${p} + ${q} → ${id} (сплав)`,keep:[]};
+}
+function oxide(m,v){const M_=EL[m],g=gcd(v,2),id=m+(2/g>1?2/g:'')+'O'+(v/g>1?v/g:'');reg(id,`Оксид ${M_.g}${M_.roman?'('+ROM[v]+')':''}`);oxMeta[id]={m,v};return id;}
+function hydroxide(m,v){const M_=EL[m],id=m+(v>1?'(OH)'+v:'OH');reg(id,`Гидроксид ${M_.g}${M_.roman?'('+ROM[v]+')':''}`);hydMeta[id]={m,v};return id;}
+function binary(sa,sb){
+ const A=EL[sa],B=EL[sb];
+ if(A.k==='m'&&B.k==='m')return alloy(sa,sb);
+ let cat=A,an=B;
+ if(A.k==='m')cat=A,an=B;else if(B.k==='m')cat=B,an=A;else if(A.en>B.en){cat=B;an=A;}
+ const hal=['F','Cl','Br','I'].includes(an.s);
+ let pv=cat.pos;
+ if(hal&&cat.k==='n'){if(['N','P','As'].includes(cat.s))pv=3;if(cat.s==='S')pv=an.s==='F'?6:2;}
+ const nv=an.neg;
+ if(!pv||!nv)return none(`${cat.n} и ${an.n.toLowerCase()} не образуют соединения.`);
+ const g=gcd(pv,nv),nc=nv/g,na=pv/g;
+ const id=cat.s+(nc>1?nc:'')+an.s+(na>1?na:'');
+ reg(id,`${ANION[an.s]} ${cat.g}${cat.roman?'('+ROM[pv]+')':''}`);
+ if(an.s==='O'&&cat.k==='m')oxMeta[id]={m:cat.s,v:pv};
+ if(cat.k==='m'&&(hal||an.s==='S'))saltMeta[id]={m:cat.s,v:pv,an:an.s,acid:an.s==='S'?'H2S':'H'+an.s};
+ return finish([id],[sa,sb]);
+}
+function salt(m,v,acid){
+ const ac=acids[acid],M_=EL[m],g=gcd(v,ac.v),nm=ac.v/g,na=v/g;
+ const grp=ac.poly&&na>1?`(${ac.g})`:ac.g;
+ const id=m+(nm>1?nm:'')+grp+(na>1?na:'');
+ reg(id,`${ac.n} ${M_.g}${M_.roman?'('+ROM[v]+')':''}`);
+ saltMeta[id]={m,v,an:ac.g,acid};
+ return id;
+}
+function trySub(x,y){
+ const sx=elSym(x),ny=norm(y);
+ if(sx&&ACT_W.includes(sx)&&y==='H2O')return[baseId(sx),'H2'];
+ if(oxMeta[x]&&ACT_W.includes(oxMeta[x].m)&&y==='H2O')return[baseId(oxMeta[x].m)];
+ if(acidOx[x]&&y==='H2O')return[acidOx[x]];
+ if(bases[x]&&acids[y])return[salt(bases[x].m,bases[x].v,y),'H2O'];
+ if(oxMeta[x]&&acids[y])return[salt(oxMeta[x].m,oxMeta[x].v,y),'H2O'];
+ if(hydMeta[x]&&acids[y])return[salt(hydMeta[x].m,hydMeta[x].v,y),'H2O'];
+ if(hydMeta[x]&&y==='Heat')return[oxide(hydMeta[x].m,hydMeta[x].v),'H2O'];
+ if(bases[x]&&acidOx[y])return[salt(bases[x].m,bases[x].v,acidOx[y]),'H2O'];
+ if(oxMeta[x]&&acidOx[y])return[salt(oxMeta[x].m,oxMeta[x].v,acidOx[y])];
+ if(sx&&ACT_ACID.includes(sx)&&METAL_ACID.includes(y)){const v=['Fe','Sn','Mn','Pb','Co'].includes(sx)?2:EL[sx].pos;return[salt(sx,v,y),'H2'];}
+ if(saltMeta[x]&&saltMeta[x].an==='CO3'&&STRONG.includes(y))return[salt(saltMeta[x].m,saltMeta[x].v,y),'H2O','CO2'];
+ if(saltMeta[x]&&bases[y]&&!ACT_W.includes(saltMeta[x].m)&&['Na','K','Li'].includes(bases[y].m)){
+  const s=saltMeta[x];return[hydroxide(s.m,s.v),salt(bases[y].m,bases[y].v,s.acid)];
+ }
+ if(sx&&saltMeta[y]&&!ACT_W.includes(sx)&&ORDER.includes(sx)){
+  const s=saltMeta[y];
+  if(ORDER.includes(s.m)&&ORDER.indexOf(sx)<ORDER.indexOf(s.m)){
+   const v=['Fe','Sn','Pb','Ni'].includes(sx)?2:EL[sx].pos;
+   return[salt(sx,v,s.acid),s.m];
+  }
+ }
+ if(oxMeta[x]&&RED.includes(oxMeta[x].m)){
+  if(ny==='C')return[oxMeta[x].m,'CO2'];
+  if(ny==='H')return[oxMeta[x].m,'H2O'];
+ }
+ return null;
+}
+function resolve(a,b){
+ const ka=catalog[a].kind,kb=catalog[b].kind,la=ka==='el'||ka==='simple',lb=kb==='el'||kb==='simple';
+ if(ka==='cat'&&kb==='cat')return none('Два условия между собой не реагируют.');
+ if(a===b){
+  if(ka==='el'){
+   if(EL[a].k==='g')return none(`${EL[a].n} — благородный газ, он не вступает в реакции.`);
+   if(EL[a].d){const id=a+'2';return{out:[id],eq:`2${a} → ${pretty(id)}`,keep:[]};}
+   return none('Одинаковые атомы здесь не соединяются.');
+  }
+  const m=manual.get(key(a,a));
+  if(m)return finish(m,[a,a]);
+  return none('Одинаковые вещества не реагируют друг с другом.');
+ }
+ const na=norm(a),nb=norm(b);
+ if(la&&EL[na].k==='g')return none(`${EL[na].n} — благородный газ, он не вступает в реакции.`);
+ if(lb&&EL[nb].k==='g')return none(`${EL[nb].n} — благородный газ, он не вступает в реакции.`);
+ const m=manual.get(key(na,nb));
+ if(m)return finish(m,[a,b]);
+ if(la&&lb){
+  if(na===nb)return none('Это формы одного элемента — реакции нет.');
+  return binary(na,nb);
+ }
+ for(const [x,y] of [[a,b],[b,a]]){
+  const o=trySub(x,y);
+  if(o)return finish(o,[a,b]);
+ }
+ if(ka==='cat'||kb==='cat')return none('Это условие здесь ничего не меняет.');
+ return null;
+}
+//#UI
+const $=id=>document.getElementById(id);
+const field=$('field');
+let S=1;
+let discovered=new Set(),z=1,tab='all',query='',history=[],recent=[],last=null,selected=null;
+let bank=0,earned=0,reactions=0,paths=new Set(),view='home',lastBought='';
+const HINT_COST=20,PATH_COST=40;
+const hset=new Set();
+
+/* ---------- звук ---------- */
+const SFX=(()=>{
+ let ctx=null,master=null,noiseBuf=null;
+ const st={vol:.6,muted:false};
+ function init(){
+  if(st.muted||st.vol<=0)return false;
+  if(!ctx){
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+   try{ctx=new AC();master=ctx.createGain();master.connect(ctx.destination);}catch(e){ctx=null;return false;}
+  }
+  if(ctx.state==='suspended')try{ctx.resume();}catch(e){}
+  apply();return true;
+ }
+ function apply(){if(master)master.gain.value=st.muted?0:Math.pow(st.vol,1.5);}
+ function tone(f,d,type,t0,g,f2){
+  const t=ctx.currentTime+(t0||0),o=ctx.createOscillator(),v=ctx.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g||.2,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(v);v.connect(master);o.start(t);o.stop(t+d+.03);
+ }
+ function noise(d,g,f0,f1){
+  if(!noiseBuf){noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}
+  const t=ctx.currentTime,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),v=ctx.createGain();
+  s.buffer=noiseBuf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
+  v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f);f.connect(v);v.connect(master);s.start(t);s.stop(t+d+.02);
+ }
+ const sounds={
+  tap:()=>tone(540,.06,'sine',0,.16),
+  pick:()=>tone(720,.04,'triangle',0,.1),
+  pop:()=>tone(330,.11,'sine',0,.26,760),
+  ok:()=>{[523,659,784].forEach((f,i)=>tone(f,.16,'triangle',i*.07,.2));},
+  new:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',i*.08,.22));tone(1568,.35,'sine',.34,.12);tone(2093,.3,'sine',.42,.07);},
+  bad:()=>tone(190,.24,'sawtooth',0,.13,105),
+  del:()=>noise(.2,.22,2800,260),
+  coin:()=>{tone(988,.08,'square',0,.09);tone(1319,.2,'square',.08,.09);},
+  undo:()=>{tone(620,.09,'triangle',0,.18,420);tone(420,.12,'triangle',.08,.18,300);},
+  hint:()=>{tone(880,.14,'sine',0,.2);tone(1175,.22,'sine',.11,.2);}
+ };
+ return{
+  play(n){try{if(init()&&sounds[n])sounds[n]();}catch(e){}},
+  setVol(v){st.vol=Math.min(1,Math.max(0,v));apply();},
+  setMuted(m){st.muted=!!m;apply();},
+  get vol(){return st.vol;},get muted(){return st.muted;}
+ };
+})();
+const sfx=n=>SFX.play(n);
+
+/* ---------- сохранение ---------- */
+const KEY='himlab4';
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function stateObj(){return{v:4,h:history,bal:bank,earned,reactions,paths:[...paths],vol:Math.round(SFX.vol*100)/100,muted:SFX.muted,theme:document.documentElement.dataset.theme||'dark'};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(stateObj()));}catch(e){}}
+function applyState(o){
+ discovered.clear();history=[];hset.clear();
+ (Array.isArray(o.h)?o.h.slice(0,5000):[]).forEach(k=>{
+  if(typeof k!=='string')return;
+  const [a,b]=k.split('>');
+  if(!a||!b||!has(catalog,a)||!has(catalog,b))return;
+  let r;try{r=resolve(a,b);}catch(e){return;}
+  if(!r||r.none)return;
+  r.out.forEach(id=>discovered.add(id));
+  hset.add(k);history.push(k);
+ });
+ const num=(x,d)=>Number.isFinite(+x)&&+x>=0?Math.floor(+x):d;
+ const base=discovered.size*10;
+ bank=o.migrate||o.bal==null?base:num(o.bal,base);
+ earned=o.migrate||o.earned==null?base:Math.max(num(o.earned,base),bank);
+ reactions=num(o.reactions,history.length);
+ paths=new Set(Array.isArray(o.paths)?o.paths.filter(p=>typeof p==='string').slice(0,100):[]);
+ if(typeof o.vol==='number')SFX.setVol(o.vol);
+ if(typeof o.muted==='boolean')SFX.setMuted(o.muted);
+ if(o.theme==='light'||o.theme==='dark')setTheme(o.theme);
+}
+function loadSaved(){
+ let o=null;
+ try{const s=localStorage.getItem(KEY);if(s)o=JSON.parse(s);}catch(e){}
+ if(!o){try{const h=JSON.parse(localStorage.getItem('himlab3')||'null');if(Array.isArray(h))o={h,migrate:true};}catch(e){}}
+ if(o&&typeof o==='object')applyState(o);
+}
+
+function updateStats(){
+ $('opened').textContent=discovered.size;$('score').textContent=bank;
+ $('goals').textContent=QUESTS.filter(q=>discovered.has(q[0])).length+'/'+QUESTS.length;
+}
+function pushRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);}
+function select(el){selected&&selected.classList.remove('sel');selected=el;el&&el.classList.add('sel');}
+function removeAtom(el){if(selected===el)selected=null;el.remove();updatePH();sfx('del');}
+function pointsPop(x,y,n){const d=document.createElement('div');d.className='pts';d.textContent='+'+n+' ⭐';d.style.left=x+'px';d.style.top=y+'px';field.appendChild(d);setTimeout(()=>d.remove(),1200);}
+function burst(x,y){for(const c of ['','b2']){const d=document.createElement('div');d.className='burst '+c;d.style.left=x+'px';d.style.top=y+'px';field.appendChild(d);setTimeout(()=>d.remove(),900);}}
+
+/* ---------- палитра ---------- */
+const cardCls=id=>{const e=catalog[id];return e.kind==='el'?e.grp:e.kind==='comp'&&ORG.has(id)?'org':e.kind;};
+function card(id){
+ const e=catalog[id],L=lab(id);
+ return `<div class="card ${cardCls(id)}${L.length>6&&!e.sym?' long':''}" data-id="${id}" title="${e.name}">${e.atomic?`<i>${e.atomic}</i>`:''}<b>${L}</b><span>${e.name}</span></div>`;
+}
+const TABS=[['all','Все'],['el','Элементы'],['sub','Вещества'],['org','Органика'],['cat','Условия']];
+function renderTabs(){
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${tab===k?' on':''}" data-t="${k}">${n}</button>`).join('');
+}
+function renderSide(){
+ const q=query.trim().toLowerCase();
+ const match=id=>!q||catalog[id].name.toLowerCase().includes(q)||id.toLowerCase().includes(q);
+ const els=Object.keys(EL).filter(match);
+ const subs=[...discovered].filter(id=>catalog[id].kind!=='el'&&catalog[id].kind!=='cat'&&match(id));
+ const inorg=subs.filter(id=>!ORG.has(id)),org=subs.filter(id=>ORG.has(id));
+ const cats=['Heat','Light','Current','Yeast'].filter(match);
+ let h='';
+ const sec=(n,arr,empty)=>{if(arr.length)h+=`<div class="sec">${n}</div>`+arr.map(card).join('');else if(empty)h+=`<div class="empty">${empty}</div>`;};
+ if(tab==='all'&&!q&&recent.length)sec('Недавние',recent);
+ if(tab==='all'||tab==='el')sec(`Элементы · ${els.length}`,els);
+ if(tab==='all'||tab==='cat')sec('Условия',cats);
+ if(tab==='all'||tab==='sub')sec('Неорганика',inorg,tab==='sub'&&!inorg.length?'Открытые вещества появятся здесь.':'');
+ if(tab==='all'||tab==='org'||tab==='sub')sec('Органика',org,tab==='org'&&!org.length?'Органические вещества появятся здесь. Начни с метана: C + H.':'');
+ if(!h)h='<div class="empty">Ничего не найдено.</div>';
+ $('list').innerHTML=h;
+}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tab=t.dataset.t;renderTabs();renderSide();});
+$('q').addEventListener('input',e=>{query=e.target.value;renderSide();});
+
+/* ---------- карточки на поле ---------- */
+function atomEl(id){
+ const e=catalog[id],d=document.createElement('div'),L=lab(id);
+ const base=e.kind==='el'?'el':e.kind==='cat'?'cat':'sub';
+ d.className=`atom ${base} ${cardCls(id)}${L.length>6&&!e.sym?' long':''}`;
+ d.dataset.id=id;
+ d.innerHTML=(e.atomic?`<i>${e.atomic}</i>`:'')+`<b>${L}</b><span>${e.name}</span>`;
+ return d;
+}
+const center=el=>({x:parseFloat(el.style.left),y:parseFloat(el.style.top)});
+function placeAt(el,x,y){el.style.left=x+'px';el.style.top=y+'px';}
+function clampPos(el,x,y){
+ const w=field.clientWidth,h=field.clientHeight,hw=el.offsetWidth/2+6,hh=el.offsetHeight/2+6;
+ return[Math.max(hw,Math.min(w-hw,x)),Math.max(hh,Math.min(h-hh,y))];
+}
+function placeClamped(el,x,y){const p=clampPos(el,x,y);placeAt(el,p[0],p[1]);}
+function freeSpot(){
+ const w=field.clientWidth,h=field.clientHeight,others=[...field.querySelectorAll('.atom')].map(center);
+ let best={x:w/2,y:h/2},bd=-1;
+ for(let i=0;i<25;i++){
+  const x=w/2+(Math.random()-.5)*Math.max(100,w-260*S),y=h/2+(Math.random()-.5)*Math.max(100,h-280*S);
+  const d=others.length?Math.min(...others.map(o=>Math.hypot(o.x-x,o.y-y))):999;
+  if(d>bd){bd=d;best={x,y};}
+ }
+ return best;
+}
+function spawn(id,x,y){
+ if(x==null){const p=freeSpot();x=p.x;y=p.y;}
+ const d=atomEl(id);placeAt(d,x,y);d.style.zIndex=++z;
+ field.appendChild(d);placeClamped(d,x,y);attach(d);updatePH();return d;
+}
+function updatePH(){$('ph').style.display=field.querySelector('.atom')?'none':'flex';}
+function nearest(x,y,exclude){
+ let best=null,bd=1e9;
+ field.querySelectorAll('.atom:not(.ghost)').forEach(o=>{
+  if(o===exclude)return;const p=center(o),d=Math.hypot(p.x-x,p.y-y);
+  if(d<68*S&&d<bd){bd=d;best=o;}
+ });
+ return best;
+}
+function inTrash(x,y){
+ const t=$('trash').getBoundingClientRect(),f=field.getBoundingClientRect(),p=12;
+ return x>=t.left-f.left-p&&x<=t.right-f.left+p&&y>=t.top-f.top-p&&y<=t.bottom-f.top+p;
+}
+function attach(el){
+ let ox=0,oy=0,target=null,drag=false;
+ el.addEventListener('pointerdown',ev=>{
+  if(ev.button>0)return;
+  el.setPointerCapture(ev.pointerId);drag=true;
+  const r=field.getBoundingClientRect(),c=center(el);
+  ox=ev.clientX-r.left-c.x;oy=ev.clientY-r.top-c.y;
+  el.classList.add('drag');el.style.zIndex=++z;select(el);sfx('pick');ev.preventDefault();
+ });
+ el.addEventListener('pointermove',ev=>{
+  if(!drag)return;
+  const r=field.getBoundingClientRect();
+  const [x,y]=clampPos(el,ev.clientX-r.left-ox,ev.clientY-r.top-oy);
+  placeAt(el,x,y);
+  const t=nearest(x,y,el);
+  if(t!==target){target&&target.classList.remove('target');target=t;target&&target.classList.add('target');}
+  $('trash').classList.toggle('hot',inTrash(x,y));
+ });
+ const end=()=>{
+  if(!drag)return;drag=false;el.classList.remove('drag');
+  const r=field.getBoundingClientRect(),c=center(el),t=target;
+  target&&target.classList.remove('target');target=null;$('trash').classList.remove('hot');
+  if(inTrash(c.x,c.y)){removeAtom(el);return;}
+  if(t)combine(el,t);
+ };
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('dblclick',()=>{const c=center(el);spawn(el.dataset.id,c.x+30*S,c.y+30*S);sfx('pop');});
+ el.addEventListener('contextmenu',e=>{e.preventDefault();if(matchMedia('(pointer:fine)').matches)removeAtom(el);});
+}
+
+/* ---------- перетаскивание из палитры ---------- */
+let pd=null,suppress=false;
+$('list').addEventListener('pointerdown',e=>{
+ const c=e.target.closest('.card');if(!c||e.button>0)return;
+ pd={id:c.dataset.id,x:e.clientX,y:e.clientY,ghost:null,pid:e.pointerId,touch:e.pointerType==='touch'};
+});
+window.addEventListener('pointermove',e=>{
+ if(!pd||e.pointerId!==pd.pid)return;
+ const dx=e.clientX-pd.x,dy=e.clientY-pd.y;
+ if(!pd.ghost&&(pd.touch?dy<-14&&Math.abs(dy)>Math.abs(dx):Math.hypot(dx,dy)>8)){pd.ghost=atomEl(pd.id);pd.ghost.classList.add('ghost');document.body.appendChild(pd.ghost);}
+ if(pd.ghost){
+  const oy=pd.touch?-48:0;
+  pd.ghost.style.left=e.clientX+'px';pd.ghost.style.top=(e.clientY+oy)+'px';
+  const r=field.getBoundingClientRect();
+  const t=nearest(e.clientX-r.left,e.clientY+oy-r.top,null);
+  if(t!==pd.t){pd.t&&pd.t.classList.remove('target');pd.t=t;t&&t.classList.add('target');}
+ }
+});
+function endPalette(e){
+ if(!pd||e.pointerId!==pd.pid)return;
+ const p=pd;pd=null;
+ if(!p.ghost)return;
+ suppress=true;setTimeout(()=>suppress=false,0);
+ p.ghost.remove();p.t&&p.t.classList.remove('target');
+ const r=field.getBoundingClientRect();
+ const oy=p.touch?-48:0,cy=e.clientY+oy;
+ if(e.clientX>=r.left&&e.clientX<=r.right&&cy>=r.top&&cy<=r.bottom){
+  pushRecent(p.id);sfx('pop');const x=e.clientX-r.left,y=cy-r.top,el=spawn(p.id,x,y);
+  const t=nearest(parseFloat(el.style.left),parseFloat(el.style.top),el);
+  if(t)combine(el,t);
+ }
+}
+window.addEventListener('pointerup',endPalette);window.addEventListener('pointercancel',endPalette);
+$('list').addEventListener('click',e=>{
+ if(suppress)return;
+ const c=e.target.closest('.card');if(c){spawn(c.dataset.id);pushRecent(c.dataset.id);sfx('pop');}
+});
+
+/* ---------- реакция ---------- */
+let toastT=0,fadeT=0;
+function hideToast(){const t=$('toast');if(t.hidden)return;t.classList.add('out');clearTimeout(fadeT);fadeT=setTimeout(()=>{t.hidden=true;},580);}
+function toast(kind,badge,formula,names,eq){
+ clearTimeout(toastT);clearTimeout(fadeT);toastT=setTimeout(hideToast,({bad:2000,ok:3500,hint:5000})[kind]||3500);
+ const t=$('toast');t.hidden=false;t.className=kind;
+ $('tb').textContent=badge;$('tf').textContent=formula;$('tn').textContent=names||'';$('te').textContent=eq||'';
+ $('tb').style.display=badge?'block':'none';
+}
+$('tx').onclick=hideToast;
+function combine(a,b){
+ const ia=a.dataset.id,ib=b.dataset.id,r=resolve(ia,ib);
+ if(!r||r.none){
+  [a,b].forEach(n=>{n.classList.remove('shake');void n.offsetWidth;n.classList.add('shake');});
+  const pa=center(a),pb=center(b);const dx=pa.x-pb.x,dy=pa.y-pb.y,d=Math.hypot(dx,dy)||1;
+  const k=45*S;
+  placeClamped(a,pa.x+(dx/d)*k,pa.y+(dy/d)*k);placeClamped(b,pb.x-(dx/d)*k,pb.y-(dy/d)*k);
+  sfx('bad');
+  toast('bad','','Реакции нет',r&&r.none?r.none:`${lab(ia)} + ${lab(ib)} — такой реакции в игре нет. Попробуй другую пару.`,'');
+  return;
+ }
+ const pa=center(a),pb=center(b),mx=(pa.x+pb.x)/2,my=(pa.y+pb.y)/2;
+ const keepPos={};(r.keep||[]).forEach(id=>keepPos[id]=ia===id?pa:pb);
+ if(selected===a||selected===b)selected=null;
+ a.remove();b.remove();
+ const outs=r.out,n=outs.length+(r.keep||[]).length,added=[];
+ outs.forEach((id,i)=>{const el=spawn(id,mx+(i-(n-1)/2)*105*S,my);el.classList.add('flash');added.push(el);});
+ (r.keep||[]).forEach(id=>added.push(spawn(id,keepPos[id].x,keepPos[id].y+85*S)));
+ last={removed:[{id:ia,x:pa.x,y:pa.y},{id:ib,x:pb.x,y:pb.y}],added};$('bUndo').disabled=false;
+ burst(mx,my);
+ const fresh=outs.filter(id=>!discovered.has(id));
+ outs.forEach(id=>discovered.add(id));
+ let gain=0;fresh.forEach(id=>gain+=ORG.has(id)?15:10);
+ if(!fresh.length)gain=1;
+ bank+=gain;earned+=gain;reactions++;
+ pointsPop(mx,my-50*S,gain);
+ sfx(fresh.length?'new':'ok');
+ const k=[ia,ib].sort().join('>');
+ if(!hset.has(k)){hset.add(k);history.push(k);}
+ save();
+ toast('ok',fresh.length?`✨ Новое: ${fresh.map(id=>catalog[id].name).join(', ')} (+${gain} ⭐)`:`Реакция прошла (+${gain} ⭐)`,outs.map(lab).join(' + '),outs.map(id=>catalog[id].name).join(' + '),r.eq);
+ updateStats();
+ renderSide();
+}
+
+/* ---------- кнопки ---------- */
+function undo(){
+ if(!last)return;
+ last.added.forEach(e=>{if(selected===e)selected=null;e.remove();});
+ last.removed.forEach(o=>spawn(o.id,o.x,o.y));
+ last=null;$('bUndo').disabled=true;$('toast').hidden=true;updatePH();sfx('undo');
+}
+$('bUndo').onclick=undo;
+$('bClear').onclick=()=>{if(field.querySelector('.atom'))sfx('del');field.querySelectorAll('.atom').forEach(a=>a.remove());selected=null;last=null;$('bUndo').disabled=true;updatePH();$('toast').hidden=true;};
+field.addEventListener('pointerdown',e=>{if(!e.target.closest('.atom'))select(null);});
+function setTheme(t){document.documentElement.dataset.theme=t;$('bTheme').textContent=t==='dark'?'🌙':'☀️';try{localStorage.setItem('himlab_theme',t);}catch(e){}}
+$('bTheme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');sfx('tap');save();};
+setTheme(document.documentElement.dataset.theme||'dark');
+window.addEventListener('keydown',e=>{
+ if(view!=='game'&&e.key!=='Escape')return;
+ const typing=/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||'');
+ if(e.key==='Escape'){if(!$('modal').hidden)$('modal').hidden=true;else if(typing)document.activeElement.blur();else select(null);return;}
+ if(typing){if(e.key==='Enter'){const c=$('list').querySelector('.card');if(c){spawn(c.dataset.id);pushRecent(c.dataset.id);sfx('pop');}}return;}
+ if(e.key==='/'){e.preventDefault();$('q').focus();return;}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return;}
+ if((e.key==='Delete'||e.key==='Backspace')&&selected){e.preventDefault();removeAtom(selected);}
+});
+$('bArrange').onclick=()=>{
+ sfx('tap');
+ const els=[...field.querySelectorAll('.atom')];if(!els.length)return;
+ const w=field.clientWidth,gx=120*S,gy=100*S,cols=Math.max(1,Math.floor((w-40*S)/gx));
+ els.forEach((el,i)=>{el.style.transition='left .3s,top .3s';placeAt(el,60*S+(i%cols)*gx,60*S+Math.floor(i/cols)*gy);setTimeout(()=>el.style.transition='',350);});
+};
+const AVAIL=id=>catalog[id]&&(['el','simple','cat'].includes(catalog[id].kind)||discovered.has(id));
+function findHint(){
+ const pool=[...manual].filter(([k,outs])=>{const [p,q]=k.split('|');return outs.some(o=>!discovered.has(o))&&AVAIL(p)&&AVAIL(q);});
+ if(pool.length){const [k]=pool[Math.floor(Math.random()*pool.length)];const [p,q]=k.split('|');return{p,q};}
+ const syms=Object.keys(EL).filter(s=>EL[s].k!=='g');
+ for(let i=0;i<80;i++){
+  const a=syms[Math.floor(Math.random()*syms.length)],b=syms[Math.floor(Math.random()*syms.length)];
+  const r=a!==b&&resolve(a,b);
+  if(r&&!r.none&&r.out.some(o=>!discovered.has(o)))return{p:a,q:b};
+ }
+ return null;
+}
+function spend(n){
+ if(bank<n){
+  sfx('bad');
+  toast('bad','',`Не хватает очков`,`Нужно ${n} ⭐, у тебя ${bank} ⭐. Соединяй вещества — за каждое открытие дают очки.`,'');
+  return false;
+ }
+ bank-=n;save();updateStats();sfx('coin');return true;
+}
+$('bHint').onclick=()=>{
+ const h=findHint();
+ if(!h){toast('hint','💡','Ты открыл почти всё!','Экспериментируй с веществами между собой. Очки не списаны.','');return;}
+ if(!spend(HINT_COST))return;
+ setTimeout(()=>sfx('hint'),160);
+ toast('hint',`💡 Подсказка (−${HINT_COST} ⭐)`,`${lab(h.p)} + ${lab(h.q)}`,`${catalog[h.p].name} + ${catalog[h.q].name}`,'Попробуй соединить эти карточки — результат сюрприз!');
+};
+
+/* ---------- журнал и цели ---------- */
+const QUESTS=[
+ ['H2O','Вода','H + O → H₂O'],
+ ['NaCl','Поваренная соль','Na + Cl → NaCl'],
+ ['NH3','Аммиак','N + H → NH₃'],
+ ['H2SO4','Серная кислота','S + O → SO₂; SO₂ + O → SO₃; SO₃ + H₂O → H₂SO₄'],
+ ['NaOH','Щёлочь','Na + H₂O → NaOH + H₂'],
+ ['Cu(OH)2','Голубой осадок','Cu + O → CuO; CuO + H₂SO₄ → CuSO₄ + H₂O; CuSO₄ + NaOH → Cu(OH)₂ + Na₂SO₄'],
+ ['CH4','Метан','C + H → CH₄'],
+ ['CH3OH','Метанол (спирт)','C + O → CO₂; CO₂ + C → CO; CO + H₂ → CH₃OH'],
+ ['C2H5OH','Этанол (спирт)','Путь 1: C + H → CH₄; CH₄ + CH₄ → C₂H₆ + H₂; C₂H₆ + Cl → C₂H₅Cl + HCl; Na + H₂O → NaOH; C₂H₅Cl + NaOH → C₂H₅OH + NaCl.<br>Путь 2: Ca + C → CaC₂; CaC₂ + H₂O → C₂H₂; C₂H₂ + H₂ → C₂H₄; C₂H₄ + H₂O → C₂H₅OH.'],
+ ['C6H12O6','Глюкоза','CO₂ + H₂O → H₂CO₃; H₂CO₃ + ☀️ → C₆H₁₂O₆ + O₂'],
+ ['CH3COOH','Уксусная кислота','Этанол + O → CH₃COOH + H₂O'],
+ ['CH3COOC2H5','Этилацетат','Этанол + уксусная кислота'],
+ ['C2H5OC2H5','Диэтиловый эфир','Этанол + этанол'],
+ ['C6H6','Бензол','Ca + C → CaC₂; CaC₂ + H₂O → C₂H₂; C₂H₂ + C₂H₂ → C₆H₆'],
+ ['C6H5OH','Фенол','C₂H₂ → C₆H₆; C₆H₆ + Cl → C₆H₅Cl + HCl; C₆H₅Cl + NaOH → C₆H₅OH + NaCl'],
+ ['CO(NH2)2','Мочевина','NH₃ + CO₂ → CO(NH₂)₂ + H₂O']
+];
+let mode='j';
+function renderModal(){
+ const b=$('mbody');
+ if(mode==='j'){
+  const list=[...discovered];
+  const grp=(n,arr)=>arr.length?`<div class="h3">${n} · ${arr.length}</div><div class="chips">${arr.map(id=>`<span class="chip${ORG.has(id)?' org':''}">${lab(id)} · ${catalog[id].name}</span>`).join('')}</div>`:'';
+  const el=list.filter(i=>catalog[i].kind==='el'),org=list.filter(i=>ORG.has(i)),oth=list.filter(i=>catalog[i].kind!=='el'&&!ORG.has(i));
+  b.innerHTML=list.length?grp('Неорганика',oth)+grp('Органика',org)+grp('Элементы (получены в реакциях)',el):'<div class="note">Пока ничего не открыто. Соедини два элемента на поле!</div>';
+ }else{
+  const done=QUESTS.filter(q=>discovered.has(q[0])).length;
+  b.innerHTML=`<div class="h3">Цели · ${done} / ${QUESTS.length}</div><div class="bar"><div style="width:${Math.round(done/QUESTS.length*100)}%"></div></div><p class="muted">Путь к цели скрыт. Его можно открыть за ${PATH_COST} ⭐ (у тебя ${bank} ⭐).</p>`+QUESTS.map(([id,n,p])=>{
+   const ok=discovered.has(id),un=ok||paths.has(id);
+   return `<div class="q${ok?' done':''}"><div class="qh"><span>${ok?'✅':un?'🔓':'🎯'} ${n} <span style="color:var(--muted);font-weight:400">${pretty(id)}</span></span><span class="sp"></span>${un?'':`<button class="btn" data-buy="${id}">🔒 Путь · ${PATH_COST} ⭐</button>`}</div>${un?`<p>${p}</p>`:''}</div>`;
+  }).join('');
+ }
+ $('mj').style.borderColor=mode==='j'?'var(--accent)':'';$('mq').style.borderColor=mode==='q'?'var(--accent)':'';
+}
+$('mbody').addEventListener('click',e=>{
+ const bt=e.target.closest('[data-buy]');if(!bt)return;
+ e.preventDefault();
+ if(spend(PATH_COST)){paths.add(bt.dataset.buy);lastBought=bt.dataset.buy;save();renderModal();}
+});
+function openModal(m){mode=m;lastBought='';$('modal').hidden=false;renderModal();sfx('tap');}
+$('bJournal').onclick=()=>openModal('q');
+$('mj').onclick=()=>{mode='j';lastBought='';renderModal();sfx('tap');};$('mq').onclick=()=>{mode='q';lastBought='';renderModal();sfx('tap');};
+$('mx').onclick=()=>$('modal').hidden=true;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true;});
+
+/* ---------- адаптивность ---------- */
+let pw=0,ph=0;
+function onResize(){
+ const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;
+ S=Math.max(.62,Math.min(1.2,Math.min(w,h)/560));
+ document.documentElement.style.setProperty('--s',S);
+ if(pw&&ph&&(pw!==w||ph!==h)){
+  field.querySelectorAll('.atom').forEach(el=>{const c=center(el);placeClamped(el,c.x*w/pw,c.y*h/ph);});
+ }
+ pw=w;ph=h;
+}
+if(window.ResizeObserver)new ResizeObserver(onResize).observe(field);else window.addEventListener('resize',onResize);
+$('grab').onclick=()=>{const c=document.querySelector('.app').classList.toggle('collapsed');$('grabT').textContent=c?'Палитра ▴':'Палитра ▾';};
+
+/* ---------- экраны, главная, настройки ---------- */
+const FACTS=[
+ 'Вода — единственное вещество на Земле, которое в природе встречается сразу в трёх состояниях: лёд, жидкость и пар.',
+ 'Алмаз и графит состоят из одного и того же элемента — углерода, только атомы в них упакованы по-разному.',
+ 'Натрий бурно реагирует с водой, поэтому его хранят под слоем керосина.',
+ 'Ртуть — единственный металл, который при комнатной температуре жидкий.',
+ 'Этанол — обычный спирт. Его получают брожением глюкозы с участием дрожжей.',
+ 'Азот составляет примерно 78% земного воздуха.',
+ 'Гелий — второй по распространённости элемент во Вселенной после водорода.',
+ 'При электролизе расплавленной соли NaCl получают металлический натрий и газообразный хлор.',
+ 'Уксусная кислота образуется при окислении этанола — так «скисает» вино.'
+];
+function renderHome(){
+ const done=QUESTS.filter(q=>discovered.has(q[0])).length;
+ $('hStats').innerHTML=[['⭐',bank,'Очки на счету'],['🧪',discovered.size,'Открыто веществ'],['🎯',done+'/'+QUESTS.length,'Цели'],['⚛️',reactions,'Реакций'],['🏆',earned,'Всего заработано']]
+  .map(([i,v,t])=>`<div class="scard"><b>${i} ${v}</b><span>${t}</span></div>`).join('');
+ $('hBar').style.width=Math.round(done/QUESTS.length*100)+'%';
+ $('hBarT').textContent=done===QUESTS.length?'Все цели выполнены — ты настоящий химик!':`Выполнено целей: ${done} из ${QUESTS.length}`;
+ const rec=[...discovered].filter(id=>catalog[id].kind!=='el').slice(-10).reverse();
+ $('hRecent').innerHTML=rec.length?rec.map(id=>`<span class="chip${ORG.has(id)?' org':''}">${lab(id)} · ${catalog[id].name}</span>`).join(''):'<span class="muted" style="margin:0">Пока ничего. Нажми «Играть» и соедини два элемента!</span>';
+ $('hFact').textContent=FACTS[Math.floor(Math.random()*FACTS.length)];
+}
+function syncSettings(){
+ $('sOn').checked=!SFX.muted;
+ $('sVol').value=Math.round(SFX.vol*100);$('sVolV').textContent=Math.round(SFX.vol*100)+'%';
+ $('sVol').disabled=SFX.muted;
+ const t=document.documentElement.dataset.theme;
+ $('thDark').classList.toggle('on',t==='dark');$('thLight').classList.toggle('on',t==='light');
+ $('sPrices').textContent=`Подсказка «что соединить» — ${HINT_COST} ⭐. Путь к цели — ${PATH_COST} ⭐. Новое вещество приносит 10 ⭐ (органика — 15 ⭐), повторная реакция — 1 ⭐. Сейчас у тебя ${bank} ⭐.`;
+}
+function showView(v){
+ view=v;
+ [['home','vHome'],['game','vGame'],['settings','vSettings']].forEach(([k,id])=>{$(id).hidden=k!==v;});
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='home')renderHome();
+ if(v==='settings'){syncSettings();ioMsg('','');}
+ if(v==='game')requestAnimationFrame(onResize);
+}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v!==view)sfx('tap');showView(b.dataset.v);}));
+$('hPlay').onclick=()=>{sfx('tap');showView('game');};
+
+function ioMsg(t,k){const m=$('ioMsg');m.textContent=t;m.className='msg'+(k?' '+k:'');}
+$('sOn').onchange=e=>{SFX.setMuted(!e.target.checked);$('sVol').disabled=SFX.muted;save();if(!SFX.muted)sfx('tap');};
+$('sVol').oninput=e=>{const v=+e.target.value;$('sVolV').textContent=v+'%';SFX.setVol(v/100);};
+$('sVol').onchange=()=>{save();sfx('pop');};
+$('sTest').onclick=()=>{sfx('new');};
+$('thDark').onclick=()=>{setTheme('dark');syncSettings();save();sfx('tap');};
+$('thLight').onclick=()=>{setTheme('light');syncSettings();save();sfx('tap');};
+
+function exportText(){return JSON.stringify(stateObj());}
+$('eExport').onclick=()=>{
+ const text=exportText();$('eText').value=text;
+ try{
+  const bl=new Blob([text],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(bl);a.download='himlab-save.json';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},600);
+  ioMsg('Файл himlab-save.json сохранён. Код также показан ниже — его можно скопировать.','ok');
+ }catch(e){ioMsg('Не удалось создать файл. Скопируй код из поля ниже.','err');}
+ sfx('coin');
+};
+$('eCopy').onclick=async()=>{
+ const text=exportText();$('eText').value=text;
+ try{await navigator.clipboard.writeText(text);ioMsg('Код сохранения скопирован.','ok');sfx('tap');}
+ catch(e){
+  const ta=$('eText');ta.focus();ta.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+  ioMsg(ok?'Код сохранения скопирован.':'Код выделен в поле ниже — скопируй его вручную (Ctrl+C).',ok?'ok':'err');
+ }
+};
+function importText(text){
+ let o;
+ try{o=JSON.parse(String(text).trim());}catch(e){ioMsg('Не удалось прочитать код: это не похоже на сохранение.','err');sfx('bad');return;}
+ if(!o||typeof o!=='object'||!Array.isArray(o.h)){ioMsg('В файле нет данных сохранения ХимЛаб.','err');sfx('bad');return;}
+ applyState(o);save();updateStats();renderSide();syncSettings();
+ ioMsg(`Готово! Загружено: веществ — ${discovered.size}, очков — ${bank} ⭐.`,'ok');sfx('new');
+}
+$('eApply').onclick=()=>{
+ const t=$('eText').value.trim();
+ if(!t){ioMsg('Вставь код сохранения в поле выше.','err');sfx('bad');return;}
+ importText(t);
+};
+$('eFile').onchange=e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(f.size>2e6){ioMsg('Файл слишком большой.','err');return;}
+ const r=new FileReader();
+ r.onload=()=>{$('eText').value=String(r.result).slice(0,2e6);importText(r.result);e.target.value='';};
+ r.onerror=()=>ioMsg('Не удалось прочитать файл.','err');
+ r.readAsText(f);
+};
+let resetArm=0;
+$('sReset').onclick=()=>{
+ const b=$('sReset');
+ if(!resetArm){resetArm=setTimeout(()=>{resetArm=0;b.textContent='Сбросить весь прогресс';},4000);b.textContent='Точно сбросить? Нажми ещё раз';sfx('bad');return;}
+ clearTimeout(resetArm);resetArm=0;b.textContent='Сбросить весь прогресс';
+ discovered.clear();history=[];hset.clear();bank=0;earned=0;reactions=0;paths=new Set();recent=[];
+ try{localStorage.removeItem(KEY);localStorage.removeItem('himlab3');}catch(e){}
+ save();updateStats();renderSide();syncSettings();ioMsg('Прогресс сброшен.','ok');sfx('del');
+};
+
+/* ---------- старт ---------- *//* ---------- старт ---------- */
+loadSaved();
+window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+updateStats();
+renderTabs();renderSide();updatePH();
+showView('home');
+
+</script>
+</body>
+</html>
