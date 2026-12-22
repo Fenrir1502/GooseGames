@@ -53,8 +53,8 @@ button:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid v
 .search input::placeholder{color:var(--muted)}
 .search:before{content:"🔍";position:absolute;left:12px;top:9px;font-size:14px;opacity:.7}
 .search kbd{position:absolute;right:10px;top:9px;font:11px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--muted);transition:.14s}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 8px}
+.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:11.5px;color:var(--muted);transition:.14s}
 .tab:hover{color:var(--txt);border-color:var(--accent)}
 .tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
 .list{flex:1;overflow:auto;padding:0 12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;align-content:start}
@@ -68,6 +68,14 @@ button:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid v
 .card i{position:absolute;right:6px;top:3px;font-style:normal;font-size:9px;color:var(--muted);opacity:.8}
 .metal{--c:var(--metal)}.nonmetal{--c:var(--nonmetal)}.halogen{--c:var(--halogen)}.noble{--c:var(--noble)}
 .simple{--c:var(--simple)}.comp{--c:var(--comp)}.org{--c:var(--org)}.alloy{--c:var(--alloy)}.cat{--c:var(--cat)}
+.tab small{margin-left:5px;font-size:10px;font-weight:800;opacity:.75;background:color-mix(in srgb,var(--muted) 22%,transparent);border-radius:99px;padding:1px 6px}
+.tab.on small{background:rgba(0,0,0,.18);opacity:1}
+.subtabs{padding:0 12px 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}.subtabs::-webkit-scrollbar{display:none}.subtabs[hidden]{display:none}.tab.sm{padding:2px 8px;font-size:11px;flex:none}.tab.sm:not(.on){background:transparent}
+.sec{cursor:pointer;user-select:none;position:sticky;top:0;z-index:2;background:var(--bg2);padding:7px 0 5px;margin:4px 0 0}
+.sec:hover{color:var(--txt)}.sec .ar{font-size:10px;width:10px}
+.fv{position:absolute;left:8px;top:1px;text-decoration:none;font-size:13px;line-height:1;padding:4px 5px 6px 2px;color:var(--muted);opacity:.45;transition:.12s}
+.card:hover .fv{opacity:.95}.fv:hover{color:var(--gold);transform:scale(1.2)}.fv.on{color:var(--gold);opacity:1}
+@media (hover:none){.fv{opacity:.7}}
 .empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:20px 10px;font-size:13px;border:1px dashed var(--line);border-radius:14px}
 .tip{padding:9px 14px 11px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);line-height:1.5}
 .tip b{color:var(--txt)}
@@ -122,6 +130,27 @@ button:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid v
 #toast .nm{font-weight:700;font-size:13px}
 #toast .eq{color:var(--muted);margin-top:2px;font-size:12px;word-break:break-word}
 @keyframes drop{from{opacity:0;translate:-50% -14px;scale:.97}to{opacity:1;translate:-50% 0;scale:1}}
+
+/* ===== таблица Менделеева ===== */
+.page.wide{max-width:1180px}
+.ptw{overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(46px,1fr));gap:3px;min-width:860px}
+.pc{position:relative;aspect-ratio:1/.92;border-radius:8px;padding:3px 2px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;
+ background:color-mix(in srgb,var(--c) 20%,var(--card));border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));transition:.12s;touch-action:manipulation;min-width:0}
+.pc:hover{transform:translateY(-2px) scale(1.06);z-index:2;box-shadow:0 6px 14px var(--shadow)}
+.pc i{position:absolute;left:4px;top:2px;font-style:normal;font-size:9px;color:var(--muted)}
+.pc b{font-size:clamp(13px,1.6vw,18px);font-weight:800;line-height:1;color:var(--txt)}
+.pc span{font-size:8.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.pc.off{--c:var(--muted);background:color-mix(in srgb,var(--muted) 7%,var(--card));border:1px dashed color-mix(in srgb,var(--muted) 35%,var(--line));filter:grayscale(1);opacity:.55}
+.pc.off b{color:var(--muted)}
+.pc.sel{outline:2px solid var(--accent);outline-offset:1px}
+.pgap{grid-column:3/13;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.prow{grid-column:1/3;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:4px;text-align:right}
+.ptleg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--muted);margin:6px 2px}
+.ptleg span{display:inline-flex;align-items:center;gap:6px}.ptleg s{width:12px;height:12px;border-radius:4px;background:var(--c);display:inline-block}
+.ptd{margin:6px 0 10px;min-height:78px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ptd .big{font-size:38px;font-weight:900;line-height:1;min-width:64px;text-align:center;color:var(--c,var(--muted))}
+.ptd .tx{flex:1;min-width:180px;font-size:13px;line-height:1.5}.ptd .tx b{font-size:16px}
 /* ===== окно ===== */
 #modal{position:fixed;inset:0;background:rgba(5,3,18,.66);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:200000;padding:14px;animation:fade .18s}
 #modal[hidden]{display:none}
@@ -277,6 +306,7 @@ label.btn{cursor:pointer}
   <button class="grab" id="grab"><span id="grabT">Палитра ▾</span></button>
   <div class="search"><input id="q" placeholder="Поиск: название или формула" autocomplete="off"><kbd>/</kbd></div>
   <div class="tabs" id="tabs"></div>
+  <div class="tabs subtabs" id="subtabs" hidden></div>
   <div class="list" id="list"></div>
   <div class="tip"><b>Нажми</b> на карточку или <b>перетащи</b> её на поле. Брось карточку на другую — пойдёт реакция. <b>Двойной клик</b> — копия, <b>правый клик</b> или корзина — удалить.</div>
  </aside>
@@ -288,6 +318,15 @@ label.btn{cursor:pointer}
   <div id="toast" hidden><button class="x" id="tx" aria-label="Закрыть">×</button><div class="badge" id="tb"></div><div class="f" id="tf"></div><div class="nm" id="tn"></div><div class="eq" id="te"></div></div>
  </section>
 </div></section>
+<section class="view" id="vTable" hidden>
+ <div class="page wide">
+  <h2 class="ptitle">🧬 Таблица Менделеева</h2>
+  <p class="muted" id="ptInfo"></p>
+  <div class="ptd" id="ptd"></div>
+  <div class="ptw"><div class="pt" id="pt"></div></div>
+  <div class="ptleg" id="ptLeg"></div>
+ </div>
+</section>
 <section class="view" id="vSettings" hidden>
  <div class="page">
   <h2 class="ptitle">⚙️ Настройки</h2>
@@ -314,6 +353,7 @@ label.btn{cursor:pointer}
 <nav class="nav" id="nav">
  <button data-v="home" class="on"><span class="i">🏠</span><span>Главный экран</span></button>
  <button data-v="game"><span class="i">🧪</span><span>Игра</span></button>
+ <button data-v="table"><span class="i">🧬</span><span>Таблица</span></button>
  <button data-v="settings"><span class="i">⚙️</span><span>Настройки</span></button>
 </nav>
 </div>
@@ -343,8 +383,17 @@ const EL={},catalog={},SIMPLE_BASE={};
 ['Ag',47,'Серебро','серебра',1.93,1,0,'m'],['Sn',50,'Олово','олова',1.96,4,0,'m',0,1],['I',53,'Иод','иода',2.66,1,1,'n',1],
 ['Xe',54,'Ксенон','ксенона',0,0,0,'g'],['Ba',56,'Барий','бария',.89,2,0,'m'],['W',74,'Вольфрам','вольфрама',2.36,6,0,'m',0,1],
 ['Pt',78,'Платина','платины',2.28,4,0,'m',0,1],['Au',79,'Золото','золота',2.54,3,0,'m',0,1],['Hg',80,'Ртуть','ртути',2.00,2,0,'m',0,1],
-['Pb',82,'Свинец','свинца',2.33,2,0,'m',0,1]
-].forEach(([s,z,n,g,en,pos,neg,k,d,rom])=>{
+['Pb',82,'Свинец','свинца',2.33,2,0,'m',0,1],
+['Sc',21,'Скандий','скандия',1.36,3,0,'m'],['V',23,'Ванадий','ванадия',1.63,5,0,'m',0,1],['Ga',31,'Галлий','галлия',1.81,3,0,'m'],
+['Ge',32,'Германий','германия',2.01,4,4,'n'],['Rb',37,'Рубидий','рубидия',.82,1,0,'m'],['Y',39,'Иттрий','иттрия',1.22,3,0,'m'],
+['Zr',40,'Цирконий','циркония',1.33,4,0,'m'],['Nb',41,'Ниобий','ниобия',1.6,5,0,'m',0,1],['Mo',42,'Молибден','молибдена',2.16,6,0,'m',0,1],
+['Ru',44,'Рутений','рутения',2.2,4,0,'m',0,1],['Rh',45,'Родий','родия',2.28,3,0,'m',0,1],['Pd',46,'Палладий','палладия',2.20,2,0,'m',0,1],
+['Cd',48,'Кадмий','кадмия',1.69,2,0,'m'],['In',49,'Индий','индия',1.78,3,0,'m'],['Sb',51,'Сурьма','сурьмы',2.05,5,3,'n'],
+['Te',52,'Теллур','теллура',2.1,4,2,'n'],['Cs',55,'Цезий','цезия',.79,1,0,'m'],['La',57,'Лантан','лантана',1.10,3,0,'m'],
+['Ce',58,'Церий','церия',1.12,3,0,'m'],['Ta',73,'Тантал','тантала',1.5,5,0,'m',0,1],['Os',76,'Осмий','осмия',2.2,4,0,'m',0,1],
+['Ir',77,'Иридий','иридия',2.20,4,0,'m',0,1],['Bi',83,'Висмут','висмута',2.02,3,0,'m',0,1],['Rn',86,'Радон','радона',0,0,0,'g'],
+['Ra',88,'Радий','радия',.9,2,0,'m'],['U',92,'Уран','урана',1.38,6,0,'m',0,1]
+].sort((a,b)=>a[1]-b[1]).forEach(([s,z,n,g,en,pos,neg,k,d,rom])=>{
  const grp=k==='g'?'noble':['F','Cl','Br','I'].includes(s)?'halogen':k==='n'?'nonmetal':'metal';
  EL[s]={s,z,n,g,en,pos,neg,k,d:!!d,roman:k==='n'||!!rom};
  catalog[s]={name:n,atomic:z,kind:'el',grp};
@@ -360,22 +409,28 @@ catalog.Current={name:'Эл. ток',kind:'cat',sym:'⚡'};catalog.Yeast={name:'
  ['FeS','Сульфид железа(II)'],['Fe3C','Цементит'],['SO3','Оксид серы(VI)'],['H2O2','Пероксид водорода'],
  ['NH4Cl','Хлорид аммония'],['NH4OH','Нашатырный спирт'],['MgO','Оксид магния'],['Al2O3','Оксид алюминия'],['CaO','Оксид кальция'],
  ['FeCl2','Хлорид железа(II)'],['ZnCl2','Хлорид цинка'],['ZnS','Сульфид цинка'],['CaC2','Карбид кальция'],
- ['NH4NO3','Аммиачная селитра'],['(NH4)2SO4','Сульфат аммония'],
+ ['NO','Оксид азота(II)'],['NO2','Диоксид азота (бурый газ)'],['N2O','Закись азота (веселящий газ)'],['N2O4','Тетраоксид диазота'],['N2O5','Оксид азота(V)'],['SO2','Оксид серы(IV)'],
+ ['O3','Озон'],['COCl2','Фосген'],['HClO','Хлорноватистая кислота'],['NaClO','Гипохлорит натрия (хлорка)'],['KClO3','Бертолетова соль'],['Na2O2','Пероксид натрия'],
+ ['NaHCO3','Пищевая сода'],['Na2SiO3','Жидкое стекло'],['CaSiO3','Силикат кальция (стекло)'],['SiF4','Фторид кремния'],['NOCl','Хлористый нитрозил'],['KNO2','Нитрит калия'],
+ ['HCOONa','Формиат натрия'],['PCl5','Хлорид фосфора(V)'],['SO2Cl2','Сульфурилхлорид'],['NaCl','Поваренная соль'],['KCl','Хлорид калия'],['CaCl2','Хлорид кальция'],
+ ['Fe(CO)5','Пентакарбонил железа'],['NH4NO3','Аммиачная селитра'],['(NH4)2SO4','Сульфат аммония'],
  ['HNO3','Азотная кислота'],['H2SO4','Серная кислота'],['H2CO3','Угольная кислота'],['H3PO4','Фосфорная кислота'],['H2SO3','Сернистая кислота'],
- ['LiOH','Гидроксид лития'],['NaOH','Гидроксид натрия'],['KOH','Гидроксид калия'],['Ca(OH)2','Гидроксид кальция'],['Ba(OH)2','Гидроксид бария'],['Sr(OH)2','Гидроксид стронция']
+ ['RbOH','Гидроксид рубидия'],['CsOH','Гидроксид цезия'],['LiOH','Гидроксид лития'],['NaOH','Гидроксид натрия'],['KOH','Гидроксид калия'],['Ca(OH)2','Гидроксид кальция'],['Ba(OH)2','Гидроксид бария'],['Sr(OH)2','Гидроксид стронция']
 ].forEach(([i,n])=>reg(i,n));
 [['CH4','Метан'],['C2H6','Этан'],['C2H4','Этилен'],['C2H2','Ацетилен'],['C3H8','Пропан'],['C6H6','Бензол'],
  ['CH3OH','Метанол (спирт)'],['C2H5OH','Этанол (спирт)'],['C3H7OH','Пропанол (спирт)'],['C6H5OH','Фенол'],
  ['CH3Cl','Хлорметан'],['C2H5Cl','Хлорэтан'],['C3H7Cl','Хлорпропан'],['C6H5Cl','Хлорбензол'],
  ['CH3COOH','Уксусная кислота'],['CH3COONa','Ацетат натрия'],['CH3COOC2H5','Этилацетат'],['C2H5ONa','Этилат натрия'],
  ['CH2O','Формальдегид'],['HCOOH','Муравьиная кислота'],['C2H5OC2H5','Диэтиловый эфир'],['CH3OCH3','Диметиловый эфир'],
- ['C6H12O6','Глюкоза'],['CO(NH2)2','Мочевина']
+ ['C4H10','Бутан'],['CH3COOCH3','Метилацетат'],['CH3CHO','Ацетальдегид'],['C3H6O','Ацетон'],['C7H8','Толуол'],['C6H5NO2','Нитробензол'],['C6H5NH2','Анилин'],
+ ['CH2Cl2','Дихлорметан'],['CHCl3','Хлороформ'],['CCl4','Тетрахлорметан'],['C12H22O11','Сахароза (сахар)'],['CH3NH2','Метиламин'],['CH3COONH4','Ацетат аммония'],
+ ['(CH3COO)2Ca','Ацетат кальция'],['C2H4(OH)2','Этиленгликоль (антифриз)'],['C2H3Cl','Винилхлорид'],['C2H4Cl2','Дихлорэтан'],['C6H12','Циклогексан'],['C6H12O6','Глюкоза'],['CO(NH2)2','Мочевина']
 ].forEach(([i,n])=>reg(i,n,'comp',true));
 
-const bases={LiOH:{m:'Li',v:1},NaOH:{m:'Na',v:1},KOH:{m:'K',v:1},'Ca(OH)2':{m:'Ca',v:2},'Ba(OH)2':{m:'Ba',v:2},'Sr(OH)2':{m:'Sr',v:2}};
+const bases={LiOH:{m:'Li',v:1},NaOH:{m:'Na',v:1},KOH:{m:'K',v:1},'Ca(OH)2':{m:'Ca',v:2},'Ba(OH)2':{m:'Ba',v:2},'Sr(OH)2':{m:'Sr',v:2},RbOH:{m:'Rb',v:1},CsOH:{m:'Cs',v:1}};
 const baseId=m=>Object.keys(bases).find(k=>bases[k].m===m);
-const ACT_W=['Li','Na','K','Ca','Ba','Sr'];
-const ACT_ACID=['Li','Na','K','Ca','Ba','Sr','Mg','Al','Zn','Fe','Ni','Mn','Sn','Pb','Cr','Co','Be','Ti'];
+const ACT_W=['Li','Na','K','Ca','Ba','Sr','Rb','Cs'];
+const ACT_ACID=['Li','Na','K','Ca','Ba','Sr','Mg','Al','Zn','Fe','Ni','Mn','Sn','Pb','Cr','Co','Be','Ti','Rb','Cs','Ra','Cd','Ga','In','Sc','Y','La','Ce'];
 const RED=['Fe','Cu','Zn','Ni','Pb','Sn','Mn','Co'];
 const ORDER=['K','Ba','Sr','Ca','Na','Mg','Al','Zn','Fe','Ni','Sn','Pb','Cu','Hg','Ag','Au'];
 const acids={
@@ -387,7 +442,7 @@ const STRONG=['HCl','HBr','HI','HF','HNO3','H2SO4','H3PO4'];
 const METAL_ACID=['HCl','HBr','HI','HF','H2SO4','H3PO4'];
 const acidOx={CO2:'H2CO3',SO2:'H2SO3',SO3:'H2SO4',N2O5:'HNO3',P2O5:'H3PO4'};
 const oxMeta={CaO:{m:'Ca',v:2},MgO:{m:'Mg',v:2},Al2O3:{m:'Al',v:3}},saltMeta={},hydMeta={};
-const ANION={O:'Оксид',F:'Фторид',Cl:'Хлорид',Br:'Бромид',I:'Иодид',S:'Сульфид',N:'Нитрид',P:'Фосфид',C:'Карбид',Si:'Силицид',B:'Борид',H:'Гидрид',As:'Арсенид',Se:'Селенид'};
+const ANION={O:'Оксид',F:'Фторид',Cl:'Хлорид',Br:'Бромид',I:'Иодид',S:'Сульфид',N:'Нитрид',P:'Фосфид',C:'Карбид',Si:'Силицид',B:'Борид',H:'Гидрид',As:'Арсенид',Se:'Селенид',Ge:'Германид',Sb:'Антимонид',Te:'Теллурид'};
 
 const pretty=id=>id.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 const lab=id=>catalog[id].sym||pretty(id);
@@ -464,7 +519,43 @@ M('C2H5OH','CH3COOH',['CH3COOC2H5','H2O']);
 M('C2H5OH','C2H5OH',['C2H5OC2H5','H2O']);M('CH3OH','CH3OH',['CH3OCH3','H2O']);
 M('C6H12O6','Yeast',['C2H5OH','CO2']);
 
-const ALLOY={CuZn:'Латунь',CuSn:'Бронза',AgAu:'Электрум',SnPb:'Припой',MgAl:'Магналий',NaK:'Сплав натрий—калий',FeNi:'Инвар',AuPt:'Белое золото',CrNi:'Нихром',FeCr:'Нержавеющая сталь'};
+// --- расширение: газы, оксиды, соли
+M('N','O',['NO']);M('NO','O',['NO2']);M('NO2','O',['N2O5']);M('NO2','NO2',['N2O4']);M('NO2','H2O',['HNO3','NO']);
+M('NH4NO3','Heat',['N2O','H2O']);M('NH3','NO',['N','H2O']);M('NH3','Cl',['N','HCl']);M('HNO3','Heat',['NO2','O2','H2O']);
+M('HCl','HNO3',['NOCl','Cl','H2O']);M('O','Current',['O3']);M('O3','Heat',['O2']);
+M('CO','Cl',['COCl2']);M('CO','H2O',['CO2','H2']);M('CO','NaOH',['HCOONa']);M('CO2','H2',['CH4','H2O']);M('CH4','H2O',['CO','H2']);M('CO','Fe',['Fe(CO)5']);
+M('Cl','H2O',['HCl','HClO']);M('NaOH','Cl',['NaCl','NaClO','H2O']);M('KOH','Cl',['KCl','KClO3','H2O']);M('KClO3','Heat',['KCl','O']);
+M('H2O','F',['HF','O']);M('H2S','SO2',['S','H2O']);M('H2S','Cl',['HCl','S']);
+M('Na2O','O',['Na2O2']);M('Na2O2','CO2',[salt('Na',1,'H2CO3'),'O']);M('Na2O2','H2O',['NaOH','O']);
+M('Na2CO3','H2CO3',['NaHCO3']);M('NaHCO3','Heat',['Na2CO3','CO2','H2O']);M('NaHCO3','HCl',['NaCl','H2O','CO2']);M('NaHCO3','NaOH',['Na2CO3','H2O']);
+M('NaHCO3','CH3COOH',['CH3COONa','H2O','CO2']);M('CaCO3','CH3COOH',['(CH3COO)2Ca','H2O','CO2']);
+M('Na2CO3','Ca(OH)2',[salt('Ca',2,'H2CO3'),'NaOH']);
+M('SiO2','NaOH',['Na2SiO3','H2O']);M('SiO2','Na2CO3',['Na2SiO3','CO2']);M('SiO2','CaCO3',['CaSiO3','CO2']);M('SiO2','CaO',['CaSiO3']);
+M('SiO2','HF',['SiF4','H2O']);M('SiO2','C',['Si','CO']);M('CaO','C',['CaC2','CO']);
+M('NaCl','H2SO4',[salt('Na',1,'H2SO4'),'HCl']);M('KNO3','Heat',['KNO2','O2']);M('KNO3','C',[salt('K',1,'H2CO3'),'N','CO2']);
+M('NH4Cl','NaOH',['NaCl','NH3','H2O']);M('NH4Cl','Ca(OH)2',['CaCl2','NH3','H2O']);
+M('Cu','HNO3',[salt('Cu',2,'HNO3'),'NO2','H2O']);M('Ag','HNO3',[salt('Ag',1,'HNO3'),'NO2','H2O']);M('Hg','HNO3',[salt('Hg',2,'HNO3'),'NO2','H2O']);
+M('Cu','H2SO4',[salt('Cu',2,'H2SO4'),'SO2','H2O']);
+M('HgO','Heat',['Hg','O']);M('Ag2O','Heat',['Ag','O']);
+M('CaH2','H2O',[hydroxide('Ca',2),'H2']);M('NaH','H2O',['NaOH','H']);M('Mg3N2','H2O',[hydroxide('Mg',2),'NH3']);
+M('Al4C3','H2O',[hydroxide('Al',3),'CH4']);M('Ca3P2','H2O',[hydroxide('Ca',2),'PH3']);
+M('PCl3','Cl',['PCl5']);M('PCl5','H2O',['H3PO4','HCl']);M('SO2','Cl',['SO2Cl2']);
+M('H2SO4','C',['CO2','SO2','H2O']);
+// органика
+M('CH4','Heat',['C','H2']);M('C2H6','Heat',['C2H4','H2']);M('C3H8','CH4',['C4H10','H2']);
+M('CH3Cl','Cl',['CH2Cl2','HCl']);M('CH2Cl2','Cl',['CHCl3','HCl']);M('CHCl3','Cl',['CCl4','HCl']);
+M('CH3Cl','NH3',['CH3NH2','HCl']);M('CH3COOH','NH3',['CH3COONH4']);M('CH3OH','CH3COOH',['CH3COOCH3','H2O']);
+M('C2H2','H2O',['CH3CHO']);M('CH3CHO','O',['CH3COOH']);M('CH3CHO','H2',['C2H5OH']);M('C2H5OH','Heat',['C2H4','H2O']);
+M('C3H7OH','O',['C3H6O','H2O']);M('C2H4','H2O2',['C2H4(OH)2']);M('C2H2','HCl',['C2H3Cl']);M('C2H4','Cl',['C2H4Cl2']);
+M('C6H6','H2',['C6H12']);M('C6H6','CH3Cl',['C7H8','HCl']);M('C6H6','HNO3',['C6H5NO2','H2O']);M('C6H5NO2','H2',['C6H5NH2','H2O']);
+M('C6H12O6','C6H12O6',['C12H22O11','H2O']);M('C12H22O11','H2O',['C6H12O6']);M('C6H12O6','O',['CO2','H2O']);
+
+const ALLOY={CuZn:'Латунь',CuSn:'Бронза',AgAu:'Электрум',SnPb:'Припой (ПОС)',MgAl:'Магналий',NaK:'Сплав натрий—калий',FeNi:'Инвар',PdAu:'Белое золото',NiAu:'Белое золото',CrNi:'Нихром',CrFe:'Нержавеющая сталь',
+ NiCu:'Мельхиор',CuAu:'Красное золото',CuAg:'Стерлинговое серебро',AlCu:'Дюралюминий',LiAl:'Алюминий-литиевый сплав',SnSb:'Баббит',SbPb:'Гарт (типографский сплав)',PbBi:'Свинцово-висмутовый сплав',
+ GaIn:'Эвтектика галлий—индий (жидкий при комнатной температуре)',TiNi:'Нитинол (память формы)',FeW:'Ферровольфрам',MnFe:'Ферромарганец',FeMo:'Ферромолибден',FeV:'Феррованадий',TiFe:'Ферротитан',FeNb:'Ферониобий',FeCo:'Пермендюр',
+ NiMo:'Хастеллой',CrCo:'Стеллит',PtAu:'Платина—золото',RhPt:'Платинородий',IrPt:'Платиноиридий',OsIr:'Осмистый иридий',PdAg:'Палладиевое серебро',LaCe:'Мишметалл',SnBi:'Легкоплавкий сплав',CuPb:'Свинцовая бронза',
+ BeCu:'Бериллиевая бронза',MnCu:'Манганин',ZrSn:'Циркалой',TiNb:'Ниобий-титановый сплав (сверхпроводник)',NbSn:'Станнид ниобия (сверхпроводник)',TiAl:'Алюминид титана',AlMg:'Магналий',CuZr:'Медно-циркониевый сплав',
+ CdBi:'Сплав Вуда (упрощённо)',AlZn:'Цинк-алюминиевый сплав',ZnSn:'Цинково-оловянный сплав',NiCr:'Нихром',MgZn:'Магниево-цинковый сплав',CoNi:'Кобальт-никелевый сплав',CuCd:'Кадмиевая бронза',AgCd:'Серебро-кадмиевый сплав',NiW:'Никель-вольфрамовый сплав',CoW:'Победит (упрощённо)'};
 function alloy(a,b){
  const [p,q]=EL[a].z<EL[b].z?[a,b]:[b,a],id=p+q;
  const nm=ALLOY[id]||(p==='Hg'||q==='Hg'?'Амальгама '+EL[p==='Hg'?q:p].g:`Сплав ${p}—${q}`);
@@ -498,6 +589,8 @@ function salt(m,v,acid){
  saltMeta[id]={m,v,an:ac.g,acid};
  return id;
 }
+const HAL=['F','Cl','Br','I'];
+const insol=s=>(['Cl','Br','I'].includes(s.an)&&['Ag','Pb','Hg'].includes(s.m))||(s.an==='SO4'&&['Ba','Sr','Pb'].includes(s.m))||(['CO3','S','PO4','SO3'].includes(s.an)&&!['Na','K','Li','Rb','Cs'].includes(s.m));
 function trySub(x,y){
  const sx=elSym(x),ny=norm(y);
  if(sx&&ACT_W.includes(sx)&&y==='H2O')return[baseId(sx),'H2'];
@@ -524,6 +617,19 @@ function trySub(x,y){
  if(oxMeta[x]&&RED.includes(oxMeta[x].m)){
   if(ny==='C')return[oxMeta[x].m,'CO2'];
   if(ny==='H')return[oxMeta[x].m,'H2O'];
+ }
+ if(oxMeta[x]&&RED.includes(oxMeta[x].m)&&y==='CO')return[oxMeta[x].m,'CO2'];
+ if(saltMeta[x]&&saltMeta[x].an==='S'&&STRONG.includes(y))return[salt(saltMeta[x].m,saltMeta[x].v,y),'H2S'];
+ if(saltMeta[x]&&saltMeta[x].an==='SO3'&&STRONG.includes(y))return[salt(saltMeta[x].m,saltMeta[x].v,y),'H2O','SO2'];
+ if(sx&&HAL.includes(sx)&&sx!=='F'&&saltMeta[y]&&HAL.includes(saltMeta[y].an)&&HAL.indexOf(sx)<HAL.indexOf(saltMeta[y].an)){
+  const s=saltMeta[y];return[salt(s.m,s.v,'H'+sx),s.an];
+ }
+ if(saltMeta[x]&&saltMeta[y]&&x<y){
+  const p=saltMeta[x],q=saltMeta[y];
+  if(p.m!==q.m&&p.an!==q.an&&!insol(p)&&!insol(q)){
+   const n1=salt(p.m,p.v,q.acid),n2=salt(q.m,q.v,p.acid);
+   if(insol(saltMeta[n1])||insol(saltMeta[n2]))return[n1,n2];
+  }
  }
  return null;
 }
@@ -560,7 +666,7 @@ function resolve(a,b){
 const $=id=>document.getElementById(id);
 const field=$('field');
 let S=1;
-let discovered=new Set(),z=1,tab='all',query='',history=[],recent=[],last=null,selected=null;
+let discovered=new Set(),fav=new Set(),collapsed=new Set(),elf='all',z=1,tab='all',query='',history=[],recent=[],last=null,selected=null;
 let bank=0,earned=0,reactions=0,paths=new Set(),view='home',lastBought='';
 const HINT_COST=20,PATH_COST=40;
 const hset=new Set();
@@ -617,7 +723,7 @@ const sfx=n=>SFX.play(n);
 /* ---------- сохранение ---------- */
 const KEY='himlab4';
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-function stateObj(){return{v:4,h:history,bal:bank,earned,reactions,paths:[...paths],vol:Math.round(SFX.vol*100)/100,muted:SFX.muted,theme:document.documentElement.dataset.theme||'dark'};}
+function stateObj(){return{v:4,h:history,bal:bank,earned,reactions,paths:[...paths],fav:[...fav],vol:Math.round(SFX.vol*100)/100,muted:SFX.muted,theme:document.documentElement.dataset.theme||'dark'};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(stateObj()));}catch(e){}}
 function applyState(o){
  discovered.clear();history=[];hset.clear();
@@ -636,6 +742,7 @@ function applyState(o){
  earned=o.migrate||o.earned==null?base:Math.max(num(o.earned,base),bank);
  reactions=num(o.reactions,history.length);
  paths=new Set(Array.isArray(o.paths)?o.paths.filter(p=>typeof p==='string').slice(0,100):[]);
+ fav=new Set((Array.isArray(o.fav)?o.fav:[]).filter(k=>typeof k==='string'&&has(catalog,k)).slice(0,300));
  if(typeof o.vol==='number')SFX.setVol(o.vol);
  if(typeof o.muted==='boolean')SFX.setMuted(o.muted);
  if(o.theme==='light'||o.theme==='dark')setTheme(o.theme);
@@ -661,30 +768,54 @@ function burst(x,y){for(const c of ['','b2']){const d=document.createElement('di
 const cardCls=id=>{const e=catalog[id];return e.kind==='el'?e.grp:e.kind==='comp'&&ORG.has(id)?'org':e.kind;};
 function card(id){
  const e=catalog[id],L=lab(id);
- return `<div class="card ${cardCls(id)}${L.length>6&&!e.sym?' long':''}" data-id="${id}" title="${e.name}">${e.atomic?`<i>${e.atomic}</i>`:''}<b>${L}</b><span>${e.name}</span></div>`;
+ return `<div class="card ${cardCls(id)}${L.length>6&&!e.sym?' long':''}" data-id="${id}" title="${e.name}">${e.kind==='cat'?'':`<s class="fv${fav.has(id)?' on':''}" data-fav="${id}" title="В избранное">${fav.has(id)?'★':'☆'}</s>`}${e.atomic?`<i>${e.atomic}</i>`:''}<b>${L}</b><span>${e.name}</span></div>`;
 }
-const TABS=[['all','Все'],['el','Элементы'],['sub','Вещества'],['org','Органика'],['cat','Условия']];
-function renderTabs(){
- $('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${tab===k?' on':''}" data-t="${k}">${n}</button>`).join('');
-}
-function renderSide(){
+const TABS=[['all','Все'],['fav','★'],['el','Элементы'],['sub','Вещества'],['alloy','Сплавы'],['org','Органика'],['cat','Условия']];
+const EFS=[['all','Все'],['metal','Металлы'],['nonmetal','Неметаллы'],['halogen','Галогены'],['noble','Газы']];
+const CATS=['Heat','Light','Current','Yeast'];
+function groups(){
  const q=query.trim().toLowerCase();
  const match=id=>!q||catalog[id].name.toLowerCase().includes(q)||id.toLowerCase().includes(q);
- const els=Object.keys(EL).filter(match);
- const subs=[...discovered].filter(id=>catalog[id].kind!=='el'&&catalog[id].kind!=='cat'&&match(id));
- const inorg=subs.filter(id=>!ORG.has(id)),org=subs.filter(id=>ORG.has(id));
- const cats=['Heat','Light','Current','Yeast'].filter(match);
- let h='';
- const sec=(n,arr,empty)=>{if(arr.length)h+=`<div class="sec">${n}</div>`+arr.map(card).join('');else if(empty)h+=`<div class="empty">${empty}</div>`;};
- if(tab==='all'&&!q&&recent.length)sec('Недавние',recent);
- if(tab==='all'||tab==='el')sec(`Элементы · ${els.length}`,els);
- if(tab==='all'||tab==='cat')sec('Условия',cats);
- if(tab==='all'||tab==='sub')sec('Неорганика',inorg,tab==='sub'&&!inorg.length?'Открытые вещества появятся здесь.':'');
- if(tab==='all'||tab==='org'||tab==='sub')sec('Органика',org,tab==='org'&&!org.length?'Органические вещества появятся здесь. Начни с метана: C + H.':'');
- if(!h)h='<div class="empty">Ничего не найдено.</div>';
- $('list').innerHTML=h;
+ const subs=[...discovered].filter(id=>!['el','cat'].includes(catalog[id].kind)&&match(id));
+ return{q,
+  el:Object.keys(EL).filter(match),
+  cat:CATS.filter(match),
+  inorg:subs.filter(id=>catalog[id].kind!=='alloy'&&!ORG.has(id)),
+  alloy:subs.filter(id=>catalog[id].kind==='alloy'),
+  org:subs.filter(id=>ORG.has(id)),
+  fav:[...fav].filter(id=>has(catalog,id)&&match(id))};
 }
-$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tab=t.dataset.t;renderTabs();renderSide();});
+function renderTabs(g){
+ g=g||groups();
+ const cnt={all:'',fav:g.fav.length||'',el:g.el.length,sub:g.inorg.length||'',alloy:g.alloy.length||'',org:g.org.length||'',cat:g.cat.length};
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${tab===k?' on':''}" data-t="${k}">${n}${cnt[k]!==''&&k!=='cat'?`<small>${cnt[k]}</small>`:''}</button>`).join('');
+ $('subtabs').hidden=!(tab==='el'&&!g.q);
+ $('subtabs').innerHTML=EFS.map(([k,n])=>`<button class="tab sm${elf===k?' on':''}" data-f="${k}">${n}</button>`).join('');
+}
+function renderSide(){
+ const g=groups(),q=g.q,T=q?'all':tab;
+ renderTabs(g);
+ let els=g.el;
+ if(T==='el'&&elf!=='all')els=els.filter(id=>catalog[id].grp===elf);
+ let h='';
+ const sec=(key,n,arr,empty)=>{
+  if(arr.length){const c=collapsed.has(key);h+=`<div class="sec" data-sec="${key}"><span class="ar">${c?'▸':'▾'}</span>${n} · ${arr.length}</div>`;if(!c)h+=arr.map(card).join('');}
+  else if(empty)h+=`<div class="empty">${empty}</div>`;
+ };
+ if(T==='all'&&!q&&fav.size)sec('fav','★ Избранное',g.fav);
+ if(T==='all'&&!q&&recent.length)sec('recent','Недавние',recent);
+ if(T==='fav')sec('fav','★ Избранное',g.fav,'Пока пусто. Нажми ☆ на карточке, чтобы закрепить её здесь.');
+ if(T==='all'||T==='el')sec('el','Элементы',els,T==='el'?'Нет таких элементов.':'');
+ if(T==='all'||T==='cat')sec('cat','Условия',g.cat);
+ if(T==='all'||T==='sub')sec('sub','Неорганика',g.inorg,T==='sub'?'Открытые вещества появятся здесь.':'');
+ if(T==='all'||T==='alloy')sec('alloy','Сплавы',g.alloy,T==='alloy'?'Соедини два металла — получится сплав.':'');
+ if(T==='all'||T==='org')sec('org','Органика',g.org,T==='org'?'Органические вещества появятся здесь. Начни с метана: C + H.':'');
+ if(!h)h='<div class="empty">Ничего не найдено.</div>';
+ const st=$('list').scrollTop;
+ $('list').innerHTML=h;$('list').scrollTop=st;
+}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tab=t.dataset.t;sfx('tap');$('list').scrollTop=0;renderSide();});
+$('subtabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;elf=t.dataset.f;sfx('tap');renderSide();});
 $('q').addEventListener('input',e=>{query=e.target.value;renderSide();});
 
 /* ---------- карточки на поле ---------- */
@@ -764,7 +895,7 @@ function attach(el){
 /* ---------- перетаскивание из палитры ---------- */
 let pd=null,suppress=false;
 $('list').addEventListener('pointerdown',e=>{
- const c=e.target.closest('.card');if(!c||e.button>0)return;
+ const c=e.target.closest('.card');if(!c||e.button>0||e.target.closest('.fv'))return;
  pd={id:c.dataset.id,x:e.clientX,y:e.clientY,ghost:null,pid:e.pointerId,touch:e.pointerType==='touch'};
 });
 window.addEventListener('pointermove',e=>{
@@ -796,6 +927,10 @@ function endPalette(e){
 window.addEventListener('pointerup',endPalette);window.addEventListener('pointercancel',endPalette);
 $('list').addEventListener('click',e=>{
  if(suppress)return;
+ const fv=e.target.closest('.fv');
+ if(fv){const id=fv.dataset.fav;if(fav.has(id))fav.delete(id);else fav.add(id);sfx('tap');save();renderSide();return;}
+ const sc=e.target.closest('.sec');
+ if(sc){const k=sc.dataset.sec;if(collapsed.has(k))collapsed.delete(k);else collapsed.add(k);sfx('tap');renderSide();return;}
  const c=e.target.closest('.card');if(c){spawn(c.dataset.id);pushRecent(c.dataset.id);sfx('pop');}
 });
 
@@ -917,7 +1052,15 @@ const QUESTS=[
  ['C2H5OC2H5','Диэтиловый эфир','Этанол + этанол'],
  ['C6H6','Бензол','Ca + C → CaC₂; CaC₂ + H₂O → C₂H₂; C₂H₂ + C₂H₂ → C₆H₆'],
  ['C6H5OH','Фенол','C₂H₂ → C₆H₆; C₆H₆ + Cl → C₆H₅Cl + HCl; C₆H₅Cl + NaOH → C₆H₅OH + NaCl'],
- ['CO(NH2)2','Мочевина','NH₃ + CO₂ → CO(NH₂)₂ + H₂O']
+ ['CO(NH2)2','Мочевина','NH₃ + CO₂ → CO(NH₂)₂ + H₂O'],
+ ['CO','Угарный газ','C + O → CO₂; CO₂ + C → CO.<br>Или: CH₄ + H₂O → CO + H₂'],
+ ['NO2','Бурый газ','N + O → NO; NO + O → NO₂'],
+ ['HNO3','Азотная кислота','N + O → NO; NO + O → NO₂; NO₂ + H₂O → HNO₃ + NO'],
+ ['NaHCO3','Пищевая сода','NaOH + CO₂ → Na₂CO₃; Na₂CO₃ + H₂CO₃ → NaHCO₃'],
+ ['CHCl3','Хлороформ','CH₄ + Cl → CH₃Cl; CH₃Cl + Cl → CH₂Cl₂; CH₂Cl₂ + Cl → CHCl₃'],
+ ['AgCl','Белый творожистый осадок','Ag + O → Ag₂O; Ag₂O + HNO₃ → AgNO₃; Na + Cl → NaCl; AgNO₃ + NaCl → AgCl + NaNO₃'],
+ ['O3','Озон','O + ⚡ → O₃'],
+ ['C12H22O11','Сахар','Глюкоза + глюкоза → C₁₂H₂₂O₁₁ + H₂O']
 ];
 let mode='j';
 function renderModal(){
@@ -991,11 +1134,55 @@ function syncSettings(){
  $('thDark').classList.toggle('on',t==='dark');$('thLight').classList.toggle('on',t==='light');
  $('sPrices').textContent=`Подсказка «что соединить» — ${HINT_COST} ⭐. Путь к цели — ${PATH_COST} ⭐. Новое вещество приносит 10 ⭐ (органика — 15 ⭐), повторная реакция — 1 ⭐. Сейчас у тебя ${bank} ⭐.`;
 }
+
+/* ---------- таблица Менделеева ---------- */
+const PT_SYM=["H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr", "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th", "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr", "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds", "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og"];
+const PT_NAME=["Водород", "Гелий", "Литий", "Бериллий", "Бор", "Углерод", "Азот", "Кислород", "Фтор", "Неон", "Натрий", "Магний", "Алюминий", "Кремний", "Фосфор", "Сера", "Хлор", "Аргон", "Калий", "Кальций", "Скандий", "Титан", "Ванадий", "Хром", "Марганец", "Железо", "Кобальт", "Никель", "Медь", "Цинк", "Галлий", "Германий", "Мышьяк", "Селен", "Бром", "Криптон", "Рубидий", "Стронций", "Иттрий", "Цирконий", "Ниобий", "Молибден", "Технеций", "Рутений", "Родий", "Палладий", "Серебро", "Кадмий", "Индий", "Олово", "Сурьма", "Теллур", "Иод", "Ксенон", "Цезий", "Барий", "Лантан", "Церий", "Празеодим", "Неодим", "Прометий", "Самарий", "Европий", "Гадолиний", "Тербий", "Диспрозий", "Гольмий", "Эрбий", "Тулий", "Иттербий", "Лютеций", "Гафний", "Тантал", "Вольфрам", "Рений", "Осмий", "Иридий", "Платина", "Золото", "Ртуть", "Таллий", "Свинец", "Висмут", "Полоний", "Астат", "Радон", "Франций", "Радий", "Актиний", "Торий", "Протактиний", "Уран", "Нептуний", "Плутоний", "Америций", "Кюрий", "Берклий", "Калифорний", "Эйнштейний", "Фермий", "Менделевий", "Нобелий", "Лоуренсий", "Резерфордий", "Дубний", "Сиборгий", "Борий", "Хассий", "Мейтнерий", "Дармштадтий", "Рентгений", "Коперниций", "Нихоний", "Флеровий", "Московий", "Ливерморий", "Теннессин", "Оганесон"];
+function ptPos(z){
+ if(z===1)return[1,1];if(z===2)return[1,18];
+ if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];
+ if(z<=12)return[3,z-10];if(z<=18)return[3,z];
+ if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+ if(z<=56)return[6,z-54];if(z<=70)return[9,z-54];if(z<=86)return[6,z-68];
+ if(z<=88)return[7,z-86];if(z<=102)return[10,z-86];return[7,z-100];
+}
+function ptGrp(z){
+ const s=PT_SYM[z-1];
+ if(EL[s])return EL[s].k==='g'?'noble':['F','Cl','Br','I'].includes(s)?'halogen':EL[s].k==='n'?'nonmetal':'metal';
+ return 'metal';
+}
+let ptSel=0;
+function renderTable(){
+ const have=PT_SYM.filter(s=>EL[s]).length;
+ $('ptInfo').textContent=`В игре ${have} из 118 элементов. Серые — пока недоступны. Нажми на элемент, чтобы узнать больше.`;
+ let h='';
+ for(let z=1;z<=118;z++){
+  const [r,c]=ptPos(z),s=PT_SYM[z-1],on=!!EL[s];
+  h+=`<div class="pc ${on?ptGrp(z):'off'}${ptSel===z?' sel':''}" data-z="${z}" style="grid-row:${r};grid-column:${c}" title="${PT_NAME[z-1]}"><i>${z}</i><b>${s}</b><span>${PT_NAME[z-1]}</span></div>`;
+ }
+ h+='<div style="grid-row:8;height:6px;grid-column:1/19"></div>';
+ h+='<div class="prow" style="grid-row:9">Лантаноиды</div><div class="prow" style="grid-row:10">Актиноиды</div>';
+ $('pt').innerHTML=h;
+ $('ptLeg').innerHTML=[['metal','Металлы'],['nonmetal','Неметаллы'],['halogen','Галогены'],['noble','Благородные газы'],['off','Нет в игре']].map(([k,n])=>`<span class="${k==='off'?'':k}"><s style="${k==='off'?'background:var(--muted);opacity:.4':''}"></s>${n}</span>`).join('');
+ renderPtd();
+}
+function renderPtd(){
+ const d=$('ptd');
+ if(!ptSel){d.innerHTML='<div class="muted" style="margin:0">Выбери элемент в таблице.</div>';return;}
+ const s=PT_SYM[ptSel-1],e=EL[s],nm=PT_NAME[ptSel-1];
+ if(!e){d.innerHTML=`<div class="big">${s}</div><div class="tx"><b>${nm}</b><br>Порядковый номер ${ptSel}. Этого элемента в игре пока нет.</div>`;return;}
+ const kind=ptGrp(ptSel),KN={metal:'Металл',nonmetal:'Неметалл',halogen:'Галоген',noble:'Благородный газ'}[kind];
+ const val=e.k==='g'?'не образует соединений':[e.pos?'высшая валентность '+e.pos:'',e.neg?'низшая '+e.neg:''].filter(Boolean).join(', ');
+ d.innerHTML=`<div class="big ${kind}">${s}</div><div class="tx"><b>${nm}</b> · №${ptSel}<br>${KN}${e.d?' · двухатомный газ':''}<br>Электроотрицательность: ${e.en?e.en.toFixed(2):'—'} · ${val}</div>${e.k==='g'?'':'<button class="btn main" id="ptGo">На поле →</button>'}`;
+ const go=$('ptGo');if(go)go.onclick=()=>{sfx('tap');showView('game');setTimeout(()=>spawn(s),60);};
+}
+$('pt').addEventListener('click',e=>{const c=e.target.closest('.pc');if(!c)return;ptSel=+c.dataset.z;sfx('tap');renderTable();});
 function showView(v){
  view=v;
- [['home','vHome'],['game','vGame'],['settings','vSettings']].forEach(([k,id])=>{$(id).hidden=k!==v;});
+ [['home','vHome'],['game','vGame'],['table','vTable'],['settings','vSettings']].forEach(([k,id])=>{$(id).hidden=k!==v;});
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  if(v==='home')renderHome();
+ if(v==='table')renderTable();
  if(v==='settings'){syncSettings();ioMsg('','');}
  if(v==='game')requestAnimationFrame(onResize);
 }
@@ -1055,7 +1242,7 @@ $('sReset').onclick=()=>{
  const b=$('sReset');
  if(!resetArm){resetArm=setTimeout(()=>{resetArm=0;b.textContent='Сбросить весь прогресс';},4000);b.textContent='Точно сбросить? Нажми ещё раз';sfx('bad');return;}
  clearTimeout(resetArm);resetArm=0;b.textContent='Сбросить весь прогресс';
- discovered.clear();history=[];hset.clear();bank=0;earned=0;reactions=0;paths=new Set();recent=[];
+ discovered.clear();fav.clear();history=[];hset.clear();bank=0;earned=0;reactions=0;paths=new Set();recent=[];
  try{localStorage.removeItem(KEY);localStorage.removeItem('himlab3');}catch(e){}
  save();updateStats();renderSide();syncSettings();ioMsg('Прогресс сброшен.','ok');sfx('del');
 };

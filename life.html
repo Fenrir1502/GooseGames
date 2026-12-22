@@ -544,6 +544,75 @@
   .dev-row select:focus, .dev-row input:focus { border-color: #d4b3ff; }
   .dev-panel select option { background: #16213e; color: #eaeaea; }
   .dev-note { margin-top: 8px; font-size: 0.78rem; color: #8b98a5; font-style: italic; }
+.fate-box{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(120,90,200,.12);border:1px solid rgba(160,130,255,.35)}
+.fate-box h3{margin:0 0 8px;font-size:1.05em}
+.fate-tags span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border-radius:999px;background:rgba(160,130,255,.25);font-size:.85em}
+.fate-box ul{margin:6px 0 0 18px;padding:0;font-size:.9em;line-height:1.45}
+.fate-sub{margin-top:8px;font-weight:700;font-size:.9em}
+/* ===== Обновлённый интерфейс ===== */
+body {
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(124,92,255,.28), transparent 60%),
+    radial-gradient(800px 500px at 100% 10%, rgba(255,140,66,.18), transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(32,201,151,.14), transparent 60%),
+    #0a0e1f;
+  background-attachment: fixed;
+}
+.game {
+  background: rgba(14, 20, 44, 0.78);
+  border: 1px solid rgba(160,140,255,0.22);
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.03) inset, 0 0 60px rgba(124,92,255,.12);
+}
+h1 {
+  font-size: 2.4rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffd166, #ff8fab, #a78bfa);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.event-card {
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+}
+button.primary {
+  background: linear-gradient(90deg, #ff9f43, #ff6b6b 55%, #c471ed);
+  color: #fff;
+  border-radius: 999px;
+  letter-spacing: .5px;
+  box-shadow: 0 8px 24px rgba(255,107,107,.3);
+}
+button.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(196,113,237,.45); }
+button.primary.past-btn { background: linear-gradient(90deg, #5b8def, #8e5cf7 60%, #d36bd6); box-shadow: 0 8px 24px rgba(142,92,247,.35); }
+button.primary.back-btn { background: rgba(255,255,255,.08); box-shadow: none; color: #cfd3ff; }
+button.choice {
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-left: 4px solid #a78bfa;
+  background: linear-gradient(90deg, rgba(167,139,250,.10), rgba(255,255,255,.03));
+}
+button.choice:hover { border-left-color: #ffd166; background: linear-gradient(90deg, rgba(255,209,102,.14), rgba(255,255,255,.05)); transform: translateX(3px); }
+.bar-wrap { border-radius: 999px; height: 9px; }
+.bar { border-radius: 999px; }
+.age-badge { border-radius: 999px; letter-spacing: .3px; }
+.preview-box, .identity-box, .achievements-box { border-radius: 18px; }
+#pastScreen .past-card { text-align: center; }
+.past-year-big input {
+  width: 190px; font-size: 3rem; font-weight: 800; text-align: center; color: #ffd166;
+  background: transparent; border: none; border-bottom: 2px dashed rgba(255,209,102,.5);
+  font-family: inherit; margin: 6px 0 10px; outline: none;
+}
+.past-year-big input::-webkit-inner-spin-button { display: none; }
+.past-range { width: 100%; accent-color: #a78bfa; margin: 6px 0 10px; }
+.past-era { font-size: 1.05rem; font-weight: 700; color: #cfc2ff; margin-bottom: 10px; min-height: 1.4em; }
+.past-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.past-chips button {
+  background: rgba(167,139,250,.16); border: 1px solid rgba(167,139,250,.4); color: #e8e4ff;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: .9rem;
+}
+.past-chips button:hover { background: rgba(167,139,250,.35); }
+
 </style>
 </head>
 <body>
@@ -564,7 +633,23 @@
         Каждый выбор меняет исход жизни.
       </p>
     </div>
-    <button class="primary" onclick="showNameScreen()">🎲 Родиться</button>
+    <button class="primary" onclick="startPresent()">🎲 Родиться сейчас</button>
+    <button class="primary past-btn" onclick="openPastScreen()">⏳ Родиться в прошлом</button>
+  </div>
+
+  <div id="pastScreen" class="hidden">
+    <div class="event-card past-card">
+      <p class="event-text">⏳ Выбери год рождения. Судьба сама подберёт страну того времени: от больших империй до государств, которых больше нет на карте.</p>
+      <div class="past-year-big"><input type="number" id="pastYearNum" min="1800" max="2005" value="1950" onchange="syncPastYear(this.value)"></div>
+      <input type="range" id="pastYear" class="past-range" min="1800" max="2005" value="1950" oninput="syncPastYear(this.value)">
+      <div class="past-era" id="pastEraName"></div>
+      <div class="past-chips">
+        <button onclick="syncPastYear(1805)">1805</button><button onclick="syncPastYear(1850)">1850</button><button onclick="syncPastYear(1900)">1900</button><button onclick="syncPastYear(1914)">1914</button><button onclick="syncPastYear(1929)">1929</button><button onclick="syncPastYear(1939)">1939</button><button onclick="syncPastYear(1961)">1961</button><button onclick="syncPastYear(1975)">1975</button><button onclick="syncPastYear(1986)">1986</button><button onclick="syncPastYear(1991)">1991</button>
+      </div>
+      <p class="name-hint" id="pastHint"></p>
+    </div>
+    <button class="primary past-btn" onclick="startPast()">⏳ Родиться в этом году</button>
+    <button class="primary back-btn" onclick="closePastScreen()">← Назад</button>
   </div>
 
   <div id="nameScreen" class="hidden">
@@ -722,6 +807,20 @@ const ACHIEVEMENTS = [
   { id:"slave",     name:"⛓️ Рабство",            test:()=> S.usedFlags && S.usedFlags.enslaved },
   { id:"escaped",   name:"🏃 Побег",              test:()=> S.usedFlags && S.usedFlags.escapedSlavery },
   { id:"kidney",    name:"🩸 Продал почку",       test:()=> S.usedFlags && S.usedFlags.soldKidney },
+  { id:"justice",   name:"⚖️ Добилась справедливости", test:()=> S.usedFlags && S.usedFlags.justice },
+  { id:"freedFav",  name:"🗝️ Вырвалась",          test:()=> S.story && (S.story.favorsState==="freed" || S.story.favorsState==="justice") },
+  { id:"trappedFav",name:"⛓️ В ловушке",          test:()=> S.story && S.story.favorsState==="trapped_final" },
+  { id:"foundSup",  name:"🕊️ Не одна",            test:()=> S.usedFlags && S.usedFlags.foundSupport },
+  { id:"returnedH", name:"🏠 Блудный сын",         test:()=> S.usedFlags && S.usedFlags.returnedHome },
+  { id:"confessed", name:"🙏 С повинной",          test:()=> S.usedFlags && S.usedFlags.confessed },
+  { id:"stdCured",  name:"💊 Вылечился",           test:()=> S.usedFlags && S.usedFlags.stdCured },
+  { id:"threads",   name:"🧵 Нить судьбы",         test:()=> S.echoesSeen && S.echoesSeen.length >= 5 },
+  { id:"pastLife", name:"⏳ Из прошлого",         test:()=> !!S.birthYear },
+  { id:"witness",  name:"📜 Свидетель эпохи",     test:()=> (S.eraSeen||0) >= 3 },
+  { id:"sovietMan",name:"☭ Советский человек",    test:()=> S.birthCountry==="СССР" && num(S.age)>=40 },
+  { id:"imperial", name:"👑 Подданный империи",   test:()=> ["Российская империя","Австро-Венгрия","Османская империя","Империя Цин","Британская Индия","Германская империя","Японская империя"].includes(S.birthCountry) && num(S.age)>=40 },
+  { id:"warSurv",  name:"🪖 Пережил мировую войну",test:()=> S.usedFlags && S.usedFlags.survivedWar },
+  { id:"centuryHuman", name:"🕰️ Живая история",   test:()=> !!S.birthYear && S.birthYear<1930 && num(S.age)>=70 },
   { id:"favors",    name:"💋 Договорилась",       test:()=> S.usedFlags && S.usedFlags.favorsForDebt },
   { id:"doctor",    name:"🏥 Врач",               test:()=> S.profession === "doctor" },
   { id:"police",    name:"👮 Полицейский",        test:()=> S.profession === "police" },
@@ -1251,6 +1350,7 @@ function updatePreviewBox() {
     <button class="reroll-btn" onclick="rerollPreview(event)">🔄 Перебросить</button>
     <div class="preview-title">🎲 Судьба уже решила</div>
     <div class="preview-grid">
+      ${PREVIEW.year ? `<div class="preview-row"><span class="lbl">🕰️ Год рождения</span><b>${PREVIEW.year} · ${eraName(PREVIEW.year)}</b></div>` : ""}
       <div class="preview-row"><span class="lbl">🌍 Страна</span><b>${countryFlag} ${country}</b></div>
       <div class="preview-row"><span class="lbl">🎭 Пол</span><b>${gender === "male" ? "👦 Мальчик" : "👧 Девочка"}</b></div>
       <div class="preview-row"><span class="lbl">🏳️‍🌈 Ориентация</span><b>${ORIENTATIONS[orientation].name}</b></div>
@@ -1319,8 +1419,8 @@ function pickOrientation(gender) {
 function generatePartner() { return { trait: pick(PARTNER_TRAITS) }; }
 
 function generatePreview() {
-  const countryNames = Object.keys(COUNTRIES);
-  const country = pick(countryNames);
+  const countryNames = PAST_YEAR ? eraNames(PAST_YEAR) : modernNames();
+  const country = PAST_YEAR ? pickEraCountry(PAST_YEAR) : pick(countryNames);
   const c = COUNTRIES[country];
   const traitName = pick(Object.keys(TRAITS));
   const gender = chance(0.5) ? "male" : "female";
@@ -1361,7 +1461,7 @@ function generatePreview() {
   }
   
   return { 
-    country, countryFlag:c.flag, countryData:c, traitName, gender, orientation, 
+    year: PAST_YEAR, country, countryFlag:c.flag, countryData:c, traitName, gender, orientation, 
     sibCount, siblingsList, parentTrait, religion, beauty,
     isInfertile, hereditaryDisease,
     isMixed, isSingleParent, isSameSexParents,
@@ -1424,6 +1524,7 @@ function startGame() {
           isMixed, isSingleParent, isSameSexParents, motherCountry, fatherCountry, currentParentCountry, isInfertile, hereditaryDisease } = PREVIEW;
 
   S = {
+    birthYear: PREVIEW.year || null,
     name: playerName, birthCountry: country, country, flag: countryFlag, age:0,
     money: rand(countryData.startMoney[0], countryData.startMoney[1]),
     health: rand(countryData.health[0], countryData.health[1]),
@@ -1466,6 +1567,7 @@ function startGame() {
     fatherCountry: fatherCountry || country,
     currentParentCountry: currentParentCountry || country,
     usedFlags:{},
+    story:{}, chronicle:[], path:{}, scheduled:[], echoesSeen:[], fate:[], picked:{}, skipCache:{},
     traits:[traitName],
     log:[], stageIndex:0, alive:true,
     emigrated:false, foundLove:false,
@@ -1475,7 +1577,8 @@ function startGame() {
     _ended: false
   };
 
-  STAGES_CACHE = getStages();
+  rebuildStages();
+  scheduleEraEvents();
   applyParentTrait();
   applySiblingsTraits();
   applyHereditaryDisease();
@@ -1835,7 +1938,7 @@ function getArmyStages() {
             S.armyEndAge = 18 + S.armyYears;
             S.armySubStage = 0;
             addLog(`Ты отслужишь ${S.armyYears} лет. Вернёшься в ${S.armyEndAge}.`, "special");
-            STAGES_CACHE = getStages();
+            rebuildStages();
           } },
         { text:"🏃 Откосить от армии", effects:{happiness:+5, health:-3, socialOpinion:-10, mental:-5}, log:"Ты решил откосить.",
           flags:()=>{
@@ -1851,7 +1954,7 @@ function getArmyStages() {
               S.armySubStage = 0;
               S.health = clamp(S.health - 10);
               S.socialOpinion = clamp(S.socialOpinion - 15);
-              STAGES_CACHE = getStages();
+              rebuildStages();
             } else {
               addLog("Тебе удалось избежать призыва.", "up");
             }
@@ -2026,6 +2129,7 @@ function getStages() {
   const isLGBT = ORIENTATIONS[S.orientation].lgbt;
   const iranLike = ["Иран","Индия","Азербайджан","Египет","Северная Корея","Афганистан","Пакистан","Алжир","Сомали","Нигер","Саудовская Аравия","Ирак"].includes(S.country);
 
+  const girlsLimited = isGirl && (iranLike || (S.birthYear && S.birthYear + 7 < 1900));
   const stages = [];
 
   stages.push(
@@ -2054,9 +2158,9 @@ function getStages() {
         { text:"Учить оба, но плохо", effects:{education:+3,languages:+1,happiness:+1}, log:"Ты знаешь оба языка, но поверхностно.",
           flags:()=>{ S.usedFlags.secondLanguageChecked = true; } }
       ] },
-    { age:7, title:"Школа", text:()=> isGirl && iranLike ? `Тебе 7 лет. В ${S.country} девочек в школу отправляют неохотно.` : `Тебе 7 лет. Пора в школу.`,
+    { age:7, title:"Школа", text:()=> girlsLimited ? `Тебе 7 лет. В ${S.country} девочек в школу отправляют неохотно.` : `Тебе 7 лет. Пора в школу.`,
       choices:()=>{
-        if (isGirl && iranLike) return [
+        if (girlsLimited) return [
           { text:"Уговорить отправить в школу", effects:{education:+15,happiness:+5,socialOpinion:-6,mental:-5}, log:"Ты настояла на учёбе.",
             flags:()=>{ 
               S.socialScore+=1;
@@ -2252,7 +2356,7 @@ function getStages() {
       text:()=> "Тебе 19. У тебя есть партнёр, но на горизонте появился кто-то очень привлекательный.",
       choices:()=>[
         { text:"Изменить партнёру", effects:{happiness:+8,mental:-5,socialOpinion:-3}, log:"Ты изменил(а).",
-          flags:()=>{ S.usedFlags.cheated = true; if (chance(0.15)) { S.hasSTD = true; addLog("Ты подхватил(а) ЗППП.", "down"); } } },
+          flags:()=>{ S.usedFlags.cheated = true; if (chance(0.15)) { S.hasSTD = true; scheduleStd(); addLog("Ты подхватил(а) ЗППП.", "down"); } } },
         { text:"Остаться верным(ой)", effects:{happiness:+3,socialOpinion:+2,mental:+3}, log:"Ты остался(ась) верным(ой)." }
       ] },
     { age:20, title:"Начало взрослой жизни", text:()=> "Тебе 20. Ты вступаешь во взрослую жизнь.",
@@ -2405,7 +2509,7 @@ function getStages() {
       text:()=> "Тебе 22. Ты замечаешь странное поведение своего партнёра.",
       choices:()=>[
         { text:"Проверить телефон", effects:{mental:-5}, log:"Ты нашёл(ла) доказательства измены.",
-          flags:()=>{ S.usedFlags.wasCheatedOn=true; S.hasPartner=false; S.partnerTrait=null; S.happiness=clamp(S.happiness-20); S.mental=clamp(S.mental-15); if (chance(0.3)) { S.hasSTD=true; addLog("Партнёр заразил(а) тебя ЗППП.", "down"); } 
+          flags:()=>{ S.usedFlags.wasCheatedOn=true; S.hasPartner=false; S.partnerTrait=null; S.happiness=clamp(S.happiness-20); S.mental=clamp(S.mental-15); if (chance(0.3)) { S.hasSTD=true; scheduleStd(); addLog("Партнёр заразил(а) тебя ЗППП.", "down"); } 
             if (S.children > 0) { S.usedFlags.hadBaggage = true; addLog("Ты остался(ась) с ребёнком на руках.", "down"); }
           } },
         { text:"Поговорить напрямую", effects:{happiness:-5}, log:"Партнёр признался(ась). Вы расстались.",
@@ -2547,7 +2651,7 @@ function getStages() {
       ] },
     { age:30, title:"Переезд?", text:()=> `${S.name}, тебе 30.`,
       choices:()=>{
-        const newCountry = pick(Object.keys(COUNTRIES).filter(c=>c!==S.country));
+        const newCountry = pick(eraNames(S.birthYear ? S.birthYear + 30 : null).filter(c=>c!==S.country));
         return [
           { text:`Эмигрировать в ${COUNTRIES[newCountry].flag} ${newCountry}`, effects:{money:rand(-12,18),happiness:rand(-10,12),education:+6,health:-4,languages:+1,socialOpinion:-4,mental:rand(-6,6)}, log:`Ты переехал(а) в ${newCountry}.`, flags:()=>{ 
             S.emigrated=true; S.country=newCountry; S.flag=COUNTRIES[newCountry].flag; S.socialScore+=1;
@@ -2761,7 +2865,7 @@ function makeDebtStage(age, flagKey) {
         flags:()=>{ 
           if (isGirl && c.progressiveness === 0) {
             addLog("Тебя забрали в рабство.", "down");
-            S.usedFlags.enslaved = true; S.traumas.push("slavery"); S.debt = 0;
+            S.usedFlags.enslaved = true; S.traumas.push("slavery"); S.debt = 0; scheduleSlavery();
             S.happiness = clamp(S.happiness - 20); S.mental = clamp(S.mental - 20);
           } else {
             addLog("Тебя отправили на грязную работу.", "down");
@@ -2776,6 +2880,7 @@ function makeDebtStage(age, flagKey) {
             log: "Ты «договорилась» с кредитором.",
             flags: () => {
               S.usedFlags.favorsForDebt = true;
+              S.story.lostKids = S.children; S.story.hadPartnerThen = S.hasPartner;
               S.happiness = clamp(S.happiness - 10);
               S.mental = clamp(S.mental - 25);
               S.health = clamp(S.health - 5);
@@ -2796,17 +2901,20 @@ function makeDebtStage(age, flagKey) {
                 S.mental = clamp(S.mental - 20);
               }
 
-              if (chance(0.35)) {
-                S.hasSTD = true;
+              if (chance(0.6)) {
+                S.hasSTD = true; scheduleStd();
                 addLog("После этого ты подхватила ЗППП.", "down");
               }
 
               S.pendingVomit = true;
+              startFavorsThread();
             }
           });
         } else {
+          opts.push({ text:"Отработать долг на кредитора", effects:{happiness:-8, mental:-8}, log:"Ты отработал долг на кредитора.",
+            flags:()=>{ S.debt=0; S.usedFlags.paidDebt=true; S.story.creditorJob=true; schedule("creditor_job", rand(2,4)); } });
           opts.push({ text:"Продать почку", effects:{money:-S.debt, health:-25, happiness:-10, mental:-5}, log:"Ты продал(а) почку.",
-            flags:()=>{ S.debt=0; S.usedFlags.paidDebt=true; S.usedFlags.soldKidney=true; S.health=clamp(S.health-25); S.happiness=clamp(S.happiness-10); } });
+            flags:()=>{ S.debt=0; S.usedFlags.paidDebt=true; S.usedFlags.soldKidney=true; scheduleKidney(); S.health=clamp(S.health-25); S.happiness=clamp(S.happiness-10); } });
         }
       }
       return opts;
@@ -3385,7 +3493,7 @@ function makeCountryStage() {
   return {
     age: 27,
     title: "Особое событие страны",
-    skip:()=> !ev() || !!S.usedFlags.countryEventDone,
+    skip:()=> !ev() || !!S.usedFlags.countryEventDone || (S.birthYear && !(COUNTRIES[S.country] && COUNTRIES[S.country].historic)),
     text:()=> { const t = ev().text; return `${S.flag} ${S.country}. ${typeof t === "function" ? t() : t}`; },
     choices:()=> {
       const list = typeof ev().choices === "function" ? ev().choices() : ev().choices;
@@ -3396,6 +3504,919 @@ function makeCountryStage() {
     }
   };
 }
+
+/* ============================================================
+   ВЕТВЯЩИЙСЯ СЮЖЕТ: последствия выборов возвращаются через годы
+   ============================================================ */
+const PATH_LABELS = { career:"💼 Карьерист", social:"🎉 Душа общества", rebel:"🔥 Бунтарь", care:"🌿 Заботился(ась) о себе", joy:"🎈 Жил(а) для радости", family:"🏠 Семьянин", risk:"🎲 Рисковый(ая)", faith:"🕊️ Искатель веры" };
+function fate(t) { if (S.fate) S.fate.push(t); }
+function schedule(id, years) { if (!S.scheduled.some(s => s.id === id) && !S.echoesSeen.includes(id)) S.scheduled.push({ id, at: S.age + years }); }
+function scheduleStd() { schedule("std_followup", rand(1, 3)); }
+function scheduleKidney() { schedule("kidney_followup", rand(6, 10)); }
+function scheduleSlavery() { schedule("slavery_followup", rand(3, 6)); }
+function rebuildStages() { S.skipCache = {}; STAGES_CACHE = getStages(); }
+const prog = () => (COUNTRIES[S.country] ? COUNTRIES[S.country].progressiveness : 1) || 0;
+const therapyQ = () => (COUNTRIES[S.country] ? COUNTRIES[S.country].therapyQuality : 0.3) || 0;
+const supportiveParents = () => !!(S.parentTrait && ["understanding","kind","loving","caring","responsive"].includes(S.parentTrait.id));
+const ptId = () => (S.partnerTrait && S.partnerTrait.id) || "";
+const st = () => S.story;
+
+function startFavorsThread() {
+  const s = st();
+  if (s.favors) { S.echoesSeen = S.echoesSeen.filter(x => x !== "favors_bonded"); favorsEnd("bonded", "Ты снова оказалась в зависимости от кредиторов.", "down"); return; }
+  s.favors = true; s.favorsState = "hidden"; s.favorsAge = S.age;
+  schedule("favors_blackmail", rand(2, 4));
+  if (s.lostKids) schedule("favors_kids", rand(6, 9));
+  if (s.hadPartnerThen) schedule("favors_ex", rand(3, 6));
+}
+function favorsCycleNext() { if (["bonded","trapped","trapped_final"].includes(st().favorsState) && !S.scheduled.some(x => x.id === "favors_cycle")) S.scheduled.push({ id: "favors_cycle", at: S.age + rand(2, 4) }); }
+function favorsEnd(state, text, col) { st().favorsState = state; if (state === "bonded") schedule("favors_bonded", rand(3, 5)); favorsCycleNext(); if (text) addLog(text, col || "special"); }
+
+const FAV_ESCAPE = ["Германия","Канада","Швеция","Нидерланды","Великобритания","Ирландия","Новая Зеландия","Австрия"].filter(n => typeof COUNTRIES !== "undefined" && COUNTRIES[n]);
+
+const STORY_EVENTS = {
+  favors_blackmail: {
+    tag: "Старая «договорённость»",
+    text: () => "Кредитор не забыл о той «договорённости». Он дал понять: тайна будет храниться, только пока ты «сотрудничаешь». Иначе о ней узнают все — родные, соседи, коллеги.",
+    choices: () => [
+      ch("Подчиниться снова", { mental:-15, happiness:-8, money:+5 }, "Ты уступила шантажу, и он продолжился.", () => favorsEnd("bonded")),
+      ch("Рассказать близким самой", { mental:+6, socialOpinion:-4 }, "Ты решила рассказать всё сама.", () => {
+        const p = 0.25 + (supportiveParents() ? 0.35 : 0) + 0.12 * prog();
+        if (chance(Math.min(0.9, p))) { st().foundSupport = true; S.usedFlags.foundSupport = true; S.happiness = clamp(S.happiness + 12); S.mental = clamp(S.mental + 12); favorsEnd("freed", "Близкие выслушали тебя и не отвернулись. Шантаж потерял силу.", "up"); }
+        else { S.socialOpinion = clamp(S.socialOpinion - 12); S.mental = clamp(S.mental - 10); S.happiness = clamp(S.happiness - 10); favorsEnd("exposed", "Тайна стала известна, многие отвернулись.", "down"); schedule("favors_exposed", rand(1, 2)); }
+      }),
+      ch("Обратиться в полицию или кризисный центр", { mental:-3 }, "Ты решилась обратиться за помощью.", () => {
+        const p = 0.2 + 0.2 * prog() + 0.3 * therapyQ();
+        if (chance(Math.min(0.85, p))) { S.usedFlags.justice = true; S.mental = clamp(S.mental + 10); S.happiness = clamp(S.happiness + 8); S.socialOpinion = clamp(S.socialOpinion + 3); favorsEnd("justice", "Дело приняли всерьёз: кредитора привлекли к ответственности.", "up"); }
+        else { S.mental = clamp(S.mental - 12); S.socialOpinion = clamp(S.socialOpinion - 4); favorsEnd("bonded", "Заявление положили под сукно, а кредитор узнал о нём первым.", "down"); }
+      }),
+      ch("Бежать из города", { money:-15, happiness:-3 }, "Ты собрала вещи и уехала ночью.", () => {
+        if (chance(0.55)) { S.usedFlags.freedFavors = true; favorsEnd("freed", "Ты исчезла из его поля зрения и начала с нуля.", "up"); }
+        else { S.health = clamp(S.health - 6); S.mental = clamp(S.mental - 8); favorsEnd("bonded", "Тебя нашли. Всё стало только хуже.", "down"); }
+      }, needMoney(15)),
+      ch("Откупиться окончательно", { money:-30, mental:+8 }, "Ты заплатила, чтобы закрыть эту главу.", () => { S.usedFlags.freedFavors = true; favorsEnd("freed", "Расписка о «полном расчёте» наконец у тебя на руках.", "up"); }, needMoney(30))
+    ]
+  },
+  favors_bonded: {
+    tag: "Замкнутый круг",
+    text: () => "Годы идут, а ты всё ещё зависишь от кредитора. Соседка из кризисного центра шепчет, что есть способ выйти.",
+    choices: () => [
+      ch("Принять помощь центра", { mental:+4 }, "Ты решилась на встречу с консультантом.", () => {
+        if (chance(0.35 + 0.25 * prog() + 0.2 * therapyQ())) { st().foundSupport = true; S.usedFlags.foundSupport = true; S.usedFlags.freedFavors = true; S.mental = clamp(S.mental + 12); S.happiness = clamp(S.happiness + 12); favorsEnd("freed", "С помощью специалистов ты вышла из-под его власти.", "up"); }
+        else { S.mental = clamp(S.mental - 8); favorsEnd("trapped", "Помощь не пришла: у центра не хватило сил и средств.", "down"); }
+      }),
+      ch("Терпеть дальше", { mental:-12, money:+10, happiness:-8 }, "Ты решила потерпеть.", () => favorsEnd("trapped_final", "Ты смирилась с этим положением.", "down")),
+      ch("Уехать за границу", { money:-25 }, "Ты продала всё и уехала.", () => {
+        if (FAV_ESCAPE.length) { toCountry(pick(FAV_ESCAPE), "Ты эмигрировала, оставив всё позади."); S.usedFlags.freedFavors = true; favorsEnd("freed"); }
+        else favorsEnd("trapped");
+      }, needMoney(25))
+    ]
+  },
+  favors_cycle: {
+    tag: "Он не отпускает",
+    text: () => {
+      const n = st().cycles || 0;
+      return n < 2
+        ? "Кредитор снова вызывает тебя к себе. Долг давно перестал быть причиной: теперь он просто пользуется тобой, потому что может. Ты чувствуешь себя вещью, которую берут, когда вздумается."
+        : "Прошли годы, а ничего не изменилось. Кредитор считает тебя своей. Он звонит, называет время и место, и ты каждый раз ненавидишь себя за то, что приходишь.";
+    },
+    choices: () => [
+      ch("Подчиниться", { mental:-12, happiness:-10, health:-3, money:+4 }, "Ты снова пошла к нему. Было так же мерзко, как и в первый раз.", () => {
+        st().cycles = (st().cycles || 0) + 1;
+        if (chance(0.4)) { S.hasSTD = true; S.health = clamp(S.health - 8); addLog("Ты заразилась и скрываешь это от всех.", "down"); }
+        if (st().cycles >= 3 && st().favorsState === "bonded") st().favorsState = "trapped";
+        if (st().cycles >= 5) st().favorsState = "trapped_final";
+        favorsCycleNext();
+      }),
+      ch("Попытаться отказаться", { mental:-4 }, "Ты сказала «нет». Он усмехнулся и напомнил, что знает про тебя всё.", () => {
+        if (chance(0.5)) { S.mental = clamp(S.mental - 8); S.socialOpinion = clamp(S.socialOpinion - 4); addLog("Он пригрозил рассказать всем, и ты сдалась.", "down"); st().cycles = (st().cycles || 0) + 1; }
+        else { addLog("В этот раз он отступил, но ненадолго.", "up"); S.mental = clamp(S.mental + 4); }
+        favorsCycleNext();
+      }),
+      ch("Просить помощи", { mental:-3 }, "Ты решилась обратиться к тем, кому можно доверять.", () => {
+        if (chance(Math.min(0.7, 0.12 + 0.18 * prog() + 0.25 * therapyQ() + (supportiveParents() ? 0.2 : 0)))) {
+          st().foundSupport = true; S.usedFlags.foundSupport = true; S.usedFlags.justice = true; S.mental = clamp(S.mental + 12); S.happiness = clamp(S.happiness + 10);
+          favorsEnd("justice", "Тебе поверили. Кредитора привлекли к ответственности.", "up");
+        } else { S.mental = clamp(S.mental - 8); addLog("Помощь не пришла, а он узнал, что ты жаловалась.", "down"); st().cycles = (st().cycles || 0) + 1; favorsCycleNext(); }
+      }),
+      ch("Бежать", { money:-25, happiness:-4 }, "Ты собрала вещи и уехала, никому не сказав куда.", () => {
+        if (chance(0.5)) { S.usedFlags.freedFavors = true; favorsEnd("freed", "Ты скрылась и начала жизнь заново.", "up"); }
+        else { S.health = clamp(S.health - 8); S.mental = clamp(S.mental - 8); addLog("Он нашёл тебя и стал жёстче.", "down"); st().cycles = (st().cycles || 0) + 1; favorsCycleNext(); }
+      }, needMoney(25)),
+      ch("Откупиться окончательно", { money:-40, mental:+8 }, "Ты отдала все накопления, чтобы он оставил тебя в покое.", () => { S.usedFlags.freedFavors = true; favorsEnd("freed", "Он взял деньги и больше не звонил.", "up"); }, needMoney(40))
+    ]
+  },
+  favors_exposed: {
+    tag: "Слухи",
+    text: () => "Слухи о твоём прошлом расползлись по округе. На тебя косо смотрят даже те, кто раньше здоровался.",
+    choices: () => [
+      ch("Переехать в другое место", { money:-8, mental:+4 }, "Ты переехала туда, где тебя не знают.", () => { S.socialOpinion = clamp(S.socialOpinion + 10); }, needMoney(8)),
+      ch("Держать голову высоко", { mental:+5, socialOpinion:-3 }, "Ты не стала оправдываться.", () => { if (chance(0.3 + 0.2 * prog())) { S.socialOpinion = clamp(S.socialOpinion + 8); addLog("Со временем многие тебя зауважали.", "up"); } }),
+      ch("Уйти в себя", { mental:-10, happiness:-6 }, "Ты почти перестала выходить из дома.")
+    ]
+  },
+  favors_kids: {
+    tag: "Дети из прошлого",
+    text: () => "Взрослые дети, которые когда-то отвернулись, нашли тебя. Они хотят понять, что тогда произошло.",
+    choices: () => [
+      ch("Рассказать всю правду", { mental:+8 }, "Ты рассказала им всё, как есть.", () => {
+        if (chance(0.5 + 0.25 * therapyQ() + 0.1 * prog())) { S.children = Math.max(1, st().lostKids || 1); S.hadChild = true; S.happiness = clamp(S.happiness + 25); S.mental = clamp(S.mental + 12); addLog("Дети поняли и вернулись в твою жизнь.", "up"); st().kidsBack = true; }
+        else { S.mental = clamp(S.mental - 6); addLog("Они выслушали, но не простили.", "down"); }
+      }),
+      ch("Промолчать", { mental:-8, happiness:-6 }, "Ты не нашла слов, и разговор закончился."),
+      ch("Не отвечать на письма", { mental:-4, happiness:-4 }, "Ты оставила письма без ответа.")
+    ]
+  },
+  favors_ex: {
+    tag: "Бывший(ая) партнёр",
+    text: () => "Бывший партнёр, который ушёл после той истории, просит о встрече: «Я хочу понять».",
+    choices: () => [
+      ch("Встретиться и объясниться", { mental:+5 }, "Вы встретились спустя годы.", () => {
+        if (chance(0.4 + 0.1 * prog())) { S.hasPartner = true; S.partnerTrait = generatePartner().trait; applyPartnerTrait(); S.happiness = clamp(S.happiness + 15); addLog("Вы помирились и начали заново.", "up"); }
+        else { S.mental = clamp(S.mental + 4); addLog("Вы расстались мирно, без обид.", "up"); }
+      }),
+      ch("Отказать во встрече", { mental:+2, happiness:-3 }, "Ты решила не открывать эту дверь.")
+    ]
+  },
+  favors_collector: {
+    tag: "Остаток долга",
+    text: () => "Кредитор вернулся: долг не закрыт до конца, и он требует остаток.",
+    choices: () => [
+      ch("Погасить остаток", { mental:+6 }, "Ты рассчиталась до копейки.", () => { const d = Math.max(0, S.debt || 0); loseMoney(d); S.debt = 0; S.usedFlags.paidDebt = true; }, () => S.money < (S.debt || 0) ? `Нужно минимум ${S.debt} монет` : ""),
+      ch("Пойти к юристу", { money:-8 }, "Ты обратилась к юристу.", () => { if (chance(0.45 + 0.1 * prog())) { S.debt = 0; S.usedFlags.paidDebt = true; addLog("Суд признал расписку недействительной.", "up"); } else addLog("Юрист развёл руками: долг остаётся.", "down"); }, needMoney(8)),
+      ch("Игнорировать", { health:-8, mental:-10, happiness:-6 }, "Ты перестала брать трубку.")
+    ]
+  },
+  std_followup: {
+    tag: "Анализы",
+    text: () => "Анализы подтвердили диагноз, который ты скрывала от себя. Врач говорит, что при лечении всё поправимо.",
+    choices: () => [
+      ch("Пройти лечение", { money:-10, health:+4 }, "Ты начала лечение.", () => { if (chance(0.85)) { S.hasSTD = false; S.usedFlags.stdCured = true; S.health = clamp(S.health + 6); addLog("Ты полностью вылечилась.", "up"); } else addLog("Лечение идёт тяжело, но врачи не отступают.", "down"); }, needMoney(10)),
+      ch("Скрывать и не лечиться", { health:-8, mental:-8 }, "Ты решила не обращаться к врачам."),
+      ch("Рассказать партнёру", { mental:+3 }, "Ты честно рассказала партнёру.", () => {
+        if (S.hasPartner) {
+          if (["loving","supportive","smart"].includes(ptId()) || chance(0.35)) { S.happiness = clamp(S.happiness + 8); addLog("Партнёр остался рядом и поддержал тебя.", "up"); }
+          else { S.hasPartner = false; S.partnerTrait = null; S.happiness = clamp(S.happiness - 12); addLog("Партнёр не смог принять это и ушёл.", "down"); }
+        }
+      })
+    ]
+  },
+  kidney_followup: {
+    tag: "Последствия операции",
+    text: () => "После давней операции тебя всё чаще мучают боли в боку. Врач просит срочно пройти обследование.",
+    choices: () => [
+      ch("Пройти обследование", { money:-8, health:+10 }, "Ты начала наблюдаться у врача.", null, needMoney(8)),
+      ch("Игнорировать боль", { health:-20, mental:-4 }, "Ты решила, что обойдётся."),
+      ch("Подать в суд на посредника", { money:-6 }, "Ты решила добиваться компенсации.", () => { if (chance(0.3)) { S.money += 24; addLog("Суд присудил тебе компенсацию.", "up"); } else addLog("Посредник бесследно исчез.", "down"); }, needEdu(40))
+    ]
+  },
+  slavery_followup: {
+    tag: "Шанс на свободу",
+    text: () => "В неволе ты слышала, что есть человек, готовый помочь с побегом. Но его помощь стоит дорого, а ошибка может стоить слишком многого.",
+    choices: () => [
+      ch("Рискнуть и бежать", { health:-10 }, "Ты решилась на побег.", () => { if (chance(0.4)) { S.usedFlags.escapedSlavery = true; S.mental = clamp(S.mental + 10); addLog("Тебе удалось вырваться на свободу.", "up"); } else { S.health = clamp(S.health - 15); S.mental = clamp(S.mental - 10); addLog("Побег сорвался, тебя вернули.", "down"); } }),
+      ch("Накопить и выкупить свободу", { money:-40, mental:+8 }, "Ты откупилась.", () => { S.usedFlags.escapedSlavery = true; }, needMoney(40)),
+      ch("Смириться", { mental:-10, happiness:-8 }, "Ты решила не рисковать.")
+    ]
+  },
+  creditor_job: {
+    tag: "Работа на кредитора",
+    text: () => "Кредитор доволен твоей работой и предлагает остаться «в деле» — за деньги и защиту.",
+    choices: () => [
+      ch("Согласиться", { money:+15, socialOpinion:-6, mental:-4 }, "Ты вошёл(ла) в его круг.", () => joinCrime()),
+      ch("Отказаться", { mental:+4 }, "Ты ушёл(ла).", () => { if (chance(0.4)) { S.health = clamp(S.health - 8); addLog("Тебе пригрозили и избили на прощание.", "down"); } }),
+      ch("Заявить в полицию", { mental:-2 }, "Ты пошёл(ла) в полицию.", () => { if (chance(0.25 + 0.25 * prog())) { S.socialOpinion = clamp(S.socialOpinion + 5); S.mental = clamp(S.mental + 8); addLog("Схему вскрыли, а тебя поблагодарили.", "up"); } else { S.health = clamp(S.health - 10); addLog("Заявление не приняли, и тебе угрожали.", "down"); } })
+    ]
+  }
+};
+
+/* Эхо прошлых выборов: небольшие события, возникающие, если игрок выбирал определённые пути */
+const E = (id, min, max, when, tag, text, choices) => ({ id, min, max, when, tag, text, choices });
+const STORY_ECHOES = [
+  E("echo_hazed", 24, 60, () => S.usedFlags.armyHazed && !S.usedFlags.armyHero, "Эхо армии",
+    () => "Ночью тебе снова снится казарма. Старые обиды всплывают без предупреждения.",
+    () => [ ch("Пойти к психологу", { money:-6, mental:+10 }, "Ты начала разговаривать со специалистом.", null, needMoney(6)),
+            ch("Заглушить алкоголем", { addiction:+10, mental:-4, happiness:+2 }, "Ты начал(а) пить по вечерам."),
+            ch("Рассказать близким", { mental:+6, happiness:+4 }, "Ты впервые рассказал(а) об этом вслух.") ]),
+  E("echo_dodge", 25, 50, () => S.usedFlags.dodgedArmy, "Эхо армии",
+    () => "Бывшие одноклассники собрались на встречу: многие служили. Кто-то спрашивает, почему тебя там не было.",
+    () => [ ch("Признаться честно", { socialOpinion:-2, mental:+4 }, "Ты сказал(а), как было."),
+            ch("Придумать историю", { socialOpinion:+2, mental:-4 }, "Ты приврал(а), и тебя чуть не разоблачили."),
+            ch("Не идти на встречу", { happiness:-3 }, "Ты не пошёл(ла).") ]),
+  E("echo_hero", 28, 60, () => S.usedFlags.armyHero, "Эхо армии",
+    () => "Однополчане собирают объединение ветеранов и зовут тебя в совет.",
+    () => [ ch("Вступить", { socialOpinion:+6, happiness:+6, money:-2 }, "Ты стал(а) частью братства."),
+            ch("Отказаться", { happiness:-2 }, "Ты решил(а) не возвращаться к прошлому.") ]),
+  E("echo_armybully", 25, 60, () => S.usedFlags.armyBully, "Эхо армии",
+    () => "Тебе пишет бывший сослуживец, над которым ты издевался(ась). Ему было тяжело все эти годы.",
+    () => [ ch("Извиниться", { mental:+8, socialOpinion:+2 }, "Ты попросил(а) прощения."),
+            ch("Сделать вид, что не помнишь", { mental:-5 }, "Ты не ответил(а).") ]),
+  E("echo_cheater", 28, 65, () => S.usedFlags.cheated, "Эхо измены",
+    () => S.hasPartner ? "Старый секрет об измене едва не всплыл: общий знакомый проговорился." : "Одиночество напоминает о том, как ты когда-то изменил(а).",
+    () => S.hasPartner
+      ? [ ch("Признаться первым(ой)", { mental:+4 }, "Ты решился(ась) на честный разговор.", () => { if (["loving","supportive","smart"].includes(ptId()) || chance(0.4)) { addLog("Партнёр простил, хотя осадок остался.", "up"); S.happiness = clamp(S.happiness - 4); } else { S.hasPartner = false; S.partnerTrait = null; S.happiness = clamp(S.happiness - 14); addLog("Партнёр ушёл.", "down"); } }),
+          ch("Отрицать всё", { mental:-6 }, "Ты отрицал(а) до последнего.", () => { if (chance(0.3)) { S.hasPartner = false; S.partnerTrait = null; S.happiness = clamp(S.happiness - 12); addLog("Партнёр тебе не поверил и ушёл.", "down"); } }) ]
+      : [ ch("Принять урок", { mental:+5 }, "Ты сделал(а) выводы."), ch("Жить как раньше", { happiness:-2 }, "Ты ничего не изменил(а).") ]),
+  E("echo_cheated_on", 25, 60, () => S.usedFlags.wasCheatedOn, "Эхо измены",
+    () => S.hasPartner ? "Новый партнёр задерживается допоздна, и старые страхи просыпаются." : "Тебе трудно кому-то довериться после измены.",
+    () => [ ch("Пойти к семейному психологу", { money:-6, mental:+8 }, "Ты работал(а) над доверием.", null, needMoney(6)),
+            ch("Проверять телефон", { mental:-6, happiness:-6 }, "Ты начал(а) следить.", () => { if (S.hasPartner && chance(0.3)) { S.hasPartner = false; S.partnerTrait = null; addLog("Партнёр не вынес недоверия.", "down"); } }),
+            ch("Довериться", { mental:+4, happiness:+4 }, "Ты решил(а) рискнуть.") ]),
+  E("echo_schoolbully", 25, 55, () => S.usedFlags.schoolBully, "Эхо школы",
+    () => "Ты случайно встретил(а) человека, которого травил(а) в школе.",
+    () => [ ch("Извиниться", { mental:+8, socialOpinion:+3 }, "Ты попросил(а) прощения спустя годы."),
+            ch("Отвернуться", { mental:-4 }, "Ты сделал(а) вид, что не узнал(а).") ]),
+  E("echo_gang", 28, 65, () => S.isCriminal && S.gangLevel >= 1, "Эхо банды",
+    () => "Полиция снова интересуется твоими старыми знакомыми. Один из них предлагает тебе подставиться вместо него.",
+    () => [ ch("Выйти из банды", { money:-10, mental:+6 }, "Ты порвал(а) с прошлым.", () => { S.isCriminal = false; S.gangLevel = 0; }),
+            ch("Остаться в деле", { money:+10 }, "Ты решил(а) остаться.", () => arrested(0.35, "Тебя задержали на допрос.", 10, 10, 10)),
+            ch("Дать показания", { socialOpinion:-8, mental:-3 }, "Ты сдал(а) старых знакомых.", () => { if (chance(0.5)) { S.isCriminal = false; S.gangLevel = 0; addLog("Тебе пошли навстречу, но от прошлого пришлось отказаться.", "up"); } else { hurt(12, 6); addLog("Тебя нашли и жестоко избили.", "down"); } }) ]),
+  E("echo_stayclean", 30, 60, () => S.usedFlags.stayedClean || (S.addiction === 0 && S.age > 30 && S.usedFlags.beatAddiction), "Эхо выбора",
+    () => "Старый друг, который так и не справился с зависимостью, просит у тебя помощи.",
+    () => [ ch("Помочь выбраться", { money:-6, mental:+6, socialOpinion:+3 }, "Ты помог(ла) другу.", null, needMoney(6)),
+            ch("Дать денег и уйти", { money:-3, mental:-2 }, "Ты откупился(ась) деньгами."),
+            ch("Отказать", { mental:-4 }, "Ты закрыл(а) дверь.") ]),
+  E("echo_addict", 30, 70, () => S.addiction >= 40, "Эхо зависимости",
+    () => "Близкие устроили серьёзный разговор о твоей зависимости.",
+    () => [ ch("Пойти на лечение", { money:-12, mental:+6 }, "Ты согласился(ась) лечиться.", () => { S.addiction = Math.max(0, S.addiction - 30); if (S.addiction < 15) S.usedFlags.beatAddiction = true; }, needMoney(12)),
+            ch("Отрицать проблему", { mental:-6, socialOpinion:-4 }, "Ты оттолкнул(а) близких.") ]),
+  E("echo_homesick", 35, 70, () => S.emigrated && S.birthCountry !== S.country, "Эхо переезда",
+    () => `Ты уже много лет живёшь вдали от родины. Тоска по дому становится сильнее.`,
+    () => [ ch("Вернуться на родину", { money:-8, happiness:+10 }, "Ты вернулся(ась) домой.", () => { S.country = S.birthCountry; S.flag = COUNTRIES[S.birthCountry].flag; S.emigrated = false; S.usedFlags.returnedHome = true; }, needMoney(8)),
+            ch("Позвать родных в гости", { money:-6, happiness:+6 }, "Родные приехали к тебе.", null, needMoney(6)),
+            ch("Смириться с тоской", { happiness:-5, mental:-4 }, "Ты привыкал(а) жить без дома.") ]),
+  E("echo_hiddenlgbt", 30, 65, () => isLgbt() && !S.cameOut, "Эхо тайны",
+    () => "Ты столько лет скрываешь, кто ты. Близкие снова спрашивают, почему ты до сих пор один(одна).",
+    () => [ ch("Открыться", { mental:+6 }, "Ты рассказал(а) правду.", () => { if (chance(0.25 + (supportiveParents() ? 0.35 : 0) + 0.15 * prog())) { S.cameOut = true; S.selfAccepted = true; S.happiness = clamp(S.happiness + 14); addLog("Близкие приняли тебя.", "up"); } else { S.cameOut = true; S.socialOpinion = clamp(S.socialOpinion - 10); S.happiness = clamp(S.happiness - 8); addLog("Часть родных отвернулась.", "down"); } }),
+            ch("Остаться в тени", { mental:-6, happiness:-4 }, "Ты промолчал(а).") ]),
+  E("echo_outlgbt", 35, 70, () => isLgbt() && S.cameOut, "Эхо откровенности",
+    () => "Родственник, который когда-то не принял тебя, неожиданно просит о встрече.",
+    () => [ ch("Встретиться", { mental:+4 }, "Ты решил(а) выслушать.", () => { if (chance(0.5)) { S.happiness = clamp(S.happiness + 10); addLog("Вы помирились.", "up"); } else { S.mental = clamp(S.mental - 4); addLog("Разговор не получился.", "down"); } }),
+            ch("Отказать", { mental:+2 }, "Ты не стал(а) возвращаться к этому.") ]),
+  E("echo_adultkids", 45, 72, () => S.children > 0, "Эхо семьи",
+    () => "Твои дети выросли. Кому-то нужна помощь с жильём, а кто-то зовёт тебя в гости.",
+    () => [ ch("Помочь деньгами", { money:-8, happiness:+10, mental:+4 }, "Ты помог(ла) детям встать на ноги.", null, needMoney(8)),
+            ch("Дать совет и поддержку", { happiness:+6, mental:+3 }, "Ты был(а) рядом."),
+            ch("Не вмешиваться", { happiness:-2 }, "Ты оставил(а) их самим решать.") ]),
+  E("echo_bizpartner", 30, 62, () => S.businessLevel >= 1, "Эхо бизнеса",
+    () => "Компаньон предлагает сомнительную схему, которая быстро принесёт прибыль.",
+    () => [ ch("Согласиться", { money:+14, socialOpinion:-2 }, "Ты рискнул(а) репутацией.", () => arrested(0.3, "Схема вскрылась, начались проверки.", 6, 8, 12)),
+            ch("Отказаться", { socialOpinion:+3, happiness:-2 }, "Ты не стал(а) рисковать."),
+            ch("Выкупить его долю", { money:-25 }, "Ты стал(а) единственным владельцем.", () => { S.businessLevel += 1; }, needMoney(25)) ]),
+  E("echo_doctor", 30, 62, () => S.profession === "doctor", "Эхо профессии",
+    () => "Пациент подал жалобу на твоё лечение. Дело неоднозначное.",
+    () => [ ch("Признать ошибку", { socialOpinion:-3, mental:+6, money:-4 }, "Ты честно признал(а) свою ошибку."),
+            ch("Бороться юридически", { money:-6 }, "Ты нанял(а) адвоката.", () => { if (chance(0.5)) { S.socialOpinion = clamp(S.socialOpinion + 4); addLog("Тебя оправдали.", "up"); } else { S.socialOpinion = clamp(S.socialOpinion - 8); addLog("Суд встал на сторону пациента.", "down"); } }) ]),
+  E("echo_economist", 30, 62, () => S.profession === "economist", "Эхо профессии",
+    () => "Руководство просит «подправить» отчётность перед проверкой.",
+    () => [ ch("Подправить", { money:+12 }, "Ты выполнил(а) просьбу.", () => arrested(0.3, "Проверка вскрыла махинации.", 6, 8, 12)),
+            ch("Отказаться", { socialOpinion:+3, happiness:-2 }, "Ты отказался(ась) подделывать данные."),
+            ch("Сообщить в контролирующий орган", { mental:+3 }, "Ты решился(ась) на заявление.", () => { if (chance(0.5)) { S.socialOpinion = clamp(S.socialOpinion + 8); } else { S.money = Math.max(0, S.money - 8); addLog("Тебя уволили за «вынос сора из избы».", "down"); } }) ]),
+  E("echo_police", 30, 62, () => S.profession === "police", "Эхо профессии",
+    () => "Задержанный предлагает тебе крупную сумму за закрытые глаза.",
+    () => [ ch("Взять деньги", { money:+10, mental:-4 }, "Ты взял(а) взятку.", () => arrested(0.25, "Внутренняя проверка вышла на тебя.", 8, 10, 15)),
+            ch("Отказать", { socialOpinion:+4, mental:+2 }, "Ты отказался(ась) от взятки."),
+            ch("Доложить начальству", { socialOpinion:+2 }, "Ты доложил(а) о попытке подкупа.", () => { if (chance(0.3)) { S.happiness = clamp(S.happiness - 6); addLog("Коллеги отвернулись от «стукача».", "down"); } }) ]),
+  E("echo_lawyer", 30, 62, () => S.profession === "lawyer", "Эхо профессии",
+    () => "К тебе пришёл клиент с сомнительной репутацией и огромным гонораром.",
+    () => [ ch("Взяться за дело", { money:+12, socialOpinion:-4 }, "Ты защищал(а) сомнительного клиента."),
+            ch("Отказаться", { mental:+3, happiness:-2 }, "Ты не стал(а) браться.") ]),
+  E("echo_rapist", 30, 70, () => S.usedFlags.rapist, "Эхо прошлого",
+    () => "Давний проступок не даёт тебе покоя. Совесть мучает, а тот человек так и не получил справедливости.",
+    () => [ ch("Прийти с повинной", { mental:+10, socialOpinion:-15, health:-6 }, "Ты явился(ась) с повинной.", () => { S.usedFlags.confessed = true; S.isCriminal = true; S.traumas.push("arrest"); }),
+            ch("Скрывать дальше", { mental:-12, happiness:-8 }, "Ты решил(а) молчать.") ]),
+  E("echo_debt", 30, 70, () => S.debt > 0 && !S.story.favors, "Эхо долгов",
+    () => "К тебе снова пришли по поводу невыплаченного долга.",
+    () => [ ch("Договориться о рассрочке", { money:-6, mental:+4 }, "Вы договорились о рассрочке.", () => { S.debt = Math.max(0, S.debt - 20); }, needMoney(6)),
+            ch("Скрыться у родни", { happiness:-4, mental:-4 }, "Ты уехал(а) на время."),
+            ch("Игнорировать", { health:-6, mental:-8 }, "Ты не брал(а) трубку.") ]),
+  E("echo_parents", 40, 68, () => !!S.parentTrait, "Эхо семьи",
+    () => supportiveParents() ? "Родителям нужен уход: они всегда были рядом, и теперь им нужна твоя помощь." : "Родителям нужна помощь, хотя когда-то они мало заботились о тебе.",
+    () => supportiveParents()
+      ? [ ch("Взять их к себе", { money:-8, mental:+4, happiness:+6 }, "Ты ухаживал(а) за родителями."),
+          ch("Оплатить пансионат", { money:-14 }, "Ты оплатил(а) хороший уход."),
+          ch("Отдалиться", { socialOpinion:-4, mental:-6 }, "Ты не нашёл(ла) времени.") ]
+      : [ ch("Простить и помочь", { money:-6, mental:+8 }, "Ты нашёл(ла) силы простить."),
+          ch("Не вмешиваться", { mental:-2, happiness:-2 }, "Ты решил(а) не помогать.") ]),
+  E("echo_partner", 30, 62, () => S.hasPartner, "Эхо отношений",
+    () => ptId() === "jealous" ? "Ревность партнёра дошла до ультиматума." : ptId() === "cold" ? "Партнёр всё больше отдаляется, вы почти не разговариваете." : "В отношениях наступил кризис: накопились усталость и обиды.",
+    () => [ ch("Серьёзно поговорить", { mental:+3 }, "Вы поговорили откровенно.", () => { if (["loving","supportive","smart","funny"].includes(ptId()) || chance(0.4)) { S.happiness = clamp(S.happiness + 10); addLog("Разговор помог.", "up"); } else addLog("Разговор ничего не изменил.", "down"); }),
+            ch("Расстаться", { happiness:-8, mental:+2 }, "Вы расстались.", () => { S.hasPartner = false; S.partnerTrait = null; }),
+            ch("Терпеть", { mental:-6, happiness:-3 }, "Ты решил(а) терпеть.") ]),
+  E("echo_hereditary", 40, 72, () => !!S.hereditaryDisease, "Эхо наследственности",
+    () => "Семейная болезнь снова напомнила о себе.",
+    () => [ ch("Лечиться системно", { money:-10, health:+8 }, "Ты начал(а) регулярное лечение.", null, needMoney(10)),
+            ch("Махнуть рукой", { health:-12 }, "Ты не стал(а) лечиться.") ]),
+  E("echo_traumas", 30, 66, () => S.traumas.length >= 2, "Эхо травм",
+    () => "Накопившиеся переживания дают о себе знать: ты почти не спишь.",
+    () => [ ch("Пройти терапию", { money:-8, mental:+10 }, "Ты начал(а) терапию.", () => { if (chance(therapyQ())) { S.mental = clamp(S.mental + 8); addLog("Терапия действительно помогла.", "up"); } }, needMoney(8)),
+            ch("Держать всё в себе", { mental:-8, health:-4 }, "Ты ни с кем не делился(ась).") ]),
+  E("echo_languages", 28, 60, () => (S.languages || 1) >= 3, "Эхо знаний",
+    () => "Иностранная компания предлагает тебе интересную работу благодаря знанию языков.",
+    () => [ ch("Согласиться", { money:+14, happiness:+4 }, "Ты принял(а) предложение."),
+            ch("Отказаться", { happiness:-1 }, "Ты остался(ась) на прежнем месте.") ]),
+  E("echo_rich", 40, 75, () => S.money >= 80, "Эхо богатства",
+    () => "У тебя накопилось много денег, и многие подсказывают, как ими распорядиться.",
+    () => [ ch("Пожертвовать на благотворительность", { money:-20, socialOpinion:+8, happiness:+6 }, "Ты помог(ла) тем, кому это нужнее.", null, needMoney(20)),
+            ch("Вложить в рискованный проект", { money:-10 }, "Ты вложился(ась).", () => { if (chance(0.45)) { S.money += 30; addLog("Вложение окупилось.", "up"); } else addLog("Проект прогорел.", "down"); }, needMoney(10)),
+            ch("Позволить себе жизнь мечты", { money:-15, happiness:+10 }, "Ты наконец расслабился(ась).", null, needMoney(15)) ]),
+  E("echo_rebel", 28, 70, () => S.path.rebel >= 4, "Эхо характера",
+    () => "Твоя прямолинейность давно известна. Теперь влиятельный человек предлагает тебе сделку: тишина в обмен на выгоду.",
+    () => [ ch("Принять сделку", { money:+10, socialOpinion:-4, mental:-4 }, "Ты согласился(ась) на компромисс."),
+            ch("Отказаться и говорить правду", { socialOpinion:+3, mental:+4, money:-4 }, "Ты не стал(а) молчать.") ]),
+  E("echo_career", 38, 66, () => S.path.career >= 5, "Эхо амбиций",
+    () => "Тебе предлагают возглавить крупное направление. Ответственность огромная.",
+    () => [ ch("Принять", { money:+15, health:-6, happiness:-3 }, "Ты возглавил(а) направление."),
+            ch("Отказаться", { happiness:+4, mental:+3 }, "Ты выбрал(а) спокойную жизнь.") ]),
+  E("echo_family", 35, 70, () => S.path.family >= 5, "Эхо семьи",
+    () => "Вся большая семья собирается на праздник. Ты оказался(ась) в центре внимания.",
+    () => [ ch("Организовать праздник", { money:-6, happiness:+10, socialOpinion:+3 }, "Праздник удался."),
+            ch("Прийти скромно", { happiness:+4 }, "Ты просто побыл(а) с родными.") ]),
+  E("echo_joy", 30, 70, () => S.path.joy >= 5, "Эхо радостей",
+    () => "Друзья зовут тебя в путешествие мечты.",
+    () => [ ch("Поехать", { money:-10, happiness:+12 }, "Это было незабываемо.", null, needMoney(10)),
+            ch("Остаться дома", { happiness:-2 }, "Ты решил(а) не тратиться.") ]),
+  E("echo_faith", 30, 70, () => S.path.faith >= 5, "Эхо веры",
+    () => "Община предлагает тебе стать наставником для молодых.",
+    () => [ ch("Стать наставником", { faith:+6, socialOpinion:+5, happiness:+6 }, "Ты начал(а) вести молодых."),
+            ch("Отказаться", { happiness:-1 }, "Ты решил(а) остаться в стороне.") ]),
+  E("echo_care", 35, 70, () => S.path.care >= 5 && S.health >= 60, "Эхо привычек",
+    () => "Твоя здоровая жизнь вдохновила многих. Тебя приглашают выступить наставником.",
+    () => [ ch("Согласиться", { socialOpinion:+5, happiness:+6 }, "Ты делился(ась) опытом."),
+            ch("Отказаться", { mental:+2 }, "Ты предпочёл(ла) тишину.") ]),
+  E("echo_favors_end", 52, 85, () => ["freed","justice","trapped_final","trapped","exposed"].includes(S.story.favorsState), "Эхо прошлого",
+    () => ({ freed:"Ты вспоминаешь тот тяжёлый период и понимаешь: ты выстояла.", justice:"Спустя годы тебя пригласили рассказать о том, как ты добилась справедливости.", exposed:"Старые слухи давно забылись, но шрамы остались.", trapped:"Ты так и не нашла выхода из той ловушки.", trapped_final:"Ты так и не нашла выхода из той ловушки." }[S.story.favorsState]),
+    () => (["justice","freed"].includes(S.story.favorsState)
+      ? [ ch("Рассказать свою историю", { socialOpinion:+6, mental:+8, happiness:+6 }, "Твоя история помогла другим."),
+          ch("Оставить в прошлом", { mental:+4 }, "Ты закрыла эту главу.") ]
+      : [ ch("Пойти к психологу", { money:-6, mental:+8 }, "Ты решилась поговорить об этом.", null, needMoney(6)),
+          ch("Продолжать молчать", { mental:-6 }, "Ты не нашла сил.") ]))
+];
+
+function pickStoryEvent(upAge) {
+  const due = S.scheduled.find(s => s.at <= upAge && STORY_EVENTS[s.id]);
+  if (due) {
+    S.scheduled = S.scheduled.filter(s => s !== due);
+    if (due.id !== "favors_cycle") S.echoesSeen.push(due.id);
+    if (due.id.startsWith("era_")) S.eraSeen = (S.eraSeen || 0) + 1;
+    const ev = STORY_EVENTS[due.id];
+    if (due.id === "favors_blackmail" && !S.story.favors) return null;
+    if (due.id === "favors_cycle" && !["bonded","trapped","trapped_final"].includes(S.story.favorsState)) return null;
+    return Object.assign({ id: due.id }, ev);
+  }
+  if (S.echoesSeen.length >= 18 || !chance(0.5)) return null;
+  const pool = STORY_ECHOES.filter(e => !S.echoesSeen.includes(e.id) && upAge >= e.min && upAge <= e.max && (() => { try { return e.when(); } catch (x) { return false; } })());
+  if (!pool.length) return null;
+  const e = pick(pool);
+  S.echoesSeen.push(e.id);
+  return e;
+}
+
+function showStoryEvent(ev, onDone) {
+  const wrapped = {
+    id: ev.id, title: "§" + ev.id, badge: "🧵 " + (ev.tag || "Последствия"),
+    text: ev.text,
+    choices: () => ev.choices().map(c => Object.assign({}, c, {
+      flags: () => { if (c.flags) c.flags(); if ((ev.id === "era_ww1" || ev.id === "era_ww2") && S.alive) S.usedFlags.survivedWar = true; fate(`${S.age} л. · ${ev.tag || "Последствия"}: ${c.log || c.text}`); }
+    }))
+  };
+  showEvent(wrapped, onDone);
+}
+
+function recordChoice(ch, ev) {
+  try {
+    const fx = ch.effects || {};
+    const key = (ev && (ev.title || ev.id)) || ch.text;
+    S.picked[key] = ch.text;
+    const p = S.path;
+    const add = k => { p[k] = (p[k] || 0) + 1; };
+    if ((fx.money || 0) >= 5) add("career");
+    if ((fx.socialOpinion || 0) > 0) add("social");
+    if ((fx.socialOpinion || 0) < 0 || S.isCriminal) { if ((fx.socialOpinion || 0) < 0) add("rebel"); }
+    if ((fx.mental || 0) > 0 || (fx.health || 0) > 0) add("care");
+    if ((fx.happiness || 0) >= 8) add("joy");
+    if ((fx.faith || 0) > 0) add("faith");
+    if ((fx.health || 0) <= -8 || (fx.addiction || 0) > 0) add("risk");
+    if (/семь|родн|партн[её]р|друз/i.test(ch.text + " " + (ch.log || ""))) add("family");
+    if (ch.log) {
+      let w = 0; for (const v of Object.values(fx)) w += Math.abs(v);
+      if (ch.flags) w += 10;
+      S.chronicle.push({ age: S.age, text: ch.log, w });
+      if (S.chronicle.length > 80) { S.chronicle.sort((a, b) => b.w - a.w); S.chronicle.length = 50; S.chronicle.sort((a, b) => a.age - b.age); }
+    }
+  } catch (e) {}
+}
+
+function fateHtml(plain) {
+  const labels = Object.entries(S.path || {}).filter(([k, v]) => v >= 3 && PATH_LABELS[k]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => PATH_LABELS[k]);
+  const lines = (S.fate || []).slice(-10);
+  const top = (S.chronicle || []).slice().sort((a, b) => b.w - a.w).slice(0, 5).sort((a, b) => a.age - b.age);
+  if (!labels.length && !lines.length && !top.length) return "";
+  if (plain) return (labels.length ? "Путь: " + labels.join(", ") + "\n" : "") + lines.map(l => "• " + l).join("\n") + (top.length ? "\nГлавные решения:\n" + top.map(t => `• ${t.age} л.: ${t.text}`).join("\n") : "");
+  return `<div class="fate-box"><h3>🧵 Нить судьбы</h3>${labels.length ? `<div class="fate-tags">${labels.map(l => `<span>${l}</span>`).join("")}</div>` : ""}${lines.length ? `<ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}${top.length ? `<div class="fate-sub">Главные решения</div><ul>${top.map(t => `<li>${t.age} л.: ${t.text}</li>`).join("")}</ul>` : ""}</div>`;
+}
+
+/* ============================================================
+   РЕЖИМ «РОДИТЬСЯ В ПРОШЛОМ»: годы, исчезнувшие государства, события эпох
+   ============================================================ */
+let PAST_YEAR = null;
+const CURRENT_YEAR = 2026;
+const HS = (flag, era, nameAs, o) => ({ flag, historic:true, era, nameAs, startMoney:o.m, health:o.h, happiness:o.hp, education:o.e, siblings:o.s, acceptance:o.a, socialDifficulty:o.sd, genderBias:o.gb, religions:o.r, therapyQuality:o.t, beautyStandard:o.b || 0.8, conservative:true, progressiveness:o.p, educationDifficulty:o.ed || 0.65, armyService:o.as, armyChance:o.ac, desc:o.d });
+
+const HIST_DATA = {
+  "Российская империя": HS("🦅",[1800,1917],"Россия",{m:[5,60],h:[35,58],hp:[38,60],e:[10,45],s:[2,8],a:0.02,sd:0.85,gb:0.9,r:["Православие","Ислам","Иудаизм"],t:0.02,p:0,as:[4,6],ac:0.6,d:"Царь, сословия, крепостные и балы. Жизнь сильно зависит от того, в какой семье ты родился."}),
+  "СССР": HS("☭",[1918,1991],"Россия",{m:[8,40],h:[45,68],hp:[42,65],e:[40,75],s:[0,3],a:0.03,sd:0.7,gb:0.45,r:["Без религии","Православие","Ислам"],t:0.15,p:1,as:[2,2],ac:0.85,d:"Пятилетки, дефицит, очереди, коммуналки и «железный занавес»."}),
+  "Австро-Венгрия": HS("🏰",[1800,1918],"Австрия",{m:[8,65],h:[38,60],hp:[40,62],e:[18,55],s:[2,7],a:0.03,sd:0.8,gb:0.85,r:["Католицизм","Иудаизм","Православие"],t:0.04,p:0,as:[3,3],ac:0.7,d:"Многонациональная империя Габсбургов: вальсы, бюрократия и национальные споры."}),
+  "Германский союз": HS("🎻",[1800,1870],"Германия",{m:[8,60],h:[36,58],hp:[40,62],e:[20,55],s:[2,7],a:0.03,sd:0.8,gb:0.85,r:["Протестантизм","Католицизм","Иудаизм"],t:0.03,p:0,as:[3,3],ac:0.7,d:"Разрозненные немецкие земли, Пруссия и мечты об объединении."}),
+  "Германская империя": HS("👑",[1871,1918],"Германия",{m:[10,70],h:[42,64],hp:[45,66],e:[35,70],s:[1,6],a:0.04,sd:0.75,gb:0.8,r:["Протестантизм","Католицизм","Иудаизм"],t:0.06,p:0,as:[2,3],ac:0.85,d:"Кайзер, заводы, милитаризм и лучшая в мире школа."}),
+  "Веймарская Германия": HS("🇩🇪",[1919,1932],"Германия",{m:[3,55],h:[42,64],hp:[35,60],e:[40,72],s:[0,4],a:0.35,sd:0.6,gb:0.55,r:["Протестантизм","Католицизм","Без религии"],t:0.2,p:1,as:[0,0],ac:0,d:"Гиперинфляция, кабаре, расцвет культуры и политические бои на улицах."}),
+  "Нацистская Германия": HS("🏴",[1933,1945],"Германия",{m:[5,55],h:[42,64],hp:[25,55],e:[35,68],s:[1,5],a:0.01,sd:0.9,gb:0.8,r:["Протестантизм","Католицизм","Без религии"],t:0.05,p:0,as:[2,5],ac:0.95,d:"Тоталитарное государство, лозунги и страх. Выжить здесь сложно, а сохранить совесть ещё сложнее."}),
+  "ГДР": HS("🇩🇪",[1946,1990],"Германия",{m:[8,40],h:[50,70],hp:[40,62],e:[45,75],s:[0,3],a:0.1,sd:0.7,gb:0.4,r:["Без религии","Протестантизм"],t:0.25,p:1,as:[1,2],ac:0.8,d:"Восточная Германия: Берлинская стена, Штази и ветхие «Трабанты»."}),
+  "ФРГ": HS("🇩🇪",[1946,1990],"Германия",{m:[20,70],h:[55,76],hp:[48,70],e:[50,78],s:[0,3],a:0.35,sd:0.4,gb:0.4,r:["Протестантизм","Католицизм","Без религии"],t:0.5,p:1,as:[1,1],ac:0.5,d:"Западная Германия: «экономическое чудо», автомобили и холодная война рядом."}),
+  "Югославия": HS("⭐",[1918,1991],"Сербия",{m:[6,45],h:[45,68],hp:[42,65],e:[30,65],s:[1,4],a:0.1,sd:0.65,gb:0.6,r:["Православие","Католицизм","Ислам","Без религии"],t:0.2,p:1,as:[1,1],ac:0.8,d:"Страна многих народов под властью Тито: открытые границы и хрупкий мир."}),
+  "Чехословакия": HS("🇨🇿",[1918,1992],"Чехия",{m:[10,50],h:[50,72],hp:[42,66],e:[50,80],s:[0,3],a:0.15,sd:0.55,gb:0.5,r:["Католицизм","Без религии","Протестантизм"],t:0.3,p:1,as:[1,2],ac:0.8,d:"Пражская весна, пиво, заводы Škoda и танки 1968 года."}),
+  "Османская империя": HS("🌙",[1800,1922],"Турция",{m:[5,55],h:[35,58],hp:[38,60],e:[8,40],s:[2,8],a:0.02,sd:0.8,gb:0.92,r:["Ислам","Православие","Иудаизм"],t:0.02,p:0,as:[3,5],ac:0.6,d:"Султаны, мозаика народов, караваны и «больной человек Европы»."}),
+  "Империя Цин": HS("🐉",[1800,1911],"Китай",{m:[2,45],h:[35,58],hp:[38,60],e:[10,50],s:[2,8],a:0.02,sd:0.85,gb:0.95,r:["Буддизм","Конфуцианство","Даосизм"],t:0.02,p:0,as:[3,5],ac:0.5,d:"Последняя императорская династия: экзамены, опиум, голод и иностранные державы."}),
+  "Британская Индия": HS("👑",[1800,1946],"Индия",{m:[2,50],h:[30,55],hp:[35,58],e:[5,40],s:[2,9],a:0.02,sd:0.9,gb:0.95,r:["Индуизм","Ислам","Сикхизм"],t:0.02,p:0,as:[3,4],ac:0.4,d:"Колониальная «жемчужина» империи: чай, железные дороги и борьба за свободу."}),
+  "Японская империя": HS("🌸",[1868,1945],"Япония",{m:[8,55],h:[42,64],hp:[40,62],e:[40,75],s:[1,6],a:0.05,sd:0.75,gb:0.85,r:["Синтоизм","Буддизм"],t:0.05,p:0,as:[2,3],ac:0.9,d:"Реформы Мэйдзи, быстрый рост и милитаризм."}),
+  "Япония эпохи Эдо": HS("🏯",[1800,1867],"Япония",{m:[3,45],h:[40,62],hp:[42,64],e:[25,60],s:[1,5],a:0.15,sd:0.8,gb:0.9,r:["Синтоизм","Буддизм"],t:0.03,p:0,as:[0,0],ac:0,d:"Сёгунат, самураи и закрытая страна."}),
+  "Персия": HS("🦁",[1800,1924],"Иран",{m:[3,50],h:[34,56],hp:[38,60],e:[8,40],s:[2,8],a:0.02,sd:0.85,gb:0.95,r:["Ислам","Зороастризм","Иудаизм"],t:0.02,p:0,as:[2,3],ac:0.5,d:"Каджарская Персия: шахи, ковры и ссоры империй."}),
+  "Эфиопская империя": HS("🦁",[1800,1974],"Эфиопия",{m:[2,35],h:[32,55],hp:[38,60],e:[3,30],s:[2,8],a:0.02,sd:0.85,gb:0.9,r:["Христианство","Ислам"],t:0.02,p:0,as:[2,3],ac:0.4,d:"Древнее царство негусов, единственное в Африке, не покорённое колонизаторами надолго."}),
+  "Чосон": HS("🎎",[1800,1909],"Южная Корея",{m:[3,45],h:[36,58],hp:[40,62],e:[15,55],s:[2,7],a:0.02,sd:0.85,gb:0.95,r:["Конфуцианство","Буддизм"],t:0.02,p:0,as:[2,3],ac:0.4,d:"«Страна утренней свежести»: ян бан, экзамены и закрытые границы."}),
+  "Корея под властью Японии": HS("🕊️",[1910,1945],"Южная Корея",{m:[2,35],h:[38,60],hp:[28,52],e:[15,50],s:[2,6],a:0.02,sd:0.85,gb:0.9,r:["Буддизм","Христианство","Конфуцианство"],t:0.03,p:0,as:[2,3],ac:0.6,d:"Колония: запрет родного языка, принудительные работы и тихое сопротивление."}),
+  "Северный Вьетнам": HS("🌾",[1954,1975],"Вьетнам",{m:[2,25],h:[38,60],hp:[30,55],e:[25,60],s:[2,6],a:0.03,sd:0.75,gb:0.55,r:["Без религии","Буддизм"],t:0.05,p:1,as:[2,4],ac:0.95,d:"Страна под бомбами и под лозунгами: рис, тоннели и воля к победе."}),
+  "Южный Вьетнам": HS("🛵",[1955,1975],"Вьетнам",{m:[4,35],h:[38,60],hp:[30,55],e:[20,55],s:[2,6],a:0.05,sd:0.75,gb:0.7,r:["Буддизм","Католицизм"],t:0.05,p:0,as:[2,4],ac:0.9,d:"Сайгон: американские базы, джунгли, рынки и война за порогом."}),
+  "Французский Индокитай": HS("🌴",[1887,1954],"Вьетнам",{m:[2,35],h:[34,56],hp:[35,58],e:[8,40],s:[2,7],a:0.03,sd:0.85,gb:0.9,r:["Буддизм","Католицизм"],t:0.02,p:0,as:[2,3],ac:0.5,d:"Каучуковые плантации и французская администрация на землях Вьетнама."}),
+  "Бельгийское Конго": HS("🌍",[1908,1960],"Нигерия",{m:[1,20],h:[30,52],hp:[30,55],e:[2,25],s:[2,8],a:0.01,sd:0.95,gb:0.9,r:["Христианство","Традиционные верования"],t:0.01,p:0,as:[2,3],ac:0.4,d:"Колония с богатыми недрами и суровым режимом."}),
+  "Родезия": HS("🦓",[1965,1979],"ЮАР",{m:[4,50],h:[40,65],hp:[35,58],e:[15,55],s:[1,6],a:0.03,sd:0.9,gb:0.8,r:["Христианство","Традиционные верования"],t:0.1,p:0,as:[2,3],ac:0.8,d:"Непризнанное государство, война в буше и жизнь по расовым законам."}),
+  "Мандатная Палестина": HS("🕍",[1920,1947],"Израиль",{m:[3,45],h:[38,60],hp:[38,60],e:[15,55],s:[2,6],a:0.03,sd:0.8,gb:0.85,r:["Ислам","Иудаизм","Христианство"],t:0.05,p:0,as:[0,0],ac:0,d:"Британский мандат: переселенцы, апельсиновые рощи и растущее напряжение."})
+};
+Object.assign(COUNTRIES, HIST_DATA);
+Object.keys(HIST_DATA).forEach(n => { const base = HIST_DATA[n].nameAs; if (NAME_SUGGESTIONS[base]) NAME_SUGGESTIONS[n] = NAME_SUGGESTIONS[base]; if (typeof CELEBRITIES !== "undefined" && CELEBRITIES[base]) CELEBRITIES[n] = CELEBRITIES[base]; });
+
+const COUNTRIES_BASE = {};
+Object.keys(COUNTRIES).forEach(n => { if (!COUNTRIES[n].historic) COUNTRIES_BASE[n] = JSON.parse(JSON.stringify(COUNTRIES[n])); });
+const modernNames = () => Object.keys(COUNTRIES).filter(n => !COUNTRIES[n].historic);
+
+/* Годы существования современных стран (если нет в таблице — с 1946 года). Массив — несколько периодов. */
+const SINCE = {
+  "Америка":1800,"Франция":1800,"Великобритания":1800,"Испания":1800,"Португалия":1800,"Швеция":1800,"Дания":1800,"Нидерланды":1815,"Бельгия":1830,"Швейцария":1848,"Греция":1832,"Италия":1861,
+  "Мексика":1821,"Бразилия":1822,"Аргентина":1816,"Чили":1818,"Перу":1821,"Колумбия":1819,"Венесуэла":1830,"Эквадор":1830,"Уругвай":1828,"Коста-Рика":1838,"Куба":1902,"Ямайка":1962,
+  "Таиланд":1800,"Непал":1800,"Афганистан":1800,"Оман":1800,"Китай":1912,"Япония":1946,"Иран":1925,"Турция":1923,"Египет":1922,"Эфиопия":1975,
+  "Австралия":1901,"Канада":1867,"Новая Зеландия":1907,"ЮАР":1910,"Польша":1918,"Финляндия":1917,"Исландия":1918,"Ирландия":1922,"Норвегия":1905,
+  "Германия":1991,"Австрия":1919,"Венгрия":1919,"Румыния":1881,"Болгария":1908,"Албания":1912,"Монголия":1921,"Саудовская Аравия":1932,"Ирак":1932,"Иордания":1946,"Ливан":1943,
+  "Израиль":1948,"Индия":1947,"Пакистан":1947,"Бангладеш":1971,"Шри-Ланка":1948,"Индонезия":1945,"Филиппины":1946,"Малайзия":1957,"Сингапур":1965,"Мьянма":1948,"Вьетнам":1976,"Лаос":1953,"Камбоджа":1953,
+  "Северная Корея":1946,"Южная Корея":1946,"Алжир":1962,"Марокко":1956,"Тунис":1956,"Нигерия":1960,"Гана":1957,"Кения":1963,"Уганда":1962,"Танзания":1961,"Нигер":1960,"Сомали":1960,"Мадагаскар":1960,
+  "Катар":1971,"ОАЭ":1971,"Кувейт":1961,"Кипр":1960,"Мальта":1964,
+  "Россия":1992,"Беларусь":1991,"Казахстан":1991,"Азербайджан":1991,"Грузия":1991,"Молдова":1991,"Туркменистан":1991,"Словения":1991,"Хорватия":1991,"Сербия":[[1878,1917],[1992,2100]],
+  "Чехия":1993,"Словакия":1993,"Литва":[[1918,1939],[1991,2100]],"Латвия":[[1918,1939],[1991,2100]],"Эстония":[[1918,1939],[1991,2100]]
+};
+function availableIn(name, y) {
+  const c = COUNTRIES[name];
+  if (!c) return false;
+  if (c.historic) return y >= c.era[0] && y <= c.era[1];
+  const s = SINCE[name] === undefined ? 1946 : SINCE[name];
+  if (Array.isArray(s)) return s.some(r => y >= r[0] && y <= r[1]);
+  return y >= s;
+}
+function eraNames(y) {
+  if (y == null) return modernNames();
+  const list = Object.keys(COUNTRIES).filter(n => availableIn(n, y));
+  return list.length ? list : ["Франция"];
+}
+function pickEraCountry(y) {
+  const list = eraNames(y);
+  const hist = list.filter(n => COUNTRIES[n].historic);
+  // исчезнувшие государства выбираем чаще, чтобы режим ощущался особенным
+  if (hist.length && chance(0.4)) return pick(hist);
+  return pick(list);
+}
+function applyEra(y) {
+  Object.keys(COUNTRIES_BASE).forEach(n => { COUNTRIES[n] = JSON.parse(JSON.stringify(COUNTRIES_BASE[n])); });
+  if (y == null || y >= 2000) return;
+  const dh = y < 1850 ? 18 : y < 1900 ? 15 : y < 1925 ? 12 : y < 1950 ? 9 : y < 1975 ? 5 : y < 1990 ? 2 : 0;
+  const therapyK = y < 1960 ? 0.1 : y < 1990 ? 0.4 : 0.7;
+  const accK = y < 1970 ? 0.1 : y < 1995 ? 0.3 : 0.6;
+  const dprog = y < 1950 ? 2 : y < 1990 ? 1 : 0;
+  const dedu = y < 1900 ? 18 : y < 1950 ? 10 : y < 1980 ? 4 : 0;
+  const dsib = y < 1950 ? 2 : y < 1980 ? 1 : 0;
+  const gbUp = y < 1970 ? 0.3 : y < 1995 ? 0.15 : 0;
+  const moneyK = y < 1900 ? 0.6 : y < 1950 ? 0.75 : 0.9;
+  Object.keys(COUNTRIES_BASE).forEach(n => {
+    const c = COUNTRIES[n];
+    c.health = [Math.max(20, c.health[0] - dh), Math.max(30, c.health[1] - dh)];
+    c.education = [Math.max(0, c.education[0] - dedu), Math.max(10, c.education[1] - dedu)];
+    c.startMoney = [Math.max(1, Math.round(c.startMoney[0] * moneyK)), Math.max(5, Math.round(c.startMoney[1] * moneyK))];
+    c.siblings = [c.siblings[0], c.siblings[1] + dsib];
+    c.therapyQuality = Math.max(0.01, c.therapyQuality * therapyK);
+    c.acceptance = Math.max(0.01, c.acceptance * accK);
+    c.progressiveness = Math.max(0, c.progressiveness - dprog);
+    c.genderBias = Math.min(1, c.genderBias + gbUp);
+    if (y < 1980) c.conservative = true;
+    c.desc = `(${y} г.) ${c.desc}`;
+  });
+}
+const ERAS = [[1800,"Эпоха империй и наполеоновских войн"],[1815,"Начало промышленной революции"],[1850,"Век пара и колоний"],[1871,"Эпоха больших империй"],[1900,"Belle Époque: красивая эпоха накануне бури"],[1914,"Первая мировая война"],[1919,"Между двумя войнами"],[1929,"Великая депрессия"],[1939,"Вторая мировая война"],[1946,"Послевоенный мир"],[1950,"Холодная война"],[1960,"Деколонизация и космическая гонка"],[1970,"Эпоха разрядки и кризисов"],[1980,"Поздняя холодная война"],[1991,"Распад СССР и новые государства"],[2000,"Эра интернета"]];
+function eraName(y) { let n = ERAS[0][1]; ERAS.forEach(e => { if (y >= e[0]) n = e[1]; }); return n; }
+
+function openPastScreen() {
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("pastScreen").classList.remove("hidden");
+  syncPastYear(document.getElementById("pastYear").value || 1950);
+}
+function closePastScreen() {
+  document.getElementById("pastScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+}
+function syncPastYear(v) {
+  let y = parseInt(v, 10);
+  if (isNaN(y)) return;
+  y = Math.max(1800, Math.min(2005, y));
+  document.getElementById("pastYear").value = y;
+  document.getElementById("pastYearNum").value = y;
+  document.getElementById("pastEraName").textContent = `${eraName(y)}`;
+  const list = eraNames(y);
+  const hist = list.filter(n => COUNTRIES[n].historic);
+  document.getElementById("pastHint").textContent = hist.length ? `Тебя могут ждать: ${hist.map(n => COUNTRIES[n].flag + " " + n).join(", ")} и другие страны.` : `В ${y} году многие нынешние государства ещё в пути к своим границам.`;
+}
+function startPast() {
+  const y = parseInt(document.getElementById("pastYear").value, 10) || 1950;
+  PAST_YEAR = Math.max(1800, Math.min(2005, y));
+  applyEra(PAST_YEAR);
+  document.getElementById("pastScreen").classList.add("hidden");
+  showNameScreen();
+}
+function startPresent() {
+  PAST_YEAR = null;
+  applyEra(null);
+  showNameScreen();
+}
+
+/* Особые события исчезнувших государств */
+Object.assign(COUNTRY_EVENTS, {
+  "Российская империя": { text:"Помещик продаёт имение, а твою семью ждут перемены: крестьян, чиновников и мастеровых зовут в город на фабрики.", choices:[
+    ch("Уйти на фабрику в город", {money:+10,health:-6,happiness:-3}, "Ты отправился(ась) на фабрику."),
+    ch("Остаться в деревне и пахать", {money:+3,mental:+2}, "Ты остался(ась) на земле."),
+    ch("Бежать на вольные земли", {money:-6,happiness:+3}, "Ты отправился(ась) на восток.", ()=>{ if (chance(0.2)) { hurt(15, 8); addLog("В пути было слишком тяжело.", "down"); } }) ] },
+  "СССР": { text:"На работе предлагают вступить в партию. Это даёт карьеру и квартиру, но взамен нужны собрания и осторожность в словах.", choices:[
+    ch("Вступить в партию", {money:+8,socialOpinion:+6,happiness:-2}, "Ты получил(а) партбилет и очередь на жильё."),
+    ch("Отказаться", {socialOpinion:-4,mental:+3}, "Ты остался(ась) беспартийным(ой)."),
+    ch("Читать самиздат и слушать «голоса»", {mental:+4,happiness:+3}, "Ты тайно интересовался(ась) запретным.", ()=>arrested(0.15, "Тебя вызвали на «беседу» в органы.", 4, 8, 4)) ] },
+  "Австро-Венгрия": { text:"В городе спорят на трёх языках, а в кофейне обсуждают национальные права. Тебе предлагают место в чиновничьей службе.", choices:[
+    ch("Стать чиновником империи", {money:+8,socialOpinion:+4,happiness:-2}, "Ты служил(а) империи."),
+    ch("Присоединиться к национальному кружку", {socialOpinion:-3,mental:+4,happiness:+3}, "Ты вступил(а) в кружок."),
+    ch("Заняться торговлей", {money:+6,happiness:+2}, "Ты торговал(а) в имперских городах.") ] },
+  "Германский союз": { text:"Студенты в университетах мечтают о единой Германии. Тебя зовут на собрание, а полиция следит за такими кружками.", choices:[
+    ch("Пойти на собрание", {mental:+4,socialOpinion:-2}, "Ты слушал(а) речи о единстве.", ()=>arrested(0.15, "Тебя на несколько дней задержали.", 4, 6, 4)),
+    ch("Заняться ремеслом", {money:+6,happiness:+2}, "Ты работал(а) в мастерской."),
+    ch("Уехать в Америку", {money:-8,happiness:+2,education:+2}, "Ты отправился(ась) за океан.", ()=>{ toCountry("Америка", "Ты начал(а) жизнь в Америке."); }) ] },
+  "Германская империя": { text:"Кайзер объявляет новый военный заём. Соседи покупают облигации, а на заводе обещают повышение.", choices:[
+    ch("Купить облигации", {money:-10,socialOpinion:+5}, "Ты поддержал(а) заём."),
+    ch("Работать на заводе сверхурочно", {money:+9,health:-5}, "Ты получал(а) повышенную плату."),
+    ch("Пойти в рабочий кружок", {mental:+3,socialOpinion:-3}, "Ты вступил(а) в кружок взаимопомощи.") ] },
+  "Веймарская Германия": { text:"Цены растут быстрее, чем зарплата. За хлебом ходят с тачкой денег.", choices:[
+    ch("Обменять деньги на вещи сразу", {money:+4,happiness:+2}, "Ты тратил(а) зарплату в тот же день."),
+    ch("Копить в банке", {money:-12,mental:-4}, "Накопления обесценились."),
+    ch("Уйти в кабаре и искусство", {happiness:+8,money:-3,socialOpinion:-2}, "Ты окунулся(ась) в ночную жизнь Берлина.") ] },
+  "Нацистская Германия": { text:"Соседей начинают забирать по спискам. Тебя просят промолчать и сдать ненужные вещи.", choices:[
+    ch("Промолчать", {mental:-10,socialOpinion:+2}, "Ты молчал(а), но совесть не отпускала."),
+    ch("Тайно помочь соседям", {mental:+6,happiness:-2}, "Ты рискнул(а) помочь.", ()=>{ if (chance(0.3)) { hurt(20, 12); S.traumas.push("arrest"); addLog("За тобой пришли и увезли на допрос.", "down"); } else { addLog("Тебе удалось помочь, и никто не узнал.", "up"); } }),
+    ch("Уехать из страны", {money:-18,happiness:-3}, "Ты покинул(а) страну.", ()=>{ if (chance(0.5)) toCountry(pick(["Америка","Великобритания","Швейцария"]), "Ты уехал(а) и начал(а) новую жизнь."); else addLog("Тебе не дали выездные документы.", "down"); }, needMoney(18)) ] },
+  "ГДР": { text:"Тебе предлагают поступить в престижный университет, но придётся «сотрудничать» с органами и сообщать о настроениях в группе.", choices:[
+    ch("Согласиться", {education:+8,money:+4,mental:-8,socialOpinion:-4}, "Ты согласился(ась), и это тяготило тебя."),
+    ch("Отказаться", {mental:+4,education:-3,money:-2}, "Ты отказался(ась) и остался(ась) на заводе."),
+    ch("Попробовать бежать через границу", {mental:+2}, "Ты решил(ся) бежать.", ()=>{ const r = Math.random(); if (r < 0.2) toCountry("Германия", "Ты перебрался(ась) на Запад."); else if (r < 0.3) dieNow("💔 Ты погиб(ла) у границы."); else { addLog("Тебя задержали.", "down"); hurt(10, 14); S.traumas.push("arrest"); } }) ] },
+  "ФРГ": { text:"Экономика растёт. Завод предлагает хорошую работу, а студенты на улицах требуют реформ.", choices:[
+    ch("Устроиться на завод", {money:+10,happiness:+2}, "Ты получил(а) стабильную работу."),
+    ch("Идти на демонстрацию", {mental:+4,socialOpinion:-2,happiness:+3}, "Ты присоединился(ась) к студентам."),
+    ch("Купить первый автомобиль", {money:-10,happiness:+8,socialOpinion:+2}, "Ты стал(а) автовладельцем.", null, needMoney(10)) ] },
+  "Югославия": { text:"На заводе тебе предлагают поехать на работу в Западную Европу «гастарбайтером»: платят больше, но семья будет далеко.", choices:[
+    ch("Поехать в Германию", {money:+12,happiness:-4}, "Ты уехал(а) на заработки.", ()=>{ if (chance(0.3)) toCountry("Германия", "Ты остался(ась) там насовсем."); }),
+    ch("Остаться на родине", {happiness:+4,money:+3}, "Ты остался(ась) рядом с семьёй."),
+    ch("Заняться домашним хозяйством и сдавать комнату туристам", {money:+6,happiness:+2}, "Ты принимал(а) гостей на море.") ] },
+  "Чехословакия": { text:"Весной в стране говорят о «социализме с человеческим лицом». Потом приходят танки. Тебя просят подписать письмо.", choices:[
+    ch("Подписать письмо", {mental:+5,socialOpinion:-4}, "Ты подписал(а) письмо.", ()=>arrested(0.25, "Тебя уволили и допросили.", 4, 8, 6)),
+    ch("Не подписывать", {mental:-4,socialOpinion:+2}, "Ты решил(а) не рисковать."),
+    ch("Уйти в пивные и кружки по интересам", {happiness:+6,socialOpinion:-1}, "Ты ушёл(ла) во «внутреннюю эмиграцию».") ] },
+  "Османская империя": { text:"В городе шумит базар, а султанский чиновник предлагает должность в канцелярии. В порту грузятся пароходы в Новый Свет.", choices:[
+    ch("Стать писарем", {money:+7,socialOpinion:+3}, "Ты вошёл(ла) в канцелярию."),
+    ch("Торговать на базаре", {money:+5,happiness:+2}, "Ты торговал(а) пряностями."),
+    ch("Уехать в Америку", {money:-10,happiness:-2}, "Ты сел(а) на пароход.", ()=>{ if (chance(0.55)) toCountry("Америка", "Ты добрался(ась) до Америки."); else { hurt(10, 6); addLog("Тебя не пустили, и ты вернулся(ась).", "down"); } }, needMoney(10)) ] },
+  "Империя Цин": { text:"Сдать императорские экзамены — единственный путь в чиновники. Но в порту предлагают работу у иностранцев.", choices:[
+    ch("Готовиться к экзаменам", {education:+10,money:-4,mental:-3}, "Ты годами зубрил(а) каноны.", ()=>{ if (chance(0.25)) { S.money += 14; addLog("Ты сдал(а) экзамен.", "up"); } }),
+    ch("Работать у иностранцев в порту", {money:+8,socialOpinion:-4}, "Ты работал(а) в порту."),
+    ch("Вступить в тайное общество", {happiness:+3,socialOpinion:-4}, "Ты вступил(а) в тайное общество.", ()=>arrested(0.25, "Тебя схватили стражники.", 15, 10, 6)) ] },
+  "Британская Индия": { text:"Британский колониальный чиновник предлагает тебе место в администрации. А на улицах уже звучат призывы к бойкоту.", choices:[
+    ch("Принять должность", {money:+8,socialOpinion:-5,mental:-3}, "Ты работал(а) на колониальную власть."),
+    ch("Присоединиться к бойкоту", {mental:+5,socialOpinion:+3,money:-3}, "Ты бойкотировал(а) британские товары.", ()=>arrested(0.2, "Тебя на время посадили.", 6, 8, 3)),
+    ch("Продолжать заниматься своим делом", {money:+3}, "Ты не вмешивался(ась).") ] },
+  "Японская империя": { text:"Страна быстро модернизируется. Ты можешь пойти в новую школу, на завод или записаться в армию.", choices:[
+    ch("Поступить в современную школу", {education:+10,money:-4}, "Ты учился(ась) по-новому."),
+    ch("Пойти на фабрику", {money:+8,health:-4}, "Ты работал(а) на заводе."),
+    ch("Пойти в армию", {socialOpinion:+6,health:-5}, "Ты поступил(а) на военную службу.") ] },
+  "Япония эпохи Эдо": { text:"Страна закрыта для иностранцев, но в порту Нагасаки появляются голландцы с книгами и инструментами.", choices:[
+    ch("Изучать «голландские науки»", {education:+10,socialOpinion:-3}, "Ты учился(ась) у иностранцев тайком."),
+    ch("Остаться в ремесле", {money:+5,happiness:+3}, "Ты занимался(ась) отцовским ремеслом."),
+    ch("Пойти слугой к самураю", {money:+3,socialOpinion:+3}, "Ты служил(а) самураю.") ] },
+  "Персия": { text:"Британцы и русские делят влияние, а шах продаёт концессии. Купцы в твоём городе недовольны.", choices:[
+    ch("Присоединиться к протестам купцов", {socialOpinion:+3,mental:+3}, "Ты вышел(ла) на базарную забастовку.", ()=>arrested(0.2, "Тебя избили люди шаха.", 10, 6, 3)),
+    ch("Торговать ковром", {money:+7,happiness:+2}, "Ты торговал(а) ковром."),
+    ch("Стать дервишем и странствовать", {faith:+8,money:-2,happiness:+2}, "Ты отправился(ась) странствовать.") ] },
+  "Эфиопская империя": { text:"Негус созывает народ на праздник Маскал, а миссионеры открывают школу. В горах неспокойно.", choices:[
+    ch("Учиться в миссионерской школе", {education:+10,faith:-3}, "Ты научился(ась) грамоте."),
+    ch("Пойти в ополчение", {socialOpinion:+5,health:-5}, "Ты служил(а) в ополчении."),
+    ch("Остаться пасти скот", {money:+3,happiness:+2}, "Ты занимался(ась) хозяйством.") ] },
+  "Чосон": { text:"Яньбан правят, а простым людям не разрешают учиться. Но в соседней деревне открыл школу странствующий учёный.", choices:[
+    ch("Учиться тайком", {education:+9,socialOpinion:-2}, "Ты тайно учился(ась)."),
+    ch("Работать на рисовых полях", {money:+4,health:-3}, "Ты работал(а) на земле."),
+    ch("Принять новую веру", {faith:+4,socialOpinion:-6}, "Ты принял(а) новую веру.", ()=>arrested(0.2, "Власти заподозрили тебя в запрещённой вере.", 12, 8, 3)) ] },
+  "Корея под властью Японии": { text:"Власти требуют говорить на японском, менять имена и отправляют молодёжь на работы.", choices:[
+    ch("Подчиниться", {socialOpinion:+2,mental:-8}, "Ты принял(а) новые правила."),
+    ch("Тайно хранить родной язык", {mental:+5,socialOpinion:-2}, "Ты тайно учил(а) детей родному языку.", ()=>arrested(0.15, "За тобой пришла полиция.", 10, 8, 4)),
+    ch("Бежать в Маньчжурию", {money:-8,happiness:-3}, "Ты бежал(а) за границу.", ()=>{ if (chance(0.25)) { hurt(10, 8); addLog("Дорога оказалась тяжёлой.", "down"); } }) ] },
+  "Северный Вьетнам": { text:"Самолёты бомбят дороги, а школьников отправляют в эвакуацию. Вербовщики зовут на фронт.", choices:[
+    ch("Записаться добровольцем", {socialOpinion:+6,health:-8,mental:-6}, "Ты отправился(ась) на юг.", ()=>{ if (chance(0.2)) dieNow("💔 Ты погиб(ла) на войне."); }),
+    ch("Работать в тылу на ремонте дорог", {money:+3,health:-4,socialOpinion:+3}, "Ты чинил(а) дороги под бомбами."),
+    ch("Учиться в эвакуации", {education:+6,happiness:-3}, "Ты учился(ась) в пещере.") ] },
+  "Южный Вьетнам": { text:"В Сайгоне американские солдаты, шумные бары и рынки. Тебе предлагают работу при базе.", choices:[
+    ch("Работать при американцах", {money:+10,socialOpinion:-4,mental:-3}, "Ты работал(а) при базе."),
+    ch("Торговать на рынке", {money:+5,happiness:+2}, "Ты торговал(а) на рынке."),
+    ch("Уехать в деревню", {happiness:+2,money:-2}, "Ты уехал(а) к родне.") ] },
+  "Французский Индокитай": { text:"На каучуковых плантациях тебе предлагают работу от французской компании. А в школах учат французскому.", choices:[
+    ch("Работать на плантации", {money:+6,health:-7,mental:-3}, "Ты трудился(ась) на плантации."),
+    ch("Учиться во французской школе", {education:+8,socialOpinion:+2}, "Ты стал(а) грамотным(ой) во французской школе."),
+    ch("Вступить в подпольный кружок", {mental:+4,socialOpinion:-3}, "Ты читал(а) запрещённые брошюры.", ()=>arrested(0.2, "Тебя задержала колониальная полиция.", 8, 8, 3)) ] },
+  "Бельгийское Конго": { text:"Компания набирает людей на рудники и плантации. Миссионеры предлагают место в школе.", choices:[
+    ch("Работать на руднике", {money:+4,health:-10,mental:-3}, "Ты работал(а) на руднике."),
+    ch("Учиться в миссии", {education:+6,faith:+3}, "Ты научился(ась) читать."),
+    ch("Уйти в деревню и сохранить прежний уклад", {happiness:+2,money:-1}, "Ты остался(ась) в деревне.") ] },
+  "Родезия": { text:"В буше неспокойно, а правительство объявляет мобилизацию. Страна под санкциями.", choices:[
+    ch("Пойти на службу", {socialOpinion:+3,health:-8,mental:-6}, "Ты ушёл(ла) на службу.", ()=>{ if (chance(0.1)) dieNow("💔 Ты погиб(ла) в буше."); }),
+    ch("Уехать в Южную Африку", {money:-8,happiness:-2}, "Ты уехал(а) из страны.", ()=>{ toCountry("ЮАР", "Ты переехал(а) в ЮАР."); }, needMoney(8)),
+    ch("Заняться фермерством", {money:+5,health:-3}, "Ты трудился(ась) на ферме под охраной.") ] },
+  "Мандатная Палестина": { text:"В городе растёт напряжение. Соседи, которые прежде вместе торговали, всё чаще ссорятся. Британцы вводят комендантский час.", choices:[
+    ch("Работать в британской администрации", {money:+7,socialOpinion:-3}, "Ты работал(а) в администрации."),
+    ch("Укрепить связи с соседями", {socialOpinion:+3,mental:+3}, "Ты продолжил(а) дружить с соседями."),
+    ch("Уехать из страны", {money:-10,happiness:-2}, "Ты решил(а) уехать.", ()=>{ if (chance(0.5)) toCountry(pick(["Великобритания","Америка","Египет"]), "Ты поселился(ась) за границей."); }, needMoney(10)) ] }
+});
+
+/* События эпох: привязаны к календарным годам, возникают через годы после рождения */
+const setOf = (...a) => n => a.includes(n);
+const ERA_EVENTS = {
+  era_industrial: { years:[1830,1880], who:n => ["Великобритания","Франция","Бельгия","Америка","Германский союз","Германская империя","Нидерланды","Италия","Швейцария"].includes(n), tag:"Индустриальная эпоха",
+    text:()=>"Фабрики вытесняют ремесленников. Дым над городом, зато там платят каждую неделю.",
+    choices:()=>[ ch("Пойти на фабрику", {money:+9,health:-8}, "Ты работал(а) у станка."), ch("Остаться в ремесле", {money:+3,happiness:+2}, "Ты остался(ась) верен(на) ремеслу."), ch("Вступить в рабочее братство", {socialOpinion:+3,mental:+4,money:+2}, "Ты вступил(а) в братство.") ] },
+  era_cholera: { years:[1830,1895], who:()=>true, tag:"Эпидемия холеры",
+    text:()=>"В городе вспыхнула холера. Люди боятся воды и друг друга.",
+    choices:()=>[ ch("Уехать из города", {money:-6,happiness:-3}, "Ты уехал(а) из города.", ()=>{ if (chance(0.1)) dieNow("💔 Ты заразился(ась) в дороге и не выжил(а)."); }), ch("Остаться и помогать больным", {mental:+5,socialOpinion:+5}, "Ты помогал(а) больным.", ()=>{ if (chance(0.25)) { hurt(30, 8); addLog("Ты сам(а) тяжело заболел(а).", "down"); if (chance(0.25)) dieNow("💔 Ты умер(ла) от холеры."); } }), ch("Запереться дома", {health:-2,mental:-4}, "Ты пересидел(а) эпидемию.", ()=>{ if (chance(0.15)) hurt(25, 6); }) ] },
+  era_goldrush: { years:[1848,1860], who:setOf("Америка"), tag:"Золотая лихорадка",
+    text:()=>"Новость о золоте разлетелась по стране. Тысячи людей едут на запад.",
+    choices:()=>[ ch("Поехать за золотом", {money:-10,health:-5}, "Ты поехал(а) в лагерь.", ()=>{ if (chance(0.2)) { S.money += 45; addLog("Ты нашёл(ла) золото!", "up"); } else addLog("Золота не оказалось.", "down"); }), ch("Торговать лопатами старателям", {money:+10}, "Ты торговал(а) снаряжением."), ch("Остаться дома", {happiness:+1}, "Ты решил(а) не рисковать.") ] },
+  era_opium: { years:[1839,1860], who:setOf("Империя Цин"), tag:"Опиумные войны",
+    text:()=>"Иностранные корабли обстреливают порты. Опиум разоряет семьи.",
+    choices:()=>[ ch("Пойти в ополчение", {socialOpinion:+4,health:-8}, "Ты защищал(а) порт.", ()=>{ if (chance(0.15)) dieNow("💔 Ты погиб(ла) при обороне порта."); }), ch("Уехать вглубь страны", {money:-6,happiness:-3}, "Ты бежал(а) от войны."), ch("Пойти в услужение к иностранцам", {money:+6,socialOpinion:-6,mental:-3}, "Ты работал(а) на иностранцев.") ] },
+  era_boxer: { years:[1899,1901], who:setOf("Империя Цин"), tag:"Восстание ихэтуаней",
+    text:()=>"Восстание против иностранцев охватило север страны. Вокруг пожары и слухи.",
+    choices:()=>[ ch("Присоединиться к восставшим", {socialOpinion:+2,health:-8}, "Ты вышел(ла) с повстанцами.", ()=>{ if (chance(0.3)) dieNow("💔 Ты погиб(ла) в боях."); }), ch("Спрятать соседей-иностранцев", {mental:+6,socialOpinion:-4}, "Ты рискнул(а) ради соседей.", ()=>{ if (chance(0.2)) hurt(15, 8); }), ch("Бежать на юг", {money:-6}, "Ты уехал(а) на юг.") ] },
+  era_revolution1917: { years:[1905,1921], who:n => ["Российская империя","СССР"].includes(n), tag:"Революция",
+    text:()=>"Страна раскололась. Улицы полны митингов и вооружённых людей. Ты должен(на) решить, на чьей ты стороне.",
+    choices:()=>[ ch("Присоединиться к революционерам", {socialOpinion:+3,mental:-4}, "Ты ушёл(ла) с революционерами.", ()=>{ if (chance(0.15)) dieNow("💔 Ты погиб(ла) в гражданской войне."); }), ch("Пойти к противникам перемен", {socialOpinion:-3,mental:-4}, "Ты встал(а) на другую сторону.", ()=>{ if (chance(0.2)) dieNow("💔 Ты погиб(ла) в гражданской войне."); }), ch("Попытаться пересидеть", {money:-5,happiness:-4}, "Ты пытался(ась) остаться в стороне."), ch("Эмигрировать", {money:-14,happiness:-5}, "Ты уехал(а) в эмиграцию.", ()=>{ toCountry(pick(["Франция","Германия","Америка","Китай"].filter(n => COUNTRIES[n])), "Ты стал(а) эмигрантом."); }, needMoney(14)) ] },
+  era_ww1: { years:[1914,1918], who:n => ["Российская империя","Германская империя","Австро-Венгрия","Османская империя","Франция","Великобритания","Италия","Сербия","Бельгия","Румыния","Болгария","Греция","Америка","Британская Индия","Португалия","СССР"].includes(n), tag:"Первая мировая война",
+    text:()=>"Началась большая война. Повестки получают соседи, цены растут, а на вокзалах плачут семьи.",
+    choices:()=>[ ch("Идти на фронт", {socialOpinion:+5,health:-12,mental:-12}, "Ты ушёл(ла) на фронт.", ()=>{ if (chance(0.25)) dieNow("💔 Ты погиб(ла) на Первой мировой войне."); else S.traumas.push("war"); }), ch("Работать на оборонном заводе", {money:+8,health:-6}, "Ты работал(а) для фронта."), ch("Уклониться и уехать", {money:-10,socialOpinion:-6,mental:-3}, "Ты уехал(а) подальше от войны.", ()=>{ if (chance(0.15)) arrested(1, "Тебя поймали и наказали.", 10, 8, 6); }, needMoney(10)), ch("Помогать в госпитале", {mental:+4,socialOpinion:+4,health:-3}, "Ты ухаживал(а) за ранеными.") ] },
+  era_flu1918: { years:[1918,1920], who:()=>true, tag:"Испанка",
+    text:()=>"Эпидемия страшного гриппа косит город. Школы и заводы закрыты.",
+    choices:()=>[ ch("Сидеть дома и закрыться", {happiness:-4,mental:-3}, "Ты почти не выходил(а) на улицу.", ()=>{ if (chance(0.08)) { hurt(30, 6); if (chance(0.4)) dieNow("💔 Ты умер(ла) от эпидемии."); } }), ch("Ухаживать за больными", {mental:+4,socialOpinion:+5}, "Ты помогал(а) больным.", ()=>{ if (chance(0.3)) { hurt(35, 8); if (chance(0.4)) dieNow("💔 Ты умер(ла) от эпидемии."); } }), ch("Продолжать жить как обычно", {happiness:+1}, "Ты не обращал(а) внимания.", ()=>{ if (chance(0.2)) { hurt(30, 6); if (chance(0.3)) dieNow("💔 Ты умер(ла) от эпидемии."); } }) ] },
+  era_depression: { years:[1929,1933], who:n => ["Америка","Веймарская Германия","Великобритания","Франция","Канада","Австралия","Япония","Японская империя","Аргентина","Бразилия","Польша","Нацистская Германия","Италия"].includes(n), tag:"Великая депрессия",
+    text:()=>"Банки закрылись, заводы встали, у ворот выстраиваются безработные.",
+    choices:()=>[ ch("Искать любую работу", {money:+3,happiness:-5,health:-3}, "Ты брался(ась) за любую работу."), ch("Уехать к родне в деревню", {money:-2,happiness:+1}, "Ты уехал(а) в деревню."), ch("Собирать продукты и кормить соседей", {mental:+5,socialOpinion:+5,money:-4}, "Ты помогал(а) соседям."), ch("Вступить в радикальную партию", {socialOpinion:-4,mental:+2}, "Ты вступил(а) в партию, обещающую порядок.") ] },
+  era_ww2: { years:[1939,1945], who:n => ["СССР","Нацистская Германия","Франция","Великобритания","Италия","Польша","Япония","Японская империя","Китай","Америка","Югославия","Чехословакия","Финляндия","Венгрия","Румыния","Болгария","Греция","Нидерланды","Бельгия","Норвегия","Дания","Британская Индия","Корея под властью Японии","Австрия","Филиппины","Литва","Латвия","Эстония","Индонезия","Канада","Австралия","Новая Зеландия","Мандатная Палестина"].includes(n), tag:"Вторая мировая война",
+    text:()=>"Война пришла в твой город. Нет ни привычных продуктов, ни спокойных ночей.",
+    choices:()=>[ ch("Пойти на фронт", {socialOpinion:+6,health:-14,mental:-12}, "Ты ушёл(ла) на фронт.", ()=>{ if (chance(0.3)) dieNow("💔 Ты погиб(ла) на Второй мировой войне."); else { S.traumas.push("war"); S.usedFlags.armyHero = true; } }), ch("Работать в тылу", {money:+4,health:-8,socialOpinion:+3}, "Ты работал(а) на оборону."), ch("Помогать соседям и прятать преследуемых", {mental:+6,happiness:-4}, "Ты рисковал(а) ради других.", ()=>{ if (chance(0.2)) { hurt(20, 12); S.traumas.push("arrest"); addLog("Тебя схватили и допрашивали.", "down"); } }), ch("Бежать за границу", {money:-12,happiness:-5}, "Ты бежал(а) от войны.", ()=>{ if (chance(0.5)) toCountry(pick(["Америка","Швейцария","Великобритания","Канада"].filter(n => COUNTRIES[n])), "Ты нашёл(ла) убежище за границей."); else { hurt(12, 8); addLog("Границы закрыты, и ты вернулся(ась).", "down"); } }, needMoney(12)) ] },
+  era_hunger1946: { years:[1946,1948], who:n => ["СССР","ГДР","ФРГ","Германия","Польша","Японская империя","Япония","Югославия","Чехословакия","Венгрия","Румыния","Греция","Китай"].includes(n), tag:"Послевоенный голод",
+    text:()=>"Страна в руинах. Хлеба по карточкам мало, а зима холодная.",
+    choices:()=>[ ch("Менять вещи на еду", {money:-4,health:+2,happiness:-2}, "Ты ходил(а) по деревням с вещами."), ch("Работать на восстановлении города", {money:+4,health:-4,socialOpinion:+3}, "Ты разбирал(а) завалы."), ch("Заняться чёрным рынком", {money:+8,socialOpinion:-4}, "Ты промышлял(а) на рынке.", ()=>arrested(0.25, "Тебя поймали.", 6, 6, 8)) ] },
+  era_mao: { years:[1949,1960], who:setOf("Китай"), tag:"Новый Китай",
+    text:()=>"Провозглашена Китайская Народная Республика. Начинаются кампании и коллективизация.",
+    choices:()=>[ ch("Вступить в коммуну", {money:+2,socialOpinion:+4,happiness:-2}, "Ты вошёл(а) в коммуну."), ch("Остаться единоличником", {money:-3,socialOpinion:-4}, "Ты отказался(ась)."), ch("Уехать в Гонконг", {money:-10,happiness:-2}, "Ты решил(а) бежать на юг.", ()=>{ if (chance(0.3)) arrested(1, "Тебя задержали на границе.", 8, 8, 4); }, needMoney(10)) ] },
+  era_greatleap: { years:[1959,1961], who:setOf("Китай"), tag:"Большой скачок",
+    text:()=>"Кампания по выплавке стали и неурожай привели к голоду. В деревнях пусто.",
+    choices:()=>[ ch("Бежать в город за хлебом", {health:-6,money:-3}, "Ты искал(а) еду в городе.", ()=>{ if (chance(0.2)) dieNow("💔 Ты не пережил(а) голод."); }), ch("Копать коренья и охотиться", {health:-8,happiness:-4}, "Ты выживал(а) как мог(ла).", ()=>{ if (chance(0.25)) dieNow("💔 Ты не пережил(а) голод."); }), ch("Делиться последним с соседями", {mental:+5,socialOpinion:+4,health:-10}, "Ты поделился(ась) едой.", ()=>{ if (chance(0.3)) dieNow("💔 Ты не пережил(а) голод."); }) ] },
+  era_cultural: { years:[1966,1976], who:setOf("Китай"), tag:"Культурная революция",
+    text:()=>"Студенты и «хунвейбины» обвиняют учителей и соседей в «буржуазных» взглядах. Тебя зовут на собрание.",
+    choices:()=>[ ch("Присоединиться к собранию", {socialOpinion:+3,mental:-8}, "Ты поддержал(а) обвинения.", ()=>{ S.usedFlags.schoolBully = S.usedFlags.schoolBully || false; }), ch("Тайно предупредить обвиняемого", {mental:+4,socialOpinion:-4}, "Ты тихо помог(ла) знакомому.", ()=>{ if (chance(0.25)) { hurt(15, 10); addLog("Тебя тоже вызвали «на беседу».", "down"); } }), ch("Спрятать книги и молчать", {mental:-3,education:-3}, "Ты спрятал(а) книги и промолчал(а).") ] },
+  era_koreanwar: { years:[1950,1953], who:n => ["Северная Корея","Южная Корея","Корея под властью Японии","Китай","Америка","Великобритания","Канада","Турция"].includes(n), tag:"Корейская война",
+    text:()=>"Фронт перекатывается по полуострову. Города горят, беженцы идут на юг.",
+    choices:()=>[ ch("Бежать с семьёй на юг", {money:-6,health:-6,mental:-4}, "Ты ушёл(ла) с беженцами.", ()=>{ if (chance(0.1)) dieNow("💔 Ты погиб(ла) в дороге."); }), ch("Пойти в армию", {socialOpinion:+4,health:-10,mental:-8}, "Ты ушёл(ла) на фронт.", ()=>{ if (chance(0.25)) dieNow("💔 Ты погиб(ла) на Корейской войне."); }), ch("Прятаться в подвале", {mental:-5,health:-4}, "Ты ждал(а), пока всё закончится.") ] },
+  era_cuba: { years:[1959,1962], who:setOf("Куба","Америка","СССР"), tag:"Карибский кризис",
+    text:()=>"Мир на грани ядерной войны. Радио передаёт тревожные новости.",
+    choices:()=>[ ch("Запасать продукты и воду", {money:-4,mental:-3}, "Ты готовился(ась) к худшему."), ch("Жить как обычно", {happiness:+1}, "Ты не поддавался(ась) страху."), ch("Принять участие в митинге за мир", {socialOpinion:+3,mental:+3}, "Ты вышел(ла) на улицу за мир.") ] },
+  era_decolonization: { years:[1956,1968], who:n => ["Нигерия","Гана","Кения","Уганда","Танзания","Алжир","Марокко","Тунис","Сомали","Нигер","Мадагаскар","Ямайка","Кипр","Мальта","Малайзия","Сингапур","Бельгийское Конго","Эфиопия","Бангладеш","Шри-Ланка","Мьянма","Индонезия","Лаос","Камбоджа"].includes(n), tag:"День независимости",
+    text:()=>"Над городом поднимают новый флаг. Улицы заполнены радостными людьми, но власть переходит к новым лидерам.",
+    choices:()=>[ ch("Праздновать на улице", {happiness:+10,socialOpinion:+3}, "Ты праздновал(а) независимость."), ch("Вступить в новую администрацию", {money:+8,socialOpinion:+3}, "Ты пошёл(а) работать в новое правительство."), ch("Остаться в тени и наблюдать", {mental:+2}, "Ты наблюдал(а) издалека.") ] },
+  era_vietnam: { years:[1965,1973], who:n => ["Америка","Северный Вьетнам","Южный Вьетнам","Вьетнам","Канада","Австралия","Южная Корея"].includes(n), tag:"Война во Вьетнаме",
+    text:()=>"Война продолжается. По телевизору показывают бои, а в университетах идут протесты.",
+    choices:()=>[ ch("Участвовать в протестах", {socialOpinion:-2,mental:+4,happiness:+2}, "Ты выходил(а) на акции."), ch("Поддержать правительство", {socialOpinion:+4,mental:-2}, "Ты поддержал(а) решение властей."), ch("Уйти добровольцем", {socialOpinion:+4,health:-8,mental:-8}, "Ты уехал(а) на фронт.", ()=>{ if (chance(0.2)) dieNow("💔 Ты погиб(ла) на войне."); else S.traumas.push("war"); }) ] },
+  era_1968: { years:[1968,1968], who:n => ["Франция","ФРГ","Чехословакия","Америка","Италия","Великобритания","Югославия","Япония"].includes(n), tag:"Бурный 1968-й",
+    text:()=>"Студенты поднимаются по всей планете: у кого-то баррикады, у кого-то танки на улице.",
+    choices:()=>[ ch("Выйти на улицу", {socialOpinion:-2,mental:+5,happiness:+4}, "Ты вышел(ла) на улицу.", ()=>arrested(0.2, "Тебя на сутки задержали.", 6, 6, 2)), ch("Остаться дома и читать новости", {mental:-1}, "Ты наблюдал(а) издалека."), ch("Присоединиться к творческой коммуне", {happiness:+6,socialOpinion:-2,money:-2}, "Ты ушёл(ла) в коммуну.") ] },
+  era_chernobyl: { years:[1986,1986], who:n => ["СССР","Беларусь","Швеция","Финляндия","ГДР","ФРГ","Польша","Чехословакия","Югославия","Румыния","Австрия","Венгрия"].includes(n), tag:"Чернобыль",
+    text:()=>"Весной по стране ползут тревожные слухи об аварии. Власти молчат, а по радио слышны обрывки сообщений.",
+    choices:()=>[ ch("Уехать подальше", {money:-6,happiness:-3}, "Ты увёз(ла) семью.", ()=>{ if (chance(0.1)) hurt(10, 4); }), ch("Остаться и жить как обычно", {health:-6}, "Ты не поверил(а) слухам.", ()=>{ if (chance(0.15)) { hurt(15, 6); S.traumas.push("radiation"); } }), ch("Поехать помогать ликвидаторам", {socialOpinion:+8,health:-15,mental:+3}, "Ты поехал(а) в зону.", ()=>{ if (chance(0.25)) { hurt(20, 6); S.traumas.push("radiation"); } }) ] },
+  era_perestroika: { years:[1985,1991], who:n => ["СССР","Чехословакия","ГДР","Югославия","Беларусь"].includes(n), tag:"Перестройка",
+    text:()=>"Появляются кооперативы, откровенные газеты и первые собрания. В магазинах пусто, зато говорят вслух.",
+    choices:()=>[ ch("Открыть кооператив", {money:+8,socialOpinion:-3}, "Ты открыл(а) кооператив.", ()=>{ startBiz(); if (chance(0.25)) { loseMoney(8); addLog("Рэкетиры потребовали долю.", "down"); } }), ch("Пойти на митинг", {mental:+4,happiness:+3}, "Ты слушал(а) ораторов."), ch("Остаться на заводе", {money:+2,happiness:-1}, "Ты остался(ась) на старой работе.") ] },
+  era_wall: { years:[1989,1990], who:n => ["ГДР","ФРГ","Чехословакия","Польша","Венгрия","Румыния","Болгария","Югославия","СССР"].includes(n), tag:"Падение стены",
+    text:()=>"Границы открываются, на улицах шумят толпы, а старые лозунги теряют силу.",
+    choices:()=>[ ch("Пойти встречать перемены", {happiness:+10,socialOpinion:+3}, "Ты праздновал(а) вместе со всеми."), ch("Искать новую работу на Западе", {money:-4,happiness:+2}, "Ты поехал(а) в поисках работы.", ()=>{ if (chance(0.4)) toCountry(pick(["Германия","Австрия","Швейцария"]), "Ты нашёл(ла) работу за границей."); }), ch("Страшиться неизвестности", {mental:-5,happiness:-3}, "Ты боялся(ась) перемен.") ] },
+  era_collapse: { years:[1991,1999], who:n => ["СССР","Россия","Беларусь","Казахстан","Азербайджан","Грузия","Молдова","Туркменистан","Литва","Латвия","Эстония","Югославия","Сербия","Хорватия","Словения"].includes(n), tag:"Распад и новые государства",
+    text:()=>"Страны, в которых ты вырос(ла), исчезают с карты. Зарплаты задерживают, а в магазинах появляются новые товары.",
+    choices:()=>[ ch("Заняться торговлей", {money:+8,socialOpinion:-2}, "Ты торговал(а) на рынке.", ()=>{ if (chance(0.25)) { loseMoney(6); addLog("Тебя ограбили.", "down"); } }), ch("Остаться на заводе без зарплаты", {money:-3,mental:-4}, "Ты ждал(а) лучших времён."), ch("Уехать за границу на заработки", {money:-8,happiness:-2}, "Ты поехал(а) на заработки.", ()=>{ if (chance(0.35)) toCountry(pick(["Германия","Америка","Израиль","Польша"].filter(n => COUNTRIES[n])), "Ты остался(ась) на новой родине."); }, needMoney(8)) ] },
+  era_yugowar: { years:[1991,1995], who:n => ["Югославия","Хорватия","Сербия","Словения"].includes(n), tag:"Югославские войны",
+    text:()=>"Страна, где ты жил(а), распадается. Соседи расходятся по лагерям, на дорогах блокпосты.",
+    choices:()=>[ ch("Бежать с семьёй", {money:-10,health:-4,mental:-6}, "Ты стал(а) беженцем.", ()=>{ if (chance(0.5)) toCountry(pick(["Германия","Австрия","Швейцария","Швеция"]), "Ты получил(а) убежище."); }), ch("Взять в руки оружие", {socialOpinion:+3,health:-10,mental:-10}, "Ты воевал(а).", ()=>{ if (chance(0.2)) dieNow("💔 Ты погиб(ла) на войне."); else S.traumas.push("war"); }), ch("Прятать соседей другой национальности", {mental:+5,socialOpinion:-3}, "Ты рисковал(а) ради соседей.") ] },
+  era_crisis2008: { years:[2008,2009], who:()=>true, tag:"Мировой кризис",
+    text:()=>"Банки лопаются, курсы скачут. На работе говорят о сокращениях.",
+    choices:()=>[ ch("Экономить и откладывать", {money:+3,happiness:-2}, "Ты затянул(а) пояс."), ch("Рискнуть и начать своё дело", {money:-6,happiness:+2}, "Ты начал(а) своё дело.", ()=>{ startBiz(); }), ch("Переждать, не меняя ничего", {mental:-2}, "Ты старался(ась) не паниковать.") ] }
+};
+Object.assign(STORY_EVENTS, ERA_EVENTS);
+
+function scheduleEraEvents() {
+  if (!S.birthYear) return;
+  Object.keys(ERA_EVENTS).forEach(id => {
+    const e = ERA_EVENTS[id];
+    if (!e.who(S.birthCountry)) return;
+    if (e.p && !chance(e.p)) return;
+    const lo = Math.max(e.years[0], S.birthYear + (e.minAge || 6)), hi = Math.min(e.years[1], S.birthYear + 80);
+    if (lo > hi) return;
+    const y = rand(lo, hi);
+    S.scheduled.push({ id, at: y - S.birthYear });
+  });
+}
+
+/* ============================================================
+   ЭПОХА: тексты, смертность, школа и случайные события под нужные годы
+   ============================================================ */
+function calYear() { return (S && S.birthYear) ? S.birthYear + (S.age || 0) : CURRENT_YEAR; }
+
+/* [до какого года действует правило, что заменить, на что] — правила применяются только в режиме «в прошлом» */
+const ERA_RULES = [
+  [1920, /компьютером/g, "механизмами"], [1920, /Компьютер/g, "Механизмы и инструменты"],
+  [1985, /компьютером/g, "радиоприёмниками"], [1985, /Компьютер/g, "Радиоприёмники"],
+  [1990, /Проверить телефон/g, "Прочитать письма"], [1990, /телефон/g, "письма"],
+  [1950, /Развивающие передачи/g, "Сказки и колыбельные"],
+  [1975, /Развивающие передачи/g, "Детские радиопередачи"],
+  [1880, /Детский сад/g, "Домашнее воспитание"],
+  [1990, /Купить жильё в кредит/g, "Купить дом в рассрочку"], [1990, /ипотеку/g, "ссуду под залог дома"], [1990, /ипотек[а-я]*/g, "ссуда"],
+  [1960, /Психологическая помощь/g, "Помощь врача нервных болезней"], [1960, /Найти психолога/g, "Найти лекаря"], [1960, /Психологическая/g, "Лекарская"],
+  [1900, /Встреча со звездой/g, "Встреча со знаменитостью"],
+  [1900, /Стать экономистом/g, "Стать счетоводом"], [1900, /экономистом/g, "счетоводом"], [1900, /младший аналитик/g, "младший счетовод"],
+  [1850, /Пойти в полицию/g, "Пойти в стражники"], [1850, /полицейским/g, "стражником"],
+  [1880, /Стать врачом/g, "Стать лекарем"], [1880, /врач-интерн/g, "лекарь-подмастерье"], [1880, /профессию врача/g, "профессию лекаря"],
+  [1950, /офис/g, "контору"],
+  [1900, /Стать репетитором/g, "Стать домашним учителем"], [1900, /репетитором/g, "домашним учителем"],
+  [1950, /Путешествовать/g, "Навестить родню в дальних краях"], [1950, /Путешествия/g, "Поездки к родне"],
+  [1880, /сигареты/g, "трубку и табак"],
+  [1950, /Стать бездомным/g, "Уйти бродяжничать"],
+  [1925, /Работа 18\+/g, "Заработать на улице"],
+  [1990, /интернет/g, "новости"],
+  [1960, /семейному психологу/g, "старшему в семье или священнику"], [1960, /психологу/g, "лекарю"], [1960, /психолога/g, "лекаря"], [1960, /психолог/g, "лекарь"],
+  [1960, /терапию/g, "лечение"], [1960, /терапи[яи]/g, "лечение"],
+  [1960, /клуб/g, "собрание"]
+];
+function eraText(s) {
+  if (typeof s !== "string" || !S || !S.birthYear) return s;
+  const y = calYear();
+  let out = s;
+  for (const [until, re, to] of ERA_RULES) { if (y < until) out = out.replace(re, to); }
+  return out;
+}
+
+/* Смертность прошлых веков: детские болезни, чахотка, роды */
+function eraMortality(upAge) {
+  if (!S.birthYear || !S.alive) return false;
+  if (!S.mortDone) S.mortDone = {};
+  if (S.mortDone[S.stageIndex]) return false;
+  S.mortDone[S.stageIndex] = true;
+  const y = S.birthYear + upAge;
+  let p = 0, reason = "";
+  if (upAge <= 12) {
+    p = y < 1850 ? 0.035 : y < 1900 ? 0.03 : y < 1925 ? 0.02 : y < 1950 ? 0.012 : y < 1975 ? 0.005 : 0.0015;
+    reason = pick(["💔 Ты умер(ла) в детстве от болезни: тогда это случалось слишком часто.", "💔 Тебя унесла детская горячка.", "💔 В тот год в округе была эпидемия, и ты не выжил(а)."]);
+  } else if (upAge <= 55) {
+    p = y < 1900 ? 0.005 : y < 1950 ? 0.003 : y < 1975 ? 0.001 : 0;
+    reason = "💔 Ты умер(ла) от чахотки: лекарств тогда почти не было.";
+    if (S.gender === "female" && upAge >= 18 && upAge <= 40 && (S.children > 0 || S.hasPartner) && y < 1940) {
+      p += 0.008; reason = "💔 Ты умерла при родах: так было до появления современной медицины.";
+    }
+  }
+  if (p <= 0) return false;
+  if (S.health < 40) p *= 2;
+  if (S.money >= 60) p *= 0.6;
+  if (chance(p)) { S.alive = false; S.deathCause = "health"; S.deathReason = reason; return true; }
+  return false;
+}
+
+const SOCIALIST = ["СССР","ГДР","Чехословакия","Югославия","Румыния","Болгария","Польша","Венгрия","Албания","Китай","Куба","Северный Вьетнам","Вьетнам","Монголия","Северная Корея","Беларусь","Лаос","Камбоджа","Эфиопия"];
+const EV = (id, minAge, maxAge, era, text, choices, skip) => ({ id, minAge, maxAge, era, text: () => text, choices: () => choices(), skip });
+const ERA_RANDOM = [
+  EV("er_fair", 8, 70, [1800, 1925], "🎪 В город приехала большая ярмарка: карусели, торговцы, фокусники.",
+    () => [ { text:"Погулять на ярмарке", effects:{happiness:+8,money:-3,socialOpinion:+1}, log:"Ты провёл(а) день на ярмарке." },
+            { text:"Продать свои товары", effects:{money:+7,happiness:+1}, log:"Ты хорошо поторговал(а)." } ]),
+  EV("er_fire", 8, 70, [1800, 1930], "🔥 В соседнем доме вспыхнул пожар: дома деревянные, огонь быстро перекидывается.",
+    () => [ { text:"Бросаться тушить вместе со всеми", effects:{socialOpinion:+5,health:-8,mental:+2}, log:"Ты помогал(а) тушить пожар.", flags:()=>{ if (chance(0.1)) { S.health = clamp(S.health - 15); } } },
+            { text:"Спасать свои вещи", effects:{money:-3,mental:-2}, log:"Ты спасал(а) своё имущество." } ]),
+  EV("er_duel", 18, 50, [1800, 1905], "⚔️ Знакомый оскорбил твою честь на людях. По обычаю, это можно решить только дуэлью.",
+    () => [ { text:"Принять вызов", effects:{socialOpinion:+6,mental:-3}, log:"Ты вышел(а) на дуэль.", flags:()=>{ if (chance(0.18)) { dieNow("💔 Ты погиб(ла) на дуэли."); } else if (chance(0.3)) { S.health = clamp(S.health - 15); addLog("Ты был(а) ранен(а).", "down"); } } },
+            { text:"Извиниться и отступить", effects:{socialOpinion:-8,mental:-4}, log:"Тебя прозвали трусом." },
+            { text:"Обратиться к посредникам", effects:{socialOpinion:+1,mental:+2}, log:"Вам удалось помириться." } ],
+    () => S.gender !== "male"),
+  EV("er_letter", 18, 60, [1830, 1935], "✉️ Пришло письмо от дальнего родственника из-за океана. Он зовёт тебя за собой и обещает работу.",
+    () => [ { text:"Поехать к нему", effects:{money:-12,happiness:-2}, log:"Ты решил(а) отправиться за океан.", flags:()=>{ if (chance(0.55)) toCountry("Америка", "Ты добрался(ась) до Америки и начал(а) новую жизнь."); else { S.health = clamp(S.health - 12); addLog("Дорога оказалась тяжёлой, и ты вернулся(ась).", "down"); } }, note:needMoney(12) },
+            { text:"Остаться и ответить письмом", effects:{happiness:+3,mental:+2}, log:"Ты написал(а) родне." } ],
+    () => S.country === "Америка" || !COUNTRIES["Америка"]),
+  EV("er_railway", 8, 70, [1830, 1890], "🚂 В город пришла первая железная дорога. Паровоз пугает старожилов, а молодым открывает новые дороги.",
+    () => [ { text:"Поехать в соседний город", effects:{money:-4,happiness:+8,education:+2}, log:"Ты впервые ехал(а) на поезде." },
+            { text:"Наняться на строительство", effects:{money:+7,health:-5}, log:"Ты работал(а) на стройке." } ]),
+  EV("er_photo", 10, 70, [1850, 1930], "📷 Приехал фотограф и предлагает сделать семейный портрет. Это стоит денег.",
+    () => [ { text:"Сняться на память", effects:{money:-5,happiness:+6,mental:+2}, log:"У тебя появился первый портрет." },
+            { text:"Отказаться", effects:{money:+1}, log:"Ты решил(а) не тратиться." } ]),
+  EV("er_church", 8, 80, [1800, 1925], "🔔 В храме и в общине собирают на праздник. Все ждут, что ты тоже внесёшь свою лепту.",
+    () => [ { text:"Помочь с подготовкой", effects:{socialOpinion:+5,faith:+4,money:-2,happiness:+3}, log:"Ты помогал(а) общине." },
+            { text:"Не участвовать", effects:{socialOpinion:-4,faith:-2}, log:"Соседи заметили твоё отсутствие." } ]),
+  EV("er_cinema", 8, 70, [1900, 1950], "🎞️ Открылся первый кинематограф. Билеты недёшевы, но все обсуждают «живые картины».",
+    () => [ { text:"Пойти на сеанс", effects:{money:-3,happiness:+8,education:+1}, log:"Ты впервые увидел(а) кино." },
+            { text:"Подождать, пока подешевеет", effects:{money:+1}, log:"Ты не пошёл(ла)." } ]),
+  EV("er_radio", 8, 80, [1925, 1955], "📻 У соседа появился радиоприёмник. Вечерами у него дома собирается половина двора.",
+    () => [ { text:"Слушать со всеми", effects:{happiness:+7,education:+2,socialOpinion:+2}, log:"Ты слушал(а) новости и музыку." },
+            { text:"Скопить на свой приёмник", effects:{money:-8,happiness:+5}, log:"Ты купил(а) собственный радиоприёмник.", note:needMoney(8) } ]),
+  EV("er_ration", 8, 80, [1914, 1950], "🍞 Ввели карточки на хлеб и сахар. У магазина вырастает очередь.",
+    () => [ { text:"Стоять в очереди с рассвета", effects:{health:-2,money:+1}, log:"Ты стоял(а) в очереди." },
+            { text:"Обменять вещи на продукты", effects:{money:-3,health:+2}, log:"Ты выменял(а) продукты." },
+            { text:"Купить у спекулянтов", effects:{money:-8,health:+3,socialOpinion:-2}, log:"Ты купил(а) еду по завышенной цене." } ]),
+  EV("er_dance", 15, 40, [1920, 1965], "💃 В клубе устраивают танцевальный вечер с оркестром. Приглашены все молодые люди района.",
+    () => [ { text:"Пойти на танцы", effects:{happiness:+8,socialOpinion:+3,money:-2}, log:"Ты танцевал(а) всю ночь.", flags:()=>{ if (!S.hasPartner && chance(0.25)) { S.foundLove = true; S.hasPartner = true; S.partnerTrait = generatePartner().trait; applyPartnerTrait(); addLog("Там ты встретил(а) своего партнёра.", "up"); } } },
+            { text:"Остаться дома", effects:{happiness:-2}, log:"Ты провёл(а) вечер дома." } ]),
+  EV("er_tv", 6, 80, [1950, 1985], "📺 Соседи купили первый телевизор. Вечером все собираются у экрана.",
+    () => [ { text:"Смотреть вместе со всеми", effects:{happiness:+7,socialOpinion:+2}, log:"Ты смотрел(а) телевизор у соседей." },
+            { text:"Копить на свой телевизор", effects:{money:-10,happiness:+8}, log:"Ты купил(а) телевизор.", note:needMoney(10) } ]),
+  EV("er_queue", 18, 70, [1955, 1991], "🛒 «Выбросили» дефицитный товар, и в магазине мгновенно выстраивается длинная очередь.",
+    () => [ { text:"Занять очередь", effects:{money:-4,happiness:+4,health:-1}, log:"Ты отстоял(а) очередь и купил(а) нужное." },
+            { text:"Купить с рук дороже", effects:{money:-9,happiness:+3}, log:"Ты купил(а) товар у перекупщика." },
+            { text:"Обойтись без него", effects:{happiness:-2,money:+2}, log:"Ты решил(а) не стоять." } ],
+    () => !SOCIALIST.includes(S.country)),
+  EV("er_dacha", 20, 75, [1955, 1991], "🥕 Знакомые предлагают участок под огород. Земля даёт урожай, но отнимает выходные.",
+    () => [ { text:"Взять участок", effects:{money:+4,health:+3,happiness:+3}, log:"У тебя появился свой огород." },
+            { text:"Отказаться", effects:{happiness:+1}, log:"Ты решил(а) не брать на себя лишней работы." } ],
+    () => !SOCIALIST.includes(S.country)),
+  EV("er_students", 17, 26, [1960, 1991], "⛺ Студенческий отряд зовёт на лето: строить коровники и мосты, зато с песнями у костра.",
+    () => [ { text:"Поехать со всеми", effects:{money:+5,happiness:+8,health:+2,socialOpinion:+3}, log:"Ты вернулся(ась) загорелым(ой) и с друзьями." },
+            { text:"Остаться и подработать", effects:{money:+8,happiness:-1}, log:"Ты подрабатывал(а) в городе." } ],
+    () => !SOCIALIST.includes(S.country)),
+  EV("er_records", 12, 45, [1960, 1992], "🎶 У знакомого есть редкие пластинки с запрещённой на радио музыкой.",
+    () => [ { text:"Слушать вместе с друзьями", effects:{happiness:+8,socialOpinion:-1,mental:+3}, log:"Ты слушал(а) запретную музыку.", flags:()=>{ if (SOCIALIST.includes(S.country) && chance(0.07)) { S.socialOpinion = clamp(S.socialOpinion - 6); addLog("Об этом узнали в школе, и вызвали родителей.", "down"); } } },
+            { text:"Не связываться", effects:{mental:-1}, log:"Ты не стал(а) рисковать." } ]),
+  EV("er_rock", 14, 40, [1965, 1990], "🎸 В городе собирается рок-концерт. Одни называют его бунтом, другие праздником.",
+    () => [ { text:"Пойти на концерт", effects:{happiness:+10,money:-3,socialOpinion:-1}, log:"Ты пел(а) вместе с толпой." },
+            { text:"Остаться дома", effects:{happiness:-1}, log:"Ты не пошёл(ла)." } ]),
+  EV("er_disco", 15, 40, [1975, 2000], "🪩 В городе открылась дискотека: зеркальный шар, громкая музыка, очередь у входа.",
+    () => [ { text:"Пойти с друзьями", effects:{happiness:+8,money:-3,socialOpinion:+2}, log:"Ты танцевал(а) до утра." },
+            { text:"Остаться дома", effects:{happiness:-1}, log:"Ты провёл(а) вечер дома." } ]),
+  EV("er_vhs", 8, 60, [1983, 2000], "📼 В городе появились видеосалоны: за небольшие деньги можно посмотреть запрещённые прежде фильмы.",
+    () => [ { text:"Сходить в видеосалон", effects:{happiness:+7,money:-2}, log:"Ты смотрел(а) заграничные фильмы." },
+            { text:"Копить на видеомагнитофон", effects:{money:-12,happiness:+8}, log:"Ты купил(а) видеомагнитофон.", note:needMoney(12) } ]),
+  EV("er_racket", 22, 60, [1990, 1999], "🕶️ К твоему делу и к знакомым приходят «крыши» с предложением «защиты».",
+    () => [ { text:"Платить", effects:{money:-9,mental:-3}, log:"Ты платил(а) за «защиту»." },
+            { text:"Отказаться", effects:{socialOpinion:+3,mental:+2}, log:"Ты не поддался(ась).", flags:()=>{ if (chance(0.3)) { S.health = clamp(S.health - 15); loseMoney(8); addLog("Тебя избили и разгромили лавку.", "down"); } } },
+            { text:"Пойти под их крыло", effects:{money:+10,socialOpinion:-6,mental:-5}, log:"Ты стал(а) связан(а) с братвой.", flags:()=>{ joinCrime(); } } ],
+    () => !["Россия","Беларусь","Казахстан","Азербайджан","Грузия","Молдова","Литва","Латвия","Эстония","Туркменистан","Украина","Югославия","Сербия","Хорватия"].includes(S.country)),
+  EV("er_mobile", 14, 60, [1995, 2008], "📱 Друзья обзаводятся первыми мобильными телефонами и шлют друг другу короткие сообщения.",
+    () => [ { text:"Купить мобильный", effects:{money:-6,happiness:+6,socialOpinion:+2}, log:"У тебя появился первый мобильный.", note:needMoney(6) },
+            { text:"Обойтись без него", effects:{happiness:-1,money:+1}, log:"Ты пока обходился(ась) без него." } ]),
+  EV("er_netcafe", 12, 45, [1997, 2008], "💻 Открылся интернет-кафе: за час можно написать письмо на другой континент и найти что угодно.",
+    () => [ { text:"Научиться пользоваться", effects:{education:+5,happiness:+4,money:-2}, log:"Ты освоил(а) интернет." },
+            { text:"Засесть за играми", effects:{happiness:+7,education:-2,money:-3}, log:"Ты часами сидел(а) в играх." } ]),
+  EV("er_social", 12, 60, [2008, 2100], "📲 В соцсетях ты случайно оказался(ась) в центре обсуждения. Одни ставят лайки, другие травят.",
+    () => [ { text:"Ответить публично", effects:{socialOpinion:+3,mental:-6}, log:"Ты вступил(а) в перепалку." },
+            { text:"Удалить страницу", effects:{mental:+4,happiness:+1}, log:"Ты ушёл(ла) из соцсетей." },
+            { text:"Просто переждать", effects:{mental:-2}, log:"Всё постепенно утихло." } ]),
+  EV("er_remote", 20, 60, [2015, 2100], "🏠 Работодатель предлагает перейти на удалёнку: без дороги и офиса, но и без живого общения.",
+    () => [ { text:"Согласиться", effects:{money:+4,happiness:+3,health:-1,mental:-2}, log:"Ты стал(а) работать из дома." },
+            { text:"Остаться в офисе", effects:{socialOpinion:+2,health:-1}, log:"Ты остался(ась) в офисе." } ]),
+  EV("er_ai", 18, 70, [2023, 2100], "🤖 На работе внедряют нейросети, и часть задач больше не нужна. Руководство ждёт, что ты освоишь новое.",
+    () => [ { text:"Освоить новый инструмент", effects:{education:+6,money:+4,mental:-2}, log:"Ты научился(ась) работать с нейросетями." },
+            { text:"Сопротивляться", effects:{money:-3,mental:-3}, log:"Ты отказался(ась) переучиваться." } ])
+];
+ERA_RANDOM.forEach(e => RANDOM_EVENTS.push(e));
+
+/* Дополнительные события эпох: болезнь и ремесло */
+Object.assign(STORY_EVENTS, {
+  era_tb: { tag:"Чахотка", text:() => "Кашель не проходит, по вечерам поднимается жар. Лекарь говорит, что болезнь серьёзная: чахотка косит многих.",
+    choices:() => [ ch("Уехать в горы или на юг", { money:-15, health:+6 }, "Ты уехал(а) лечиться воздухом и покоем.", () => { if (chance(0.6)) { S.health = clamp(S.health + 10); addLog("Здоровье пошло на поправку.", "up"); } else if (chance(0.3)) dieNow("💔 Ты умер(ла) от чахотки."); }, needMoney(15)),
+                    ch("Лечиться травами и молитвой", { money:-3, health:-4, faith:+3 }, "Ты лечился(ась) как умел(а).", () => { if (chance(0.25)) dieNow("💔 Ты умер(ла) от чахотки."); }),
+                    ch("Работать, пока хватает сил", { money:+5, health:-10 }, "Ты не бросил(а) работу.", () => { if (chance(0.3)) dieNow("💔 Ты умер(ла) от чахотки."); }) ] }
+});
+ERA_EVENTS.era_tb = { years:[1830,1950], who:() => true, minAge:22, p:0.3, tag:"Чахотка", text:STORY_EVENTS.era_tb.text, choices:STORY_EVENTS.era_tb.choices };
 
 /* Редкое событие: только в 3 года, шанс 10%, один раз за жизнь */
 const GOOSE_EVENT = {
@@ -3446,7 +4467,7 @@ function nextStage() {
   }
   
   if (!S.alive) return endGame(S.deathReason || "Ты не справился(ась).");
-  if (!STAGES_CACHE.length) STAGES_CACHE = getStages();
+  if (!STAGES_CACHE.length) rebuildStages();
   if (S.stageIndex >= STAGES_CACHE.length) {
     finishLifeAtEnd();
     if (checkLifeLimit()) return;
@@ -3458,7 +4479,8 @@ function nextStage() {
 
   while (S.stageIndex < STAGES_CACHE.length) {
     const st = STAGES_CACHE[S.stageIndex];
-    if (st.skip && st.skip()) {
+    if (S.skipCache[S.stageIndex] === undefined) S.skipCache[S.stageIndex] = !!(st.skip && st.skip());
+    if (S.skipCache[S.stageIndex]) {
       if (st.title && st.title.startsWith("Армия —") && st.title !== "Армия — призыв") {
         S.armySubStage = (S.armySubStage || 0) + 1;
       }
@@ -3471,6 +4493,15 @@ function nextStage() {
     finishLifeAtEnd();
     if (checkLifeLimit()) return;
     return endGame(S.deathReason || "Жизнь завершилась.");
+  }
+
+  // Смертность прошлых эпох
+  if (S.birthYear && S.alive && eraMortality(STAGES_CACHE[S.stageIndex].age)) return endGame(S.deathReason);
+
+  // Сюжетные последствия прошлых выборов
+  if (S.stageIndex > 0 && S.eventGap !== S.stageIndex && S.alive) {
+    const sev = pickStoryEvent(STAGES_CACHE[S.stageIndex].age);
+    if (sev) { S.eventGap = S.stageIndex; return showStoryEvent(sev, nextStage); }
   }
 
   // Между этапами показываем не больше одного случайного события
@@ -3488,7 +4519,7 @@ function nextStage() {
     if (chance(0.35)) {
       // Возраст берём текущий (раньше брали возраст следующего этапа, и события приходили слишком рано)
       const age = S.age;
-      const available = RANDOM_EVENTS.filter(e => !S.usedEvents.includes(e.id) && age >= e.minAge && age <= e.maxAge && (!e.skip || !e.skip()));
+      const available = RANDOM_EVENTS.filter(e => !S.usedEvents.includes(e.id) && age >= e.minAge && age <= e.maxAge && (!e.era || (calYear() >= e.era[0] && calYear() <= e.era[1])) && (!e.skip || !e.skip()));
       if (available.length) {
         const ev = pick(available);
         S.usedEvents.push(ev.id);
@@ -3551,6 +4582,7 @@ function showVomitChoice(onDone) {
         S.mental = clamp(S.mental - 10);
         S.debt = Math.max(50, S.debt || 50);
         S.usedFlags.paidDebt = false;
+        S.story.debtLeft = true; schedule("favors_collector", rand(1, 3));
       } 
     },
     { 
@@ -3642,9 +4674,11 @@ function showEvent(ev, onDone, isStage=false) {
   badge.textContent = isStage ? `Возраст: ${S.age} лет` : `Случайное событие · ${S.age} лет`;
   badge.className = "age-badge" + (isStage ? "" : " special");
   if (ev.title && ev.title.startsWith("Армия")) badge.className = "age-badge army";
+  if (ev.badge) { badge.textContent = `${ev.badge} · ${S.age} лет`; badge.className = "age-badge special"; }
+  if (S.birthYear) badge.textContent += ` · ${S.birthYear + S.age} г.`;
   if (S.suicidalThoughts && S.mental < 10) badge.className = "age-badge dark";
 
-  document.getElementById("eventText").textContent = ev.text();
+  document.getElementById("eventText").textContent = eraText(ev.text());
   const choicesEl = document.getElementById("choices");
   choicesEl.innerHTML = "";
 
@@ -3663,10 +4697,10 @@ function showEvent(ev, onDone, isStage=false) {
     if (ch.note) { const cn = ch.note(); if (cn) note = cn; }
     if (!note && (ch.text.includes("ребёнка") || ch.text.includes("отцом") || ch.text.includes("матерью")) && !S.hasPartner && !ch.text.includes("одиночку")) note = "Требуется партнёр";
 
-    btn.innerHTML = `${ch.text}<span class="effect">${effectStr}</span>${note?`<span class="note">⚠ ${note}</span>`:""}`;
+    btn.innerHTML = `${eraText(ch.text)}<span class="effect">${effectStr}</span>${note?`<span class="note">⚠ ${note}</span>`:""}`;
     btn.onclick = () => {
       if (note) { alert(note); return; }
-      applyChoice(ch);
+      applyChoice(ch, ev);
       renderStats(); renderLog(); renderIdentity();
       if (S.health <= 0) { S.alive = false; S.deathCause = "health"; S.deathReason = `💔 Здоровье подорвано (${S.health}%). Ты не выдержал(а).`; return endGame(S.deathReason); }
       onDone();
@@ -3676,7 +4710,7 @@ function showEvent(ev, onDone, isStage=false) {
   renderStats();
 }
 
-function applyChoice(ch) {
+function applyChoice(ch, ev) {
   const effects = { ...(ch.effects || {}) };
   S.traits.forEach(t => TRAITS[t].apply(effects));
 
@@ -3706,6 +4740,7 @@ function applyChoice(ch) {
     addLog(ch.log, type);
   }
 
+  recordChoice(ch, ev);
   if (S.age >= 20 && !S.personality) finalizePersonality();
   checkAchievements();
   updateDebtButton(); updateChildButton(); updateAdoptButton();
@@ -3825,7 +4860,7 @@ function renderLog() {
 }
 
 function addLog(text, type="") {
-  S.log.push({ text, type });
+  S.log.push({ text: eraText(text), type });
   if (S.log.length > 60) S.log.shift();
 }
 
@@ -3929,6 +4964,7 @@ function endGame(customMessage) {
 
   const statsHtml = `
     <div class="stat-row"><span>Имя</span><b>${S.name}</b></div>
+    ${S.birthYear ? `<div class="stat-row"><span>Годы жизни</span><b>${S.birthYear}–${S.birthYear + S.age}</b></div>` : ""}
     <div class="stat-row"><span>Страна</span><b>${S.flag} ${S.country}${S.emigrated?" (эмигрант)":""}</b></div>
     ${S.isMixed ? `<div class="stat-row"><span>Семья</span><b>🌍 Смешанная (${S.motherCountry} + ${S.fatherCountry})</b></div>` : ""}
     ${S.isSingleParent ? `<div class="stat-row"><span>Семья</span><b>👤 Один родитель</b></div>` : ""}
@@ -3955,7 +4991,7 @@ function endGame(customMessage) {
     <div class="stat-row"><span>🕊️ Вера</span><b>${S.faith}%</b></div>
     <div class="stat-row"><span>🏅 Итоговый счёт</span><b>${totalScore} / 100</b></div>
   `;
-  document.getElementById("finalStats").innerHTML = statsHtml;
+  document.getElementById("finalStats").innerHTML = statsHtml + fateHtml(false);
 
   const allUnlocked = [...new Set([
     ...Object.keys(recNow.achievements || {}),
@@ -3995,7 +5031,7 @@ function downloadLifeSummary() {
 ===========================================
 Возраст смерти: ${S.age} лет
 Страна: ${S.flag} ${S.country}${S.emigrated ? " (эмигрант)" : ""}
-${S.isMixed ? `Смешанная семья: Мать — ${S.motherCountry}, Отец — ${S.fatherCountry}\n` : ""}${S.isSingleParent ? `Воспитывал(а) один родитель\n` : ""}${S.isSameSexParents ? `Однополая семья\n` : ""}${S.hereditaryDisease ? `Наследственность: ${S.hereditaryDisease}\n` : ""}
+${S.birthYear ? `Годы жизни: ${S.birthYear}–${S.birthYear + S.age}\n` : ""}${S.isMixed ? `Смешанная семья: Мать — ${S.motherCountry}, Отец — ${S.fatherCountry}\n` : ""}${S.isSingleParent ? `Воспитывал(а) один родитель\n` : ""}${S.isSameSexParents ? `Однополая семья\n` : ""}${S.hereditaryDisease ? `Наследственность: ${S.hereditaryDisease}\n` : ""}
 Профессия: ${profStr}
 Итоговый счёт: ${totalScore} / 100
 
@@ -4025,6 +5061,11 @@ ${S.isInfertile ? "Бесплодие:     Да\n" : ""}${S.hasSTD ? "ЗППП: 
 Травмы:        ${S.traumas.length > 0 ? S.traumas.length : "Нет"}
 
 -------------------------------------------
+              НИТЬ СУДЬБЫ
+-------------------------------------------
+${fateHtml(true) || "—"}
+
+-------------------------------------------
               ДОСТИЖЕНИЯ (${achievements.length})
 -------------------------------------------
 ${achievements.length > 0 ? achievements.map(a => "• " + a).join("\n") : "Нет достижений"}
@@ -4051,6 +5092,7 @@ function restart() {
   renderRecords("recordsBox");
   renderMenuAchievements();
   PREVIEW = null;
+  PAST_YEAR = null; applyEra(null);
   S = {};
   STAGES_CACHE = [];
   PENDING_EDGE = false;

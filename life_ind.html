@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Жизнь — об игре</title>
+<script>
+// Сезонное оформление: ny — 1 декабря – 15 января; bd — 28 октября;
+// hw — 1–27 октября и 29 октября – 30 ноября; иначе обычное.
+// Проверка: ?mode=ny | hw | bd | normal
+(function(){var d=new Date(),m=d.getMonth(),day=d.getDate(),mode='';
+if(m===11||(m===0&&day<=15))mode='ny';else if(m===9&&day===28)mode='bd';else if(m===9||m===10)mode='hw';
+var q=/[?&]mode=(ny|hw|bd|normal)/.exec(location.search);if(q)mode=q[1]==='normal'?'':q[1];
+window.GG_MODE=mode;if(mode)document.documentElement.classList.add(mode)})();
+</script>
 <style>
 :root{--bg:#16213e;--bgimg:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);--surface:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--tx:#eaeaea;--mut:#9aa5b1;--accent:#f9c74f;--acc-tx:#1a1a2e;--title:#f9c74f;--btn:#f9c74f;--btn-tx:#1a1a2e;--btn-sh:0 4px 16px rgba(249,199,79,.3);--sh:none;--tile:rgba(255,255,255,.05);--r:16px;--font:'Segoe UI',system-ui,-apple-system,sans-serif;--fc:#d4b3ff}
 *{box-sizing:border-box;margin:0}
@@ -102,28 +111,80 @@ h2::before{content:"";display:inline-block;width:6px;height:1em;margin-right:8px
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:60;padding:10px 16px;border-radius:999px;background:var(--accent);color:var(--acc-tx);font-weight:800;font-size:.92rem;transition:.25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .bs{position:fixed;z-index:50;pointer-events:none;font-size:22px}
+
+/* seasonal layers: ny / hw / bd */
+.lights,.bunting,.card[data-s]{display:none}
+html.ny .card[data-s~="ny"],html.hw .card[data-s~="hw"],html.bd .card[data-s~="bd"]{display:block}
+html.ny .lights,html.hw .lights{display:flex}
+html.bd .bunting{display:flex}
+html.ny body,html.hw body,html.bd body{padding-top:calc(max(16px,env(safe-area-inset-top)) + 28px)}
+html.ny body::after,html.hw body::after,html.bd body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2}
+html.ny body::after{box-shadow:inset 0 0 90px rgba(190,225,255,.16),inset 0 -70px 90px -55px rgba(255,255,255,.28)}
+html.hw body::after{box-shadow:inset 0 0 90px rgba(255,122,0,.16),inset 0 -70px 90px -55px rgba(168,60,255,.3)}
+html.bd body::after{box-shadow:inset 0 0 90px rgba(255,60,160,.14),inset 0 -70px 90px -55px rgba(255,200,40,.26)}
+html.ny .aur>i:nth-child(2){background:radial-gradient(circle,#e63946,transparent 62%)}
+html.ny .aur>i:nth-child(3){background:radial-gradient(circle,#2fbf71,transparent 62%)}
+html.hw .aur>i:nth-child(2){background:radial-gradient(circle,#a83cff,transparent 62%)}
+html.hw .aur>i:nth-child(3){background:radial-gradient(circle,#ff7a00,transparent 62%)}
+html.bd .aur>i:nth-child(2){background:radial-gradient(circle,#ff3ca0,transparent 62%)}
+html.bd .aur>i:nth-child(3){background:radial-gradient(circle,#3cdcff,transparent 62%)}
+.lights{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:34px;justify-content:space-between;padding:0 8px;margin:0;list-style:none;pointer-events:none;z-index:30}
+.lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:linear-gradient(90deg,#16301f,#2d5a43,#16301f)}
+.lights li{position:relative;margin-top:4px;width:9px;height:14px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:var(--bc);box-shadow:0 0 10px 2px var(--bc);animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.23s)}
+.lights li::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#2c3e35;border-radius:1px}
+@keyframes tw{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+html.hw .lights::before{background:linear-gradient(90deg,#2a1240,#4b2570,#2a1240)}
+html.hw .lights li:nth-child(3n+1){--bc:#ff7a00!important}
+html.hw .lights li:nth-child(3n+2){--bc:#a83cff!important}
+html.hw .lights li:nth-child(3n){--bc:#82ff3c!important}
+.bunting{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:34px;justify-content:space-around;pointer-events:none;z-index:30}
+.bunting::before{content:"";position:absolute;top:3px;left:0;right:0;height:2px;background:rgba(255,255,255,.55)}
+.bunting i{display:block;width:22px;height:28px;margin-top:4px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite alternate}
+.bunting i:nth-child(4n+1){background:#ff3ca0}
+.bunting i:nth-child(4n+2){background:#ffc828;animation-delay:.3s}
+.bunting i:nth-child(4n+3){background:#3cdcff;animation-delay:.6s}
+.bunting i:nth-child(4n){background:#8cff5a;animation-delay:.9s}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+html.ny .card,html.hw .card,html.bd .card{position:relative}
+html.ny .card::after,html.hw .card::after,html.bd .card::after{content:"";position:absolute;left:10px;right:10px;top:0;height:9px;pointer-events:none;border-radius:0 0 8px 8px;opacity:.88}
+html.ny .card::after{background:radial-gradient(circle at 12px 0,rgba(255,255,255,.92) 8px,transparent 9px) 0 0/24px 100% repeat-x}
+html.hw .card::after{background:radial-gradient(circle at 12px 0,#ff8a00 8px,transparent 9px) 0 0/48px 100% repeat-x,radial-gradient(circle at 36px 0,#a83cff 8px,transparent 9px) 0 0/48px 100% repeat-x}
+html.bd .card::after{background:radial-gradient(circle at 12px 0,#ff3ca0 8px,transparent 9px) 0 0/72px 100% repeat-x,radial-gradient(circle at 36px 0,#ffc828 8px,transparent 9px) 0 0/72px 100% repeat-x,radial-gradient(circle at 60px 0,#3cdcff 8px,transparent 9px) 0 0/72px 100% repeat-x}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd div{padding:10px 4px;border:1px solid var(--line);border-radius:calc(var(--r)*.5);background:var(--tile)}
+.cd b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.cd small{color:var(--mut)}
+.gr{font-size:1.05rem}
 </style>
 </head>
 <body>
+<ul class="lights" aria-hidden="true"><li style="--bc:#ff4d4d;--i:0"></li><li style="--bc:#ffd166;--i:1"></li><li style="--bc:#2fbf71;--i:2"></li><li style="--bc:#4db8ff;--i:3"></li><li style="--bc:#ff8ad8;--i:4"></li><li style="--bc:#ff4d4d;--i:5"></li><li style="--bc:#ffd166;--i:6"></li><li style="--bc:#2fbf71;--i:7"></li><li style="--bc:#4db8ff;--i:8"></li><li style="--bc:#ff8ad8;--i:9"></li><li style="--bc:#ff4d4d;--i:10"></li><li style="--bc:#ffd166;--i:11"></li><li style="--bc:#2fbf71;--i:12"></li><li style="--bc:#4db8ff;--i:13"></li><li style="--bc:#ff8ad8;--i:14"></li><li style="--bc:#ff4d4d;--i:15"></li><li style="--bc:#ffd166;--i:16"></li><li style="--bc:#2fbf71;--i:17"></li><li style="--bc:#4db8ff;--i:18"></li><li style="--bc:#ff8ad8;--i:19"></li><li style="--bc:#ff4d4d;--i:20"></li><li style="--bc:#ffd166;--i:21"></li></ul>
+<div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main>
 <header class="hero">
-<div class="icon-col"><a class="icon-box" id="life-icon" href="life.html" aria-label="Играть: Жизнь"><span class="ph" aria-hidden="true">🌱</span><img src="life-icon.png" alt="" onerror="this.style.display='none'"></a>
+<div class="icon-col"><a class="icon-box" id="life-icon" href="life.html" aria-label="Играть: Жизнь"><span class="ph" aria-hidden="true">🌱</span><img data-src="life-icon.png" data-ny="life-icon-newyear.png" data-hw="life-icon-hw.png" alt="" onerror="this.style.display='none'"></a>
 <span class="age" style="--ac:#e5383b;--at:#ffffff" role="img" aria-label="Возрастная категория 18+">18+</span></div>
 <div><h1>Жизнь</h1><p class="tag">Симулятор судьбы — от рождения до итога</p></div>
 </header>
 <a class="play" href="life.html">Играть</a>
-<div class="facts"><div class="fact"><small>Старт</small><b>случайная судьба</b></div><div class="fact"><small>Финал</small><b>итог жизни</b></div><div class="fact"><small>Стран</small><b>100</b></div><div class="fact"><small>Достижений</small><b>119</b></div></div>
+<section class="card" data-s="ny"><h2>🎄 До Нового года</h2><div class="cd" data-cd="ny"></div></section>
+<section class="card" data-s="ny"><h2>🎄 Новогодняя жизнь</h2><p>Иногда в жизни случается новогоднее событие: ёлка, мандарины и бой курантов. Праздник можно встретить с друзьями, с семьёй или с любимым человеком.</p></section>
+<section class="card" data-s="hw"><h2>🎃 До Хэллоуина</h2><div class="cd" data-cd="hw"></div></section>
+<section class="card" data-s="bd"><h2>🎂 День рождения Goose Games</h2><p class="gr">Сегодня день рождения студии! Спасибо, что играете с нами 🎉</p></section>
+<div class="facts"><div class="fact"><small>Старт</small><b>случайная судьба</b></div><div class="fact"><small>Финал</small><b>итог жизни</b></div><div class="fact"><small>Стран</small><b>100</b></div><div class="fact"><small>Достижений</small><b>133</b></div></div>
 <section class="card"><h2>Об игре</h2><p>Текстовый симулятор жизни. Ты рождаешься в случайной стране, с полом, семьёй и стартовыми условиями. Каждый год приносит событие, и каждый выбор меняет исход.</p><p>В конце получаешь итог жизни с достижениями и рекордами, а историю можно скачать. Игра содержит взрослые темы.</p></section>
 
 <details class="card"><summary>Как играть</summary><div class="body"><ol class="steps"><li><span>Нажми «Родиться». Если стартовые условия не нравятся, нажми «Перебросить».</span></li><li><span>Введи имя персонажа и нажми «Начать жизнь».</span></li><li><span>Читай событие и выбирай один из вариантов. Возраст растёт вместе с твоими решениями.</span></li><li><span>Следи за здоровьем, счастьем и деньгами. Если денег не хватает, можно взять в долг 50.</span></li><li><span>Когда условия подходят, появятся кнопки предложить партнёру ребёнка или усыновить его.</span></li><li><span>В конце смотри итог, достижения и рекорды. Затем скачай итог или нажми «Прожить ещё раз».</span></li></ol><p class="tip">Меню ☰ на главном экране хранит сохранение: экспорт и импорт прогресса одним кодом.</p></div></details>
 <section class="card"><h2>Что влияет на судьбу</h2><ul class="grid"><li style="--c:#90be6d"><b>❤️ Здоровье</b><span>Слабое здоровье сокращает жизнь.</span></li><li style="--c:#f8961e"><b>😊 Счастье</b><span>Растёт от близких и удачных решений.</span></li><li style="--c:#f9c74f"><b>💰 Деньги</b><span>Долг можно взять, но придётся отдавать.</span></li><li style="--c:#d4b3ff"><b>💼 Работа</b><span>Профессия и карьера, от уборщика и грузчика до успеха.</span></li><li style="--c:#e056fd"><b>💞 Отношения</b><span>Партнёр, дети и усыновление.</span></li></ul></section>
 
 <details class="card"><summary><span>Страны</span><em>100</em></summary><div class="body"><p>Страна рождения задаёт стартовые деньги, здоровье, счастье и образование, так что каждая жизнь начинается по-своему.</p><div class="chips"><span>🇮🇷 Иран</span><span>🇺🇸 Америка</span><span>🇷🇺 Россия</span><span>🇧🇾 Беларусь</span><span>🇨🇳 Китай</span><span>🇫🇷 Франция</span><span>🇮🇳 Индия</span><span>🇯🇵 Япония</span><span>🇦🇿 Азербайджан</span><span>🇰🇿 Казахстан</span><span>🇰🇵 Северная Корея</span><span>🇰🇷 Южная Корея</span><span>🇲🇽 Мексика</span><span>🇮🇹 Италия</span><span>🇪🇬 Египет</span><span>🇫🇮 Финляндия</span><span>🇦🇫 Афганистан</span><span>🇹🇷 Турция</span><span>🇵🇰 Пакистан</span><span>🇵🇹 Португалия</span><span>🇩🇿 Алжир</span><span>🇸🇴 Сомали</span><span>🇻🇳 Вьетнам</span><span>🇦🇷 Аргентина</span><span>🇧🇷 Бразилия</span><span>🇬🇪 Грузия</span><span>🇦🇺 Австралия</span><span>🇨🇭 Швейцария</span><span>🇷🇸 Сербия</span><span>🇩🇪 Германия</span><span>🇹🇲 Туркменистан</span><span>🇮🇸 Исландия</span><span>🇵🇱 Польша</span><span>🇿🇦 ЮАР</span><span>🇳🇪 Нигер</span><span>🇬🇷 Греция</span><span>🇲🇬 Мадагаскар</span><span>🇸🇪 Швеция</span><span>🇳🇴 Норвегия</span><span>🇩🇰 Дания</span><span>🇲🇩 Молдова</span><span>🇬🇧 Великобритания</span><span>🇪🇸 Испания</span><span>🇨🇦 Канада</span><span>🇹🇭 Таиланд</span><span>🇳🇬 Нигерия</span><span>🇨🇱 Чили</span><span>🇸🇦 Саудовская Аравия</span><span>🇨🇿 Чехия</span><span>🇳🇿 Новая Зеландия</span><span>🇨🇺 Куба</span><span>🇨🇴 Колумбия</span><span>🇵🇪 Перу</span><span>🇮🇩 Индонезия</span><span>🇵🇭 Филиппины</span><span>🇲🇾 Малайзия</span><span>🇪🇹 Эфиопия</span><span>🇰🇪 Кения</span><span>🇮🇱 Израиль</span><span>🇮🇪 Ирландия</span><span>🇱🇹 Литва</span><span>🇱🇻 Латвия</span><span>🇪🇪 Эстония</span><span>🇸🇰 Словакия</span><span>🇸🇮 Словения</span><span>🇦🇱 Албания</span><span>🇨🇾 Кипр</span><span>🇲🇹 Мальта</span><span>🇯🇴 Иордания</span><span>🇱🇧 Ливан</span><span>🇮🇶 Ирак</span><span>🇴🇲 Оман</span><span>🇰🇼 Кувейт</span><span>🇲🇲 Мьянма</span><span>🇰🇭 Камбоджа</span><span>🇱🇦 Лаос</span><span>🇯🇲 Ямайка</span><span>🇨🇷 Коста-Рика</span><span>🇺🇾 Уругвай</span><span>🇹🇿 Танзания</span><span>🇦🇹 Австрия</span><span>🇳🇱 Нидерланды</span><span>🇧🇪 Бельгия</span><span>🇭🇺 Венгрия</span><span>🇷🇴 Румыния</span><span>🇧🇬 Болгария</span><span>🇭🇷 Хорватия</span><span>🇲🇳 Монголия</span><span>🇳🇵 Непал</span><span>🇧🇩 Бангладеш</span><span>🇱🇰 Шри-Ланка</span><span>🇸🇬 Сингапур</span><span>🇦🇪 ОАЭ</span><span>🇶🇦 Катар</span><span>🇲🇦 Марокко</span><span>🇹🇳 Тунис</span><span>🇬🇭 Гана</span><span>🇺🇬 Уганда</span><span>🇻🇪 Венесуэла</span><span>🇪🇨 Эквадор</span></div></div></details>
-<details class="card"><summary><span>Достижения</span><em>119</em></summary><div class="body"><p>В игре 119 достижений, которые открываются по ходу жизни. Вот часть из них:</p><div class="chips"><span>💰 Богач</span><span>❤️ Долгожитель</span><span>😊 Счастливчик</span><span>🎓 Эрудит</span><span>👨‍👩‍👧 Многодетный</span><span>✈️ Эмигрант</span><span>🛡️ Выживший</span><span>⚖️ Гармония</span><span>🥲 Скромная жизнь</span><span>💕 Нашёл любовь</span><span>🌈 Принял себя</span><span>🤫 Тайная жизнь</span><span>🔥 Смельчак</span><span>👶 Родитель</span><span>👨‍👩‍👧‍👦 Многодетный родитель</span><span>👯 Двойня</span></div></div></details>
+<details class="card"><summary><span>Достижения</span><em>133</em></summary><div class="body"><p>В игре 133 достижения, которые открываются по ходу жизни. Вот часть из них:</p><div class="chips"><span>💰 Богач</span><span>❤️ Долгожитель</span><span>😊 Счастливчик</span><span>🎓 Эрудит</span><span>👨‍👩‍👧 Многодетный</span><span>✈️ Эмигрант</span><span>🛡️ Выживший</span><span>⚖️ Гармония</span><span>🥲 Скромная жизнь</span><span>💕 Нашёл любовь</span><span>🌈 Принял себя</span><span>🤫 Тайная жизнь</span><span>🔥 Смельчак</span><span>👶 Родитель</span><span>👨‍👩‍👧‍👦 Многодетный родитель</span><span>👯 Двойня</span></div></div></details>
 </main>
 <script>
 (()=>{
-const CFG={"e": ["🌱", "🕊️", "💫", "🍀", "⏳", "🌅"], "t": ["В игре 100 стран с разными стартовыми условиями.", "Достижений в игре: 119.", "Если денег не хватает, можно взять в долг 50.", "Сохранение лежит в меню ☰: экспорт и импорт одним кодом."]};
+const BASE={"e": ["🌱", "🕊️", "💫", "🍀", "⏳", "🌅"], "t": ["В игре 100 стран с разными стартовыми условиями.", "Достижений в игре: 119.", "Если денег не хватает, можно взять в долг 50.", "Сохранение лежит в меню ☰: экспорт и импорт одним кодом."]};
+const SEA={"ny": {"e": ["❄️", "🎄", "🎁", "⭐", "🔔", "🎅"], "t": ["🎄 С наступающим! Загляни в блок «Новогодняя жизнь»."]}, "hw": {"e": ["🎃", "👻", "🦇", "🕸️", "🍬", "💀"], "t": ["🎃 Весёлого Хэллоуина!"]}, "bd": {"e": ["🎂", "🎈", "🎉", "🎁", "🥳", "⭐"], "t": ["🎂 Сегодня день рождения Goose Games!"]}};
+const CFG=SEA[window.GG_MODE]?{e:BASE.e.slice(0,2).concat(SEA[window.GG_MODE].e),t:SEA[window.GG_MODE].t.concat(BASE.t)}:BASE;
 const D=document,B=D.body,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 B.classList.add('js');
 const au=D.createElement('div');au.className='aur';au.innerHTML='<i></i><i></i><i></i>';B.prepend(au);
@@ -141,6 +202,54 @@ const copy=t=>{const fb=()=>{const a=D.createElement('textarea');a.value=t;a.sty
 D.addEventListener('click',e=>{const c=e.target.closest('[data-code]');if(c)copy(c.dataset.code)});
 const burst=(x,y)=>{for(let i=0;i<7;i++){const s=D.createElement('span');s.className='bs';s.textContent=CFG.e[Math.random()*CFG.e.length|0];s.style.left=x+'px';s.style.top=y+'px';B.appendChild(s);const a=Math.random()*6.28,d=40+Math.random()*60;s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-30}px)) scale(1.2) rotate(${(Math.random()-.5)*120}deg)`,opacity:0}],{duration:700+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}};
 if(!RM)D.addEventListener('pointerdown',e=>{if(!e.target.closest('a,summary,button,input'))burst(e.clientX,e.clientY)});
+})();
+</script>
+<script>
+(()=>{
+const D=document,B=D.body,M=window.GG_MODE||'',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// иконка: обычная или сезонная (если файла нет, остаётся обычная)
+D.querySelectorAll('img[data-src]').forEach(img=>{const base=img.getAttribute('data-src'),alt=M?img.getAttribute('data-'+M):null;
+if(alt){img.onerror=()=>{img.onerror=()=>{img.style.display='none'};img.src=base};img.src=alt}else img.src=base});
+if(!M)return;
+D.title+=' '+({ny:'🎄',hw:'🎃',bd:'🎂'})[M];
+const cd=D.querySelector('[data-cd="'+M+'"]');
+if(cd){const card=cd.parentNode,h2=card.querySelector('h2'),pad=n=>String(n).padStart(2,'0');let bs=null;
+const tick=()=>{const n=new Date(),y=n.getFullYear();let t;
+if(M==='ny'){if(n.getMonth()===0){h2.textContent='🎉 С Новым '+y+' годом!';cd.innerHTML='<p class="gr" style="grid-column:1/-1">Пусть этот год будет удачным!</p>';bs=null;return}
+t=new Date(y+1,0,1)-n}
+else{if(n.getMonth()===9&&n.getDate()===31){h2.textContent='🎃 С Хэллоуином!';cd.innerHTML='<p class="gr" style="grid-column:1/-1">Пусть сегодня будет страшно весело!</p>';bs=null;return}
+if(n.getMonth()===10){card.style.display='none';return}
+let T=new Date(y,9,31);if(T<n)T=new Date(y+1,9,31);t=T-n}
+const v=[Math.floor(t/864e5),Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60];
+if(!bs){cd.innerHTML=['дн','ч','мин','сек'].map(l=>`<div><b></b><small>${l}</small></div>`).join('');bs=cd.querySelectorAll('b')}
+bs.forEach((b,i)=>b.textContent=i?pad(v[i]):v[i])};
+tick();setInterval(tick,1000)}
+if(RM)return;
+// частицы: снег (ny), тыквы и призраки (hw), конфетти (bd)
+const c=D.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45';B.appendChild(c);
+const x=c.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),R=Math.random;let W,H;
+const rs=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+const EM=['🎃','👻','🦇','🎃','🕸️'],CO=['#ff3ca0','#ffc828','#3cdcff','#8cff5a','#ffffff','#b46bff'];
+const N=M==='ny'?Math.round(Math.min(90,W/9)):M==='hw'?Math.round(Math.min(26,W/16)):Math.round(Math.min(80,W/10));
+const mk=top=>{const p={x:R()*W,y:top?-20:R()*H,s:R()*6.28,sw:R()*.02+.005};
+if(M==='ny'){p.r=R()*2.6+.8;p.v=R()*.9+.35;p.o=.85}
+else if(M==='hw'){p.z=R()*14+16;p.v=R()*.7+.3;p.o=R()*.4+.45;p.c=EM[R()*EM.length|0];p.a=R()*6;p.va=(R()-.5)*.03}
+else{p.pw=R()*6+4;p.ph=R()*4+3;p.v=R()*1.6+.7;p.o=R()*.4+.6;p.col=CO[R()*CO.length|0];p.a=R()*6;p.va=(R()-.5)*.2}
+return p};
+const F=[...Array(N)].map(()=>mk(false));
+let on=true;D.addEventListener('visibilitychange',()=>{on=!D.hidden;if(on)loop()});
+function loop(){if(!on)return;x.clearRect(0,0,W,H);
+F.forEach((f,i)=>{x.globalAlpha=f.o;
+if(M==='ny'){x.fillStyle='#fff';x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+else{x.save();x.translate(f.x,f.y);x.rotate(f.a);
+if(M==='hw'){x.font=f.z+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(f.c,0,0)}
+else{x.fillStyle=f.col;x.fillRect(-f.pw/2,-f.ph/2,f.pw,f.ph)}
+x.restore();f.a+=f.va}
+f.y+=f.v;f.s+=f.sw;f.x+=Math.sin(f.s)*.5;
+if(f.y>H+20)F[i]=mk(true);
+if(f.x>W+20)f.x=-20;if(f.x<-20)f.x=W+20});
+x.globalAlpha=1;requestAnimationFrame(loop)}
+loop();
 })();
 </script>
 </body>

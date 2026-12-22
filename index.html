@@ -8,20 +8,30 @@
     <link rel="icon" type="image/png" href="goose-logo.png" id="fav-icon">
     <link rel="apple-touch-icon" href="goose-logo.png" id="touch-icon">
     <script>
-    // Новогодний режим: с 1 декабря по 15 января включительно.
-    // Для проверки: index.html?ny=1 (включить) или ?ny=0 (выключить).
+    // Сезонное оформление:
+    //   ny — новогоднее: 1 декабря – 15 января
+    //   bd — день рождения студии: 28 октября
+    //   hw — хэллоуинское: 1–27 октября и 29 октября – 30 ноября
+    //   (пусто) — обычное в остальное время
+    // Для проверки: index.html?mode=ny | hw | bd | normal
     (function () {
-        var d = new Date(), m = d.getMonth(), day = d.getDate();
-        var ny = (m === 11) || (m === 0 && day <= 15);
-        var q = /[?&]ny=(0|1)/.exec(location.search);
-        if (q) ny = q[1] === '1';
-        window.GG_NY = ny;
-        if (ny) document.documentElement.classList.add('ny');
+        var d = new Date(), m = d.getMonth(), day = d.getDate(), mode = '';
+        if (m === 11 || (m === 0 && day <= 15)) mode = 'ny';
+        else if (m === 9 && day === 28) mode = 'bd';
+        else if (m === 9 || m === 10) mode = 'hw';
+        var q = /[?&]mode=(ny|hw|bd|normal)/.exec(location.search);
+        if (q) mode = q[1] === 'normal' ? '' : q[1];
+        var legacy = /[?&]ny=(0|1)/.exec(location.search);
+        if (!q && legacy) mode = legacy[1] === '1' ? 'ny' : '';
+        window.GG_MODE = mode;
+        if (mode) document.documentElement.classList.add(mode);
     })();
     </script>
     <style>
         :root { --c1: 0,240,255; --c2: 255,43,214; --c3: 255,230,0; }   /* обычная неоновая палитра */
-        html.ny { --c1: 57,255,136; --c2: 255,34,68; --c3: 255,215,0; } /* новогодняя палитра */
+        html.ny { --c1: 57,255,136; --c2: 255,34,68; --c3: 255,215,0; }  /* новый год: зелёный / красный / золото */
+        html.hw { --c1: 255,122,0; --c2: 168,60,255; --c3: 130,255,60; } /* хэллоуин: оранжевый / фиолетовый / кислотно-зелёный */
+        html.bd { --c1: 255,200,40; --c2: 255,60,160; --c3: 60,220,255; } /* день рождения: золото / розовый / голубой */
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
@@ -35,10 +45,10 @@
         }
         body.leaving { opacity: 0; }
 
-        /* Новогодние элементы (по умолчанию скрыты) */
-        .garland, #snow-canvas { display: none; }
-        html.ny .garland { display: flex; position: fixed; top: 0; left: 0; right: 0; height: 10px; justify-content: space-around; pointer-events: none; z-index: 10; }
-        html.ny #snow-canvas { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+        /* Праздничные элементы (по умолчанию скрыты) */
+        .garland, .bunting, #fx-canvas { display: none; }
+        html.ny #fx-canvas, html.hw #fx-canvas, html.bd #fx-canvas { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+        html.ny .garland, html.hw .garland { display: flex; position: fixed; top: 0; left: 0; right: 0; height: 10px; justify-content: space-around; pointer-events: none; z-index: 10; }
         .light { width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; animation: blink 2s infinite alternate; box-shadow: 0 0 12px currentColor; }
         .light:nth-child(odd) { animation-delay: 0.5s; }
         .light:nth-child(3n) { animation-delay: 1s; }
@@ -47,16 +57,29 @@
         .light.gold { color: #ffd700; background: #ffd700; }
         .light.blue { color: #00aaff; background: #00aaff; }
         .light.green { color: #00ff88; background: #00ff88; }
+        html.hw .light.red, html.hw .light.green { color: #ff7a00; background: #ff7a00; }
+        html.hw .light.gold { color: #a83cff; background: #a83cff; }
+        html.hw .light.blue { color: #82ff3c; background: #82ff3c; }
         @keyframes blink { 0% { opacity: 0.4; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.1); } }
+
+        /* Флажки ко дню рождения */
+        html.bd .bunting { display: flex; position: fixed; top: 0; left: 0; right: 0; height: 34px; justify-content: space-around; pointer-events: none; z-index: 10; }
+        html.bd .bunting::before { content: ""; position: absolute; top: 3px; left: 0; right: 0; height: 2px; background: rgba(255, 255, 255, 0.55); }
+        .bunting i { display: block; width: 22px; height: 28px; margin-top: 4px; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; animation: swing 2.4s ease-in-out infinite alternate; }
+        .bunting i:nth-child(4n+1) { background: #ff3ca0; }
+        .bunting i:nth-child(4n+2) { background: #ffc828; animation-delay: 0.3s; }
+        .bunting i:nth-child(4n+3) { background: #3cdcff; animation-delay: 0.6s; }
+        .bunting i:nth-child(4n) { background: #8cff5a; animation-delay: 0.9s; }
+        @keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 
         .goose-logo {
             width: 128px; height: 128px; border-radius: 50%; object-fit: cover;
             border: 3px solid rgb(var(--c1)); box-shadow: 0 0 0 6px rgba(var(--c1), 0.12), 0 0 30px rgb(var(--c1)), 0 0 60px rgba(var(--c2), 0.4);
             margin-bottom: 16px; animation: floatLogo 4s ease-in-out infinite; position: relative; z-index: 2;
         }
-        html.ny .goose-logo { animation-name: floatLogoNY; }
+        html.ny .goose-logo, html.hw .goose-logo, html.bd .goose-logo { animation-name: floatLogoTilt; }
         @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes floatLogoNY { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+        @keyframes floatLogoTilt { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
         h1 {
             font-size: 2.1em; font-weight: 800; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 10px;
             color: #fff; text-shadow: 0 0 8px rgb(var(--c1)), 0 0 22px rgb(var(--c1)), 0 0 40px rgb(var(--c2));
@@ -152,22 +175,29 @@
             .tg-btn:hover .tg-arrow { transform: translateX(4px); }
         }
 
-        /* Новогодняя красно-золотая кнопка Telegram */
-        html.ny .tg-btn {
-            color: #fff4d8; background: linear-gradient(135deg, #d4122e, #80000f); border: 2px solid #ffd700;
-            box-shadow: 0 8px 24px rgba(204, 0, 32, 0.6), 0 0 20px rgba(255, 215, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            animation: btnPulse 3s ease-in-out infinite;
+        /* Праздничные кнопки Telegram */
+        html.ny .tg-btn, html.hw .tg-btn, html.bd .tg-btn { animation: btnPulse 3s ease-in-out infinite; }
+        html.ny .tg-btn { --b1: #d4122e; --b2: #80000f; --bd: #ffd700; --glow: 204, 0, 32; --glow2: 255, 215, 0; color: #fff4d8; }
+        html.hw .tg-btn { --b1: #ff7a00; --b2: #5a0f8f; --bd: #82ff3c; --glow: 255, 122, 0; --glow2: 168, 60, 255; color: #fff; }
+        html.bd .tg-btn { --b1: #ff3ca0; --b2: #ff9a1f; --bd: #ffffff; --glow: 255, 60, 160; --glow2: 255, 200, 40; color: #fff; }
+        html.ny .tg-btn, html.hw .tg-btn, html.bd .tg-btn {
+            background: linear-gradient(135deg, var(--b1), var(--b2)); border: 2px solid var(--bd);
+            box-shadow: 0 8px 24px rgba(var(--glow), 0.6), 0 0 20px rgba(var(--glow2), 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
         html.ny .tg-btn::after { background: linear-gradient(100deg, transparent, rgba(255, 230, 150, 0.45), transparent); }
         html.ny .tg-ico { color: #fff4d8; --tg-ink: #b3102a; --tg-ink2: #7d0a1c; }
+        html.hw .tg-ico { color: #fff; --tg-ink: #c45500; --tg-ink2: #3f0a63; }
+        html.bd .tg-ico { color: #fff; --tg-ink: #e0237f; --tg-ink2: #d9760a; }
         @keyframes btnPulse {
-            0%, 100% { box-shadow: 0 6px 20px rgba(204, 0, 32, 0.6), 0 0 20px rgba(255, 215, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
-            50% { box-shadow: 0 6px 25px rgba(204, 0, 32, 0.8), 0 0 35px rgba(255, 215, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+            0%, 100% { box-shadow: 0 6px 20px rgba(var(--glow), 0.6), 0 0 20px rgba(var(--glow2), 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+            50% { box-shadow: 0 6px 25px rgba(var(--glow), 0.8), 0 0 35px rgba(var(--glow2), 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
         }
         @media (hover: hover) {
-            html.ny .tg-btn:hover { box-shadow: 0 10px 30px rgba(204, 0, 32, 0.8), 0 0 40px rgba(255, 215, 0, 0.8); }
+            html.ny .tg-btn:hover, html.hw .tg-btn:hover, html.bd .tg-btn:hover { box-shadow: 0 10px 30px rgba(var(--glow), 0.8), 0 0 40px rgba(var(--glow2), 0.8); }
         }
-        @media (prefers-reduced-motion: reduce) { .goose-logo, .app-icon, .tg-btn, .tg-btn::after, html.ny .tg-btn { animation: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .goose-logo, .app-icon, .tg-btn, .tg-btn::after, .bunting i, html.ny .tg-btn, html.hw .tg-btn, html.bd .tg-btn { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -176,75 +206,78 @@
         <div class="light red"></div><div class="light gold"></div><div class="light blue"></div><div class="light green"></div>
         <div class="light red"></div><div class="light gold"></div><div class="light blue"></div><div class="light green"></div>
     </div>
-    <canvas id="snow-canvas"></canvas>
+    <div class="bunting">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <canvas id="fx-canvas"></canvas>
 
-    <!-- data-src — обычная картинка, data-ny — новогодняя (если файла нет, подставится обычная) -->
-    <img data-src="goose-logo.png" data-ny="goose-logo-newyear.png" alt="Goose Games" class="goose-logo">
+    <!-- data-src — обычная картинка; data-ny / data-hw — новогодняя / хэллоуинская (если файла нет, подставится обычная) -->
+    <img data-src="goose-logo.png" data-ny="goose-logo-newyear.png" data-hw="goose-logo-hw.png" alt="Goose Games" class="goose-logo">
     <h1>Goose Games</h1>
     <p id="subtitle">Выбирай игру:</p>
 
     <div class="icon-grid">
         <!-- НОВАЯ ИГРА (карточка-витрина: класс featured). «скоро» → бета / релиз / пусто -->
-        <a href="Laboratory_ind.html" data-ny="Laboratory_ind_ny.html" class="app-icon featured">
+        <a href="Laboratory_ind.html" class="app-icon featured">
             <div class="icon-box">
-                <img data-src="lab-icon.png" data-ny="lab-icon-newyear.png" alt="ХимЛаб">
+                <img data-src="lab-icon.png" data-ny="lab-icon-newyear.png" data-hw="lab-icon-hw.png" alt="ХимЛаб">
                 <div class="badge-clip"><div class="badge">бета</div></div>
             </div>
             <div class="featured-info"><div class="featured-tag">Новинка</div><div class="featured-title">ХимЛаб</div><div class="featured-cta">Играть ›</div></div>
         </a>
         <div class="section-label">Все игры</div>
-        <a href="Taiga_Survival_ind.html" data-ny="Taiga_Survival_ind_ny.html" class="app-icon">
+        <a href="Taiga_Survival_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="taiga-icon.png" data-ny="taiga-icon-newyear.png" alt="Тайга">
+                <img data-src="taiga-icon.png" data-ny="taiga-icon-newyear.png" data-hw="taiga-icon-hw.png" alt="Тайга">
                 <div class="badge-clip"><div class="badge">бета</div></div>
             </div>
             <span>Тайга</span>
         </a>
-        <a href="casino_ind.html" data-ny="casino_ind_ny.html" class="app-icon">
+        <a href="casino_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="casino-icon.png" data-ny="casino-icon-newyear.png" alt="Казино">
+                <img data-src="casino-icon.png" data-ny="casino-icon-newyear.png" data-hw="casino-icon-hw.png" alt="Казино">
                 <div class="badge-clip"><div class="badge"></div></div>
             </div>
             <span>Казино</span>
         </a>
-        <a href="life_ind.html" data-ny="life_ind_ny.html" class="app-icon">
+        <a href="life_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="life-icon.png" data-ny="life-icon-newyear.png" alt="Жизнь">
+                <img data-src="life-icon.png" data-ny="life-icon-newyear.png" data-hw="life-icon-hw.png" alt="Жизнь">
                 <div class="badge-clip"><div class="badge"></div></div>
             </div>
             <span>Жизнь</span>
         </a>
-        <a href="EraTrader_ind.html" data-ny="EraTrader_ind_ny.html" class="app-icon">
+        <a href="EraTrader_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="trader-icon.png" data-ny="trader-icon-newyear.png" alt="Торговец Эпох">
+                <img data-src="trader-icon.png" data-ny="trader-icon-newyear.png" data-hw="trader-icon-hw.png" alt="Торговец Эпох">
                 <div class="badge-clip"><div class="badge"></div></div>
             </div>
             <span>Торговец Эпох</span>
         </a>
-        <a href="photosynthesis_ind.html" data-ny="photosynthesis_ind_ny.html" class="app-icon">
+        <a href="photosynthesis_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="photosynthesis-icon.png" data-ny="photosynthesis-icon-newyear.png" alt="Фотосинтез">
+                <img data-src="photosynthesis-icon.png" data-ny="photosynthesis-icon-newyear.png" data-hw="photosynthesis-icon-hw.png" alt="Фотосинтез">
                 <div class="badge-clip"><div class="badge"></div></div>
             </div>
             <span>Фотосинтез</span>
         </a>
-        <a href="boxtay_ind.html" data-ny="boxtay_ind_ny.html" class="app-icon">
+        <a href="boxtay_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="boxtay-icon.png" data-ny="boxtay-icon-newyear.png" alt="Ящик тайн">
+                <img data-src="boxtay-icon.png" data-ny="boxtay-icon-newyear.png" data-hw="boxtay-icon-hw.png" alt="Ящик тайн">
                 <div class="badge-clip"><div class="badge"></div></div>
             </div>
             <span>Ящик тайн</span>
         </a>
-        <a href="Funny_farm_ind.html" data-ny="Funny_farm_ind_ny.html" class="app-icon">
+        <a href="Funny_farm_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="farm-icon.png" data-ny="farm-icon-newyear.png" alt="Весёлая ферма">
+                <img data-src="farm-icon.png" data-ny="farm-icon-newyear.png" data-hw="farm-icon-hw.png" alt="Весёлая ферма">
                 <div class="badge-clip"><div class="badge"></div></div>
             </div>
             <span>Весёлая ферма</span>
         </a>
-        <a href="GooseRunner_ind.html" data-ny="GooseRunner_ind_ny.html" class="app-icon">
+        <a href="GooseRunner_ind.html" class="app-icon">
             <div class="icon-box">
-                <img data-src="runner-icon.png" data-ny="runner-icon-newyear.png" alt="Гусь Run">
+                <img data-src="runner-icon.png" data-ny="runner-icon-newyear.png" data-hw="runner-icon-hw.png" alt="Гусь Run">
                 <div class="badge-clip"><div class="badge">бета</div></div>
             </div>
             <span>Гусь Run</span>
@@ -260,61 +293,96 @@
     </div>
 
 <script>
-// Выбор версии (обычная / новогодняя): картинки, ссылки, заголовок
+// Выбор версии: картинки, ссылки, заголовок, подпись
 (function () {
-    var NY = !!window.GG_NY;
+    var MODE = window.GG_MODE || '';
+    // key — суффикс атрибутов data-*; у дня рождения (bd) иконки и страницы обычные
+    var CFG = {
+        ny: { key: 'ny', title: 'Goose Games ❄️', theme: '#0a0f1a', sub: 'С Новым Годом! Выбирай игру:', ico: 'goose-logo-newyear.png' },
+        hw: { key: 'hw', title: 'Goose Games 🎃', theme: '#12031f', sub: 'Весёлого Хэллоуина! Выбирай игру:', ico: 'goose-logo-hw.png' },
+        bd: { key: '',   title: 'Goose Games 🎂', theme: '#1a0710', sub: 'С днём рождения студии! Выбирай игру:', ico: '' }
+    };
+    var cfg = CFG[MODE] || null, key = cfg ? cfg.key : '';
 
     document.querySelectorAll('img[data-src]').forEach(function (img) {
-        var base = img.getAttribute('data-src'), ny = img.getAttribute('data-ny');
-        if (NY && ny) {
+        var base = img.getAttribute('data-src'), alt = key ? img.getAttribute('data-' + key) : null;
+        if (alt) {
             img.onerror = function () { img.onerror = null; img.src = base; };
-            img.src = ny;
+            img.src = alt;
         } else {
             img.src = base;
         }
     });
 
-    if (NY) {
-        document.title = 'Goose Games ❄️';
-        document.getElementById('theme-color').setAttribute('content', '#0a0f1a');
-        document.getElementById('fav-icon').href = 'goose-logo-newyear.png';
-        document.getElementById('touch-icon').href = 'goose-logo-newyear.png';
-        document.getElementById('subtitle').textContent = 'С Новым Годом! Выбирай игру:';
-        document.querySelectorAll('a[data-ny]').forEach(function (a) { a.href = a.getAttribute('data-ny'); });
+    if (cfg) {
+        document.title = cfg.title;
+        document.getElementById('theme-color').setAttribute('content', cfg.theme);
+        document.getElementById('subtitle').textContent = cfg.sub;
+        if (cfg.ico) {
+            document.getElementById('fav-icon').href = cfg.ico;
+            document.getElementById('touch-icon').href = cfg.ico;
+        }
     }
 })();
 </script>
 <script>
-// Снегопад — только в новогодней версии
+// Падающие частицы: снег (ny), тыквы/призраки/летучие мыши (hw), конфетти (bd)
 (function () {
-    if (!window.GG_NY) return;
-    var canvas = document.getElementById('snow-canvas');
+    var MODE = window.GG_MODE || '';
+    if (!MODE) return;
+    var canvas = document.getElementById('fx-canvas');
     var ctx = canvas.getContext('2d');
     var W = window.innerWidth, H = window.innerHeight;
     canvas.width = W; canvas.height = H;
-    var snowflakes = [];
-    for (var i = 0; i < 100; i++) {
-        snowflakes.push({
-            x: Math.random() * W, y: Math.random() * H,
-            radius: Math.random() * 2.5 + 0.5, speedY: Math.random() * 1.2 + 0.3,
-            speedX: Math.random() * 0.6 - 0.3, sway: Math.random() * Math.PI * 2,
-            swaySpeed: Math.random() * 0.02 + 0.01, opacity: Math.random() * 0.7 + 0.3
-        });
+    var r = Math.random;
+    var EMOJI = ['🎃', '👻', '🦇', '🎃', '🕸️'];
+    var COLORS = ['#ff3ca0', '#ffc828', '#3cdcff', '#8cff5a', '#ffffff', '#b46bff'];
+    var N = MODE === 'ny' ? 100 : MODE === 'hw' ? 28 : 90;
+    var items = [];
+
+    function make(top) {
+        var p = { x: r() * W, y: top ? -20 : r() * H, sway: r() * Math.PI * 2, swaySpeed: r() * 0.02 + 0.01 };
+        if (MODE === 'ny') {
+            p.radius = r() * 2.5 + 0.5; p.speedY = r() * 1.2 + 0.3; p.speedX = r() * 0.6 - 0.3; p.opacity = r() * 0.7 + 0.3;
+        } else if (MODE === 'hw') {
+            p.size = r() * 14 + 16; p.speedY = r() * 0.7 + 0.3; p.speedX = r() * 0.4 - 0.2; p.opacity = r() * 0.4 + 0.45;
+            p.ch = EMOJI[(r() * EMOJI.length) | 0]; p.rot = r() * 6; p.rotSpeed = (r() - 0.5) * 0.03;
+        } else {
+            p.w = r() * 6 + 4; p.h = r() * 4 + 3; p.speedY = r() * 1.6 + 0.7; p.speedX = r() * 0.6 - 0.3; p.opacity = r() * 0.4 + 0.6;
+            p.color = COLORS[(r() * COLORS.length) | 0]; p.rot = r() * 6; p.rotSpeed = (r() - 0.5) * 0.2;
+        }
+        return p;
     }
-    function drawSnow() {
+    for (var i = 0; i < N; i++) items.push(make(false));
+
+    function draw() {
         ctx.clearRect(0, 0, W, H);
-        snowflakes.forEach(function (snow) {
-            ctx.beginPath(); ctx.arc(snow.x, snow.y, snow.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + snow.opacity + ')'; ctx.fill();
-            snow.y += snow.speedY; snow.sway += snow.swaySpeed;
-            snow.x += Math.sin(snow.sway) * 0.8 + snow.speedX;
-            if (snow.y > H) { snow.y = -10; snow.x = Math.random() * W; }
-            if (snow.x > W) snow.x = -10;
-            if (snow.x < -10) snow.x = W + 10;
+        items.forEach(function (p, idx) {
+            ctx.globalAlpha = p.opacity;
+            if (MODE === 'ny') {
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#fff'; ctx.fill();
+            } else {
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                if (MODE === 'hw') {
+                    ctx.font = p.size + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(p.ch, 0, 0);
+                } else {
+                    ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                }
+                ctx.restore();
+                p.rot += p.rotSpeed;
+            }
+            p.y += p.speedY; p.sway += p.swaySpeed;
+            p.x += Math.sin(p.sway) * 0.8 + p.speedX;
+            if (p.y > H + 20) { items[idx] = make(true); }
+            if (p.x > W + 20) p.x = -20;
+            if (p.x < -20) p.x = W + 20;
         });
-        requestAnimationFrame(drawSnow);
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
     }
-    drawSnow();
+    draw();
     window.addEventListener('resize', function () {
         W = window.innerWidth; H = window.innerHeight;
         canvas.width = W; canvas.height = H;
