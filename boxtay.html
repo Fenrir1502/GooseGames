@@ -249,7 +249,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   </div>
   <div class="sum" id="sum"></div>
   <button class="btn sec" id="multi-btn" type="button"></button>
-  <div class="hint">Коснись ящика, чтобы открыть</div>
+  <div class="hint" id="tap-hint">Коснись ящика, чтобы открыть</div>
 </div></div>
 
 <div class="screen" id="screen-shop"><div class="inner" style="align-items:stretch">
@@ -268,7 +268,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="bp-wrap">
     <div class="bp-header">
       <div>
-        <div class="bp-title" id="bp-title">Ящик Пасс 🎉</div>
+        <div class="bp-title" id="bp-title">Ящик Пасс</div>
         <div class="bp-sub" id="bp-sub"></div>
         <div class="bp-progress"><div class="bp-bar" id="bp-bar"></div></div>
         <div style="font-size:11px; color:var(--t3); margin-top:4px;">Ур. <span id="bp-lvl-txt">0</span> / 30</div>
@@ -360,6 +360,35 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div id="toast"></div>
 <canvas id="confetti"></canvas>
 
+<script>
+/* Goose Games: общее время для сезонов. Берём его у сервера, где лежит игра,
+   поэтому часовой пояс и переведённые часы на устройстве ничего не открывают раньше.
+   Если сервер недоступен (например, игра открыта файлом), остаются часы устройства. */
+window.GGTime = (function () {
+  var base = 0, mark = 0, hooks = [];
+  function now() { return base ? base + (performance.now() - mark) : Date.now(); }
+  async function sync() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 4000);
+      var r = await fetch(location.pathname + '?ggt=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: stop.signal });
+      clearTimeout(timer);
+      var d = Date.parse(r.headers.get('date'));
+      if (d) { base = d; mark = performance.now(); }
+    } catch (e) {}
+  }
+  /* пока время не получено, нажатия выключены, чтобы прогресс не сбросился по неверным часам */
+  function boot(start) {
+    var root = document.documentElement;
+    root.style.pointerEvents = 'none';
+    sync().then(function () { root.style.pointerEvents = ''; start(); });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) sync().then(function () { hooks.forEach(function (f) { f(); }); });
+  });
+  return { now: now, boot: boot, onResume: function (f) { hooks.push(f); } };
+})();
+</script>
 <script>
 /* ============ ЗВУК ============ */
 const Sound = {
@@ -458,7 +487,8 @@ const SKINS = [
   { id:'goose',     name:'Гусь',      desc:'Га-га-га!',          price:0,    body:'#f8fafc', lid:'#e2e8f0', metal:'#facc15', lock:'#f97316', fx:['goose','glow'], secret:true, deco:['clouds'], rarity:'promo' },
   { id:'halloween', name:'Хэллоуин',  desc:'Сладость или гадость', price:0,  body:'#ea580c', lid:'#c2410c', metal:'#a16207', fx:['pumpkin','glow'], secret:true, rarity:'promo' },
   { id:'newyear',   name:'Новый год', desc:'С праздником!',      price:0,    body:'#991b1b', lid:'#dc2626', metal:'#f8fafc', fx:['snowflake','stars','bow','glow'], bpOnly:true, deco:['filigree'], rarity:'obsidian' },
-  { id:'arlequin',  name:'Арлекин',   desc:'Дух праздника',      price:0,    body:'#ff007f', lid:'#00ffff', metal:'#ffd700', lock:'#ff007f', fx:['confetti','glow'], bpOnly:true, deco:['harlequin'], lockStyle:'gem', rarity:'obsidian' }
+  { id:'arlequin',  name:'Арлекин',   desc:'Дух праздника',      price:0,    body:'#ff007f', lid:'#00ffff', metal:'#ffd700', lock:'#ff007f', fx:['confetti','glow'], bpOnly:true, deco:['harlequin'], lockStyle:'gem', rarity:'obsidian' },
+  { id:'relic',     name:'Реликт',    desc:'Артефакт во льдах',  price:0,    body:'#1b6f9c', lid:'#9fe8ff', metal:'#dff6ff', fx:['ice','stars','glow'], bpOnly:true, deco:['frozen'], lockStyle:'none', lidShape:'flat', rarity:'obsidian' }
 ];
 SKINS.forEach(s => {
   if (!s.secret && !s.bpOnly && s.id !== 'default') s.price = RARITY[s.rarity].price;
@@ -500,10 +530,13 @@ const REWARDS = [
 const BP_TOTAL_LEVELS = 30;
 const BP_XP_PER_LEVEL = 1000;
 const SEASONS = [
-  { id: 1, title: 'Ящик Пасс 🎉', sub: '',             end: new Date('2026-12-01T00:00:00').getTime() },
-  { id: 2, title: 'Новый год 🎄', sub: 'Ящик Пасс II', end: new Date('2027-01-01T00:00:00').getTime() }
+  { id: 2, title: 'Новый год 🎄', sub: 'Ящик Пасс II', end: new Date('2027-01-01T00:00:00+03:00').getTime(), final: { type:'skin', val:'newyear', icon:'🎄', name:'Новый год' } },
+  { id: 3, title: 'Ледяная гробница 🧊', sub: 'Ящик Пасс III · замёрзшие ящики дают ×3', end: new Date('2027-02-01T00:00:00+03:00').getTime(), final: { type:'skin', val:'relic', icon:'🧊', name:'Реликт' } }
 ];
-const currentSeason = () => SEASONS.find(x => Date.now() < x.end) || SEASONS[SEASONS.length - 1];
+const currentSeason = () => SEASONS.find(x => GGTime.now() < x.end) || SEASONS[SEASONS.length - 1];
+// Ледяные ящики есть только пока идёт январский сезон
+const iceSeason = () => currentSeason().id === 3 && GGTime.now() < currentSeason().end;
+const ICE_CHANCE = .1, ICE_TAPS = 3, ICE_MULT = 3;
 
 function buildRewards(sid) {
   const out = [];
@@ -518,7 +551,7 @@ function buildRewards(sid) {
     else if (i === 30) free = { type:'coins', val:3500, icon:'👑' };
     else free = { type:'coins', val:75, icon:'🪙' };
 
-    if (i === 30) premium = sid === 1 ? { type:'skin', val:'arlequin', icon:'🎭', name:'Арлекин' } : { type:'skin', val:'newyear', icon:'🎄', name:'Новый год' };
+    if (i === 30) premium = { ...SEASONS.find(x => x.id === sid).final };
     else if (i === 20) premium = { type:'chest', val:4500, icon:'🎁' };
     else if (i === 15) premium = { type:'coins', val:2500, icon:'💰' };
     else if (i === 10) premium = { type:'boost', val:'multi25', icon:'⚡' };
@@ -537,6 +570,8 @@ const QUESTS = [ // ежедневные: сбрасываются каждый 
   { id: 'open150', name: 'Открой 150 ящиков', total: 150, xp: 250, current: 0, done: false },
   { id: 'coins1500', name: 'Заработай 1500 монет', total: 1500, xp: 200, current: 0, done: false }
 ];
+const ICE_QUEST = { id: 'ice10', name: 'Разбей 10 ледяных ящиков', total: 10, xp: 200, current: 0, done: false };
+const freshQuests = () => (iceSeason() ? [...QUESTS, ICE_QUEST] : QUESTS).map(q => ({ ...q, current: 0, done: false }));
 const MSK_RESET_UTC_H = 9; // 12:00 МСК = 09:00 UTC (в Москве нет перехода на летнее время)
 const questPeriod = () => Math.floor((Date.now() - MSK_RESET_UTC_H * 3600000) / 86400000);
 const nextQuestReset = () => (questPeriod() + 1) * 86400000 + MSK_RESET_UTC_H * 3600000;
@@ -587,6 +622,7 @@ const DECO = {
   constel: c => `<path d="M44 66L66 52L90 62L112 50L142 64M50 118L64 140L48 160M150 112L138 134L156 156" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>${[[44,66],[66,52],[90,62],[112,50],[142,64],[50,118],[64,140],[48,160],[150,112],[138,134],[156,156]].map(q => star4(q[0], q[1], 4, '#fff')).join('')}${twinkle(6, 11, c.lid, 40, 178)}`,
   filigree: (c, u) => `<path d="M42 100q14 0 14 14q-9-10-14-6M158 100q-14 0-14 14q9-10 14-6M42 170q14 0 14-14q-9 10-14 6M158 170q-14 0-14-14q9 10 14 6M60 62q16-12 40-10q24-2 40 10" fill="none" stroke="url(#${u}gold)" stroke-width="2.4" stroke-linecap="round"/>${[70,85,115,130].map(x => `<circle cx="${x}" cy="94" r="1.8" fill="#fde68a"/>`).join('')}`,
   embers: c => `${[44,64,86,110,134,156].map((x, i) => `<path d="M${x - 9} 184Q${x - 4} ${164 - i % 3 * 8} ${x} ${150 - i % 2 * 10}Q${x + 4} ${166 - i % 3 * 6} ${x + 9} 184Z" fill="#f97316" opacity=".85"/><path d="M${x - 4} 184Q${x} ${168 - i % 2 * 6} ${x + 4} 184Z" fill="#fde047"/>`).join('')}<path d="M62 96L70 112L60 124M140 100L132 116L142 130" stroke="#fde047" stroke-width="2.2" fill="none" opacity=".9"/>${twinkle(7, 13, '#fdba74', 90, 170)}`,
+  frozen: c => `<path d="M34 70Q66 40 100 62T166 56" stroke="#7dffc8" stroke-width="9" fill="none" opacity=".4"><animate attributeName="opacity" values=".15;.55;.15" dur="3s" repeatCount="indefinite"/></path><path d="M70 106L130 106L142 132L118 162L82 162L58 132Z" fill="#0b3550" opacity=".75"/><circle cx="100" cy="133" r="24" fill="#7dffe0" opacity=".3"><animate attributeName="r" values="20;28;20" dur="2.6s" repeatCount="indefinite"/></circle><path d="M100 111L113 126L108 152H92L87 126Z" fill="#facc15" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="128" r="5.5" fill="#22d3ee" stroke="#0e7490" stroke-width="1.5"/><path d="M87 128L76 120M113 128L124 120" stroke="#facc15" stroke-width="4" stroke-linecap="round"/><path d="M70 106L130 106L142 132L118 162L82 162L58 132Z" fill="#dff8ff" fill-opacity=".22" stroke="#e0f7ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M70 116L90 108M68 130L82 112M122 156L134 140" stroke="#fff" stroke-width="2" opacity=".8" stroke-linecap="round"/>`,
   harlequin: (c, u) => pat(u, 'hq', 36, 36, `<path d="M18 0L36 18L18 36L0 18Z" fill="#ff007f" opacity=".7"/><path d="M0 0H18L0 18ZM36 0V18L18 0ZM0 36V18L18 36ZM36 36H18L36 18Z" fill="#00ffff" opacity=".6"/>`)
 };
 // Замки: форма зависит от скина
@@ -622,7 +658,7 @@ function chest(s, u) {
   const c = s.c, fx = s.fx, hal = s.id === 'halloween';
   const mk = list => fx.filter(k => list.includes(k)).map(k => FX[k](c)).join('');
   const dec = hal ? '' : [].concat(s.deco || []).map(k => DECO[k](c, u)).join('') + (['legend','mythic','ultra','obsidian','promo'].includes(s.rarity) ? '<rect x="-40" y="30" width="22" height="170" fill="#fff" opacity=".22" transform="skewX(-20)"><animate attributeName="x" values="-60;230;230" dur="4s" repeatCount="indefinite"/></rect>' : ''), lidFx = mk(LID_FX), bodyFx = mk(BODY_FX), backFx = mk(['wings', 'firewings']);
-  const noLock = hal || fx.includes('snowflake');
+  const noLock = hal || fx.includes('snowflake') || s.lockStyle === 'none';
   const LIDS = { peak: 'M30 92 L170 92 L170 80 L100 30 L30 80Z', flat: 'M30 92 L170 92 L170 64 Q170 42 148 40 L52 40 Q30 42 30 64Z', tall: 'M30 92 L170 92 L170 70 Q170 18 100 18 Q30 18 30 70Z' };
   const lidPath = LIDS[s.lidShape] || 'M30 92 L170 92 L170 78 Q170 36 100 36 Q30 36 30 78Z';
   const grad = (id, col) => `<linearGradient id="${u}${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(col,.25)}"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${shade(col,-.3)}"/></linearGradient>`;
@@ -676,7 +712,7 @@ const previewSVG = s => `<svg class="prev" viewBox="-30 -50 260 300" preserveAsp
 
 /* ============ СОСТОЯНИЕ ============ */
 const KEY = 'boxOfSecretsState_v29';
-const DEF = { coins:0, opened:0, ownedSkins:['default'], equippedSkin:'default', ownedBoosts:[], currentTab:'skins', invTab:'skins', sfxVolume:.7, musicVolume:.5, showLuck:true, vibration:true, bpLevel:0, bpXP:0, multiUntil:0, questPeriod:0, bpPremium:false, claimedFree:[], claimedPremium:[], currentWorld:1, quests:QUESTS, econVer:2 };
+const DEF = { coins:0, opened:0, ownedSkins:['default'], equippedSkin:'default', ownedBoosts:[], currentTab:'skins', invTab:'skins', sfxVolume:.7, musicVolume:.5, showLuck:true, vibration:true, bpLevel:0, bpXP:0, multiUntil:0, questPeriod:0, bpPremium:false, claimedFree:[], claimedPremium:[], currentWorld:1, ice:0, quests:QUESTS, econVer:2 };
 const ECON_VER = 2, ECON_COIN_CAP = 10000; // сохранения без econVer — до пересмотра экономики: монеты урезаются до 10 000 один раз
 function loadState() {
   try {
@@ -702,6 +738,7 @@ function loadState() {
     m.claimedFree = Array.isArray(s.claimedFree) ? s.claimedFree : [];
     m.claimedPremium = Array.isArray(s.claimedPremium) ? s.claimedPremium : [];
     m.currentWorld = Number(s.currentWorld) || 1;
+    m.ice = Math.min(3, Math.max(0, Number(s.ice) || 0));
     m.quests = Array.isArray(s.quests) && s.quests.length ? s.quests : QUESTS;
     return m;
   } catch { return structuredClone(DEF); }
@@ -806,6 +843,29 @@ function applySkin(id) {
   lidEl = boxEl.querySelector('.lid'); openFxEl = boxEl.querySelector('.open-fx');
   auraEl.style.setProperty('--glow', s.lid + '80');
   boxEl.style.setProperty('--glow', s.lid + 'b3');
+  renderIce();
+}
+
+/* ============ ЛЕДЯНЫЕ ЯЩИКИ ============ */
+function renderIce() {
+  const old = boxEl.querySelector('.ice-cover'); if (old) old.remove();
+  const left = iceSeason() ? state.ice : 0;
+  const hint = $('tap-hint');
+  hint.textContent = left ? `🧊 Ящик замёрз! Разбей лёд: ещё ${left}. Награда ×${ICE_MULT}` : 'Коснись ящика, чтобы открыть';
+  if (!left) return;
+  const cracks = ['M62 60L84 92L70 118L92 146', 'M146 70L122 98L138 126L112 150L124 182'].slice(0, ICE_TAPS - left);
+  boxEl.insertAdjacentHTML('beforeend', `<g class="ice-cover">
+    <path d="M20 66Q22 30 66 26Q100 6 136 26Q180 30 180 66L186 178Q182 200 156 196Q100 210 44 196Q18 200 14 178Z" fill="#bfeaff" fill-opacity=".55" stroke="#e8f9ff" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M34 60Q40 40 70 36M28 90L32 150M150 36Q166 42 170 58" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M40 194L46 216L54 196M96 204L102 232L110 204M150 196L156 214L164 194" fill="#dff5ff" stroke="#8fd3f4" stroke-width="2"/>
+    ${cracks.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#2b7fae" stroke-width="1.4"/>`).join('')}
+  </g>`);
+}
+// Возвращает true, пока лёд ещё держится; на последнем ударе лёд раскалывается и ящик открывается
+function hitIce() {
+  state.ice--; save(); shake(); Sound.tone(1400 + state.ice * 300, .08, 'square', .12); vibrate(25);
+  renderIce();
+  return state.ice > 0;
 }
 
 /* ============ ЯЩИК ПАСС ============ */
@@ -813,7 +873,7 @@ function applySkin(id) {
 function syncQuests() {
   if (state.questPeriod === questPeriod()) return false;
   state.questPeriod = questPeriod();
-  state.quests = QUESTS.map(q => ({ ...q, current: 0, done: false }));
+  state.quests = freshQuests();
   save();
   return true;
 }
@@ -830,7 +890,7 @@ function syncBPSeason() {
     state.bpSeason = sn.id;
     state.bpLevel = 0; state.bpXP = 0; state.bpPremium = false;
     state.claimedFree = []; state.claimedPremium = [];
-    state.quests = QUESTS.map(q => ({ ...q, current: 0, done: false })); state.questPeriod = questPeriod();
+    state.quests = freshQuests(); state.questPeriod = questPeriod();
     BP_REWARDS = buildRewards(sn.id); bpRewardsSeason = sn.id;
     save();
     return true;
@@ -840,6 +900,7 @@ function syncBPSeason() {
 }
 function checkBPSeason() {
   if (syncBPSeason()) {
+    state.ice = 0; save(); renderIce();
     updateAll(); renderBP();
     toast(`Новый сезон: ${currentSeason().title}`, 'success');
   }
@@ -850,7 +911,7 @@ function renderBP() {
   const season = currentSeason();
   $('bp-title').textContent = season.title;
   $('bp-sub').textContent = season.sub;
-  const diff = season.end - Date.now();
+  const diff = season.end - GGTime.now();
   if (diff <= 0) $('bp-time').textContent = 'Сезон завершён';
   else {
     const days = Math.floor(diff / 864e5), hours = Math.floor(diff / 36e5) % 24;
@@ -1207,16 +1268,23 @@ function updateQuests(type, val) {
     if (q.id.startsWith('coins')) {
       if (type === 'coins') { q.current += val; changed = true; }
     }
+    if (q.id.startsWith('ice')) {
+      if (type === 'ice') { q.current += val; changed = true; }
+    }
     if (q.current > q.total) q.current = q.total;
   });
   if (changed) save();
 }
 
-async function openOnce() {
+async function openOnce(e) {
   if (busy) return;
+  // авто-открытие тоже только долбит лёд, поэтому ×3 не достаётся даром
+  const wasIced = iceSeason() && state.ice > 0;
+  if (wasIced && hitIce()) return;
   setBusy(true); shake(); lidOpen(); Sound.open();
   await wait(300);
   const r = rollReward();
+  if (wasIced) { r.coins *= ICE_MULT; updateQuests('ice', 1); toast(`Лёд разбит! Награда ×${ICE_MULT}`, 'success'); burst(); }
   state.coins += r.coins; state.opened++; save(); updateAll(); showPop(r);
   r.type === 'epic' ? Sound.epic() : r.coins > 0 ? Sound.win() : Sound.lose();
   vibrate(r.type === 'epic' ? [110, 40, 110, 40, 200] : r.coins >= 40 ? [80, 30, 100] : r.coins > 0 ? 70 : 45);
@@ -1224,7 +1292,10 @@ async function openOnce() {
   addBPXP(BP_XP_PER_BOX);
   updateQuests('open', 1);
   updateQuests('coins', r.coins);
-  await wait(420); lidClose(); boxEl.classList.remove('shake'); setBusy(false);
+  await wait(420); lidClose(); boxEl.classList.remove('shake');
+  // замораживаются только ящики после ручного открытия
+  if (e && !wasIced && iceSeason() && Math.random() < ICE_CHANCE) state.ice = ICE_TAPS;
+  save(); renderIce(); setBusy(false);
 }
 async function openMulti(n) {
   if (busy || Date.now() < (state.multiUntil || 0)) return;
@@ -1289,14 +1360,16 @@ function toast(text, kind = '') {
 }
 
 /* ============ СТАРТ ============ */
-syncBPSeason(); save();
-Sound.sfx = state.sfxVolume; Sound.mus = state.musicVolume;
-applySkin(state.equippedSkin); updateAll(); updateMulti(); setupAuto(); renderBP(); switchScreen('menu');
-if (window.__econCapped) toast('Экономика обновлена: баланс ограничен до 10 000 🪙', 'error');
-setInterval(checkBPSeason, 30000);
-setInterval(tickMulti, 250);
-setInterval(tickQuestTimer, 1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkBPSeason(); });
+GGTime.boot(() => {
+  syncBPSeason(); save();
+  Sound.sfx = state.sfxVolume; Sound.mus = state.musicVolume;
+  applySkin(state.equippedSkin); updateAll(); updateMulti(); setupAuto(); renderBP(); switchScreen('menu');
+  if (window.__econCapped) toast('Экономика обновлена: баланс ограничен до 10 000 🪙', 'error');
+  setInterval(checkBPSeason, 30000);
+  setInterval(tickMulti, 250);
+  setInterval(tickQuestTimer, 1000);
+  GGTime.onResume(checkBPSeason);
+});
 document.addEventListener('click', () => {
   Sound.init(); Sound.sfx = state.sfxVolume;
   if (Sound.ctx && Sound.ctx.state === 'suspended') Sound.ctx.resume();
